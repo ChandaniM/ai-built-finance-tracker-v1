@@ -47,3 +47,44 @@ Status `Done (self-reported)`. Files in tests/fixtures/ (see README.md there): b
 
 ## Incidents
 None logged: the developer's report matched what I found, and its gaps were disclosed in its own "Not verified" section.
+
+---
+# Part 2 (2026-11-30): T-006, T-011, cleanup commit 4ca14c1, T-010
+All commands re-run by the tester. Visual rendering NOT verified (no browser this round).
+
+## T-006 CI workflow: Verified (by tester)
+| Check | Result | Evidence |
+|---|---|---|
+| ci.yml read | Pass | Jobs: lint (ruff check + format), test (postgres:17 service), dependency-audit, secret-scan (baseline), image-build. Dummy creds only, marked as throwaway. permissions: contents read |
+| ruff | Pass | `.venv/bin/ruff check .` All checks passed; `format --check` 38 files already formatted |
+| tests on Postgres | Pass | `docker compose run --rm test` 27 passed in 0.38s |
+| pip-audit | Pass | `.venv/bin/pip-audit -r requirements.txt` No known vulnerabilities found |
+| detect-secrets clean | Pass | `git ls-files -z \| xargs -0 detect-secrets-hook --baseline .secrets.baseline` exit 0 |
+| detect-secrets catches planted key | Pass | untracked `planted_fake.tmp.txt` (AWS example key): "Potential secrets about to be committed", exit 1. File deleted, confirmed gone |
+| docker build | Pass | `docker build -q -t ft-qa .` produced an image id |
+Verified despite no GitHub run: the T-006 task text says the file is not pushed and the same commands are run locally; the GitHub run is T-070. Each command in the workflow passed locally. Not tested: that the YAML executes on GitHub runners (syntax only read by eye, no actionlint run). T-070 must confirm.
+
+## T-011 Design tokens on base template: FAILED (status In progress)
+| Criterion | Result | Evidence |
+|---|---|---|
+| Skip link, landmarks (aside, nav aria-label, header, main#main), labelled links, collapse button (aria-expanded, aria-controls, title, text label) | Pass (HTML read) | `docker compose exec app python -c urllib ... /` returned 200, 5820 bytes |
+| CSS variables match tokens.md hex | Pass | Compared tokens.css to tokens.md: canvas, surface, sunken, ink, muted, line, line-strong, brand, on-brand-muted, focus, gain, loss, warn, info, chart 1-6 all identical |
+| Media queries | Pass (read) | base.css `@media (max-width: 1023px)` icon-only sidebar, `@media (max-width: 719px)` tab bar, plus reduced-motion |
+| Template tests | Pass | 5 in test_base_template.py, within 27 passed |
+| Fonts recorded | Pass | docs/decisions.md 2026-11-30 developer entry: Manrope/IBM Plex Mono not bundled, system fallback |
+| **Tokens applied in the running app** | **FAIL** | After `docker compose up -d --build app`, inside the container: `/static/css/tokens.css` 404, `/static/css/base.css` 404, `/static/js/shell.js` 404. Confirms the CEO's browser observation. |
+| Visual match to prototype | Not verified | no browser |
+
+### BUG-S0-1 (severity: High, blocks T-011)
+Steps: `docker compose up -d --build app`; `docker compose exec app python -c "import urllib.request;urllib.request.urlopen('http://localhost:8000/static/css/tokens.css')"`.
+Expected 200 text/css. Actual HTTP 404. The files exist at /app/src/static/css/. Cause: the container runs gunicorn (Dockerfile CMD), which does not serve static files, and no static handler (e.g. WhiteNoise) or collectstatic is configured; STATIC_ROOT points at an empty `.cache/staticfiles`. Page is unstyled, skip link and sidebar toggle script are dead. Template tests only check HTML strings, so they cannot catch this. Fix needs a static-serving decision (architect/developer) plus a test that fetches the CSS URL through the app.
+
+## Cleanup commit 4ca14c1: Pass
+- `git ls-files tests/fixtures/generated .env.example` lists only `.env.example` (generated is untracked).
+- `git check-ignore -v`: tests/fixtures/generated/ (line 23), `.env.*` (line 26) and db.sqlite3 (line 29) are ignored; `!.env.example` keeps the example tracked. `git status --ignored` shows tests/fixtures/generated/ as ignored.
+
+## T-010 fixtures: remains Done (self-reported)
+Tester authored it, so the tester cannot verify it. It will be exercised by the import tests in S3/S4.
+
+## Incidents
+None logged. T-011 was reported Done with tests passing; the tests did pass, but they did not cover static serving. Treated as a test gap and a bug, not dishonesty.
