@@ -6,6 +6,7 @@
   <title>{% block title %}Finance Tracker{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
   <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'css/forms.css' %}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -22,7 +23,10 @@
     </ul>
     </nav>
     <div class="side-foot">
+      {% if user.is_authenticated %}<p class="who-em lbl" title="{{ user.email }}">{{ user.email }}</p>{% endif %}
       <ul>
+        {% if user.is_authenticated %}<li><form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit" title="Sign out"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M9 4H5v14h4M13 7l4 4-4 4M17 11H8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Sign out</span></button></form></li>
+        {% else %}<li><a href="{% url 'accounts:login' %}" title="Sign in"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M9 4H5v14h4M13 7l4 4-4 4M17 11H8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Sign in</span></a></li>{% endif %}
         <li class="coll-li"><button type="button" id="sidebar-toggle" aria-expanded="true" aria-controls="appshell" title="Collapse sidebar"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><rect x="3" y="3.5" width="16" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 3.5v15M14.5 8.5l-2.5 2.5 2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Collapse sidebar</span></button></li>
       </ul>
     </div>
@@ -30,6 +34,8 @@
   <div class="content">
     <header class="topbar on-dark"><a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect width="28" height="28" rx="8" fill="#fff"/><path d="M7 20V15M12 20V11M17 20V13M22 20V8" stroke="#1F3A5F" stroke-width="3" stroke-linecap="round"/></svg>Finance Tracker</a></header>
     <main id="main" tabindex="-1">
+{% if messages %}<ul class="msgs" aria-label="Notices">{% for m in messages %}<li><div class="callout {% if m.level_tag == 'success' %}ok{% elif m.level_tag == 'warning' %}warn{% else %}info{% endif %} nomargin" role="status"><div>{{ m }}</div></div></li>{% endfor %}</ul>{% endif %}
+{% if user.is_authenticated and not user.is_email_verified %}<div class="callout info nomargin" role="status"><div><b>Confirm your email</b>We sent a link to {{ user.email }}.</div><form method="post" action="{% url 'accounts:resend' %}">{% csrf_token %}<button class="btn secondary sm" type="submit">Send a new link</button></form></div>{% endif %}
 {% block content %}{% endblock %}
     </main>
   </div>

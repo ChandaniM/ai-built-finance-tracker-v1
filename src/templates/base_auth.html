@@ -1,0 +1,32 @@
+{% load static %}<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Finance Tracker{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'css/forms.css' %}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="auth">
+  <section class="auth-art on-dark" aria-label="About Finance Tracker">
+    <a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect width="28" height="28" rx="8" fill="#fff"/><path d="M7 20V15M12 20V11M17 20V13M22 20V8" stroke="#1F3A5F" stroke-width="3" stroke-linecap="round"/></svg>Finance Tracker</a>
+    <div>
+      <p class="art-h">Know what you keep, and whether your investments are working.</p>
+      <ul>
+        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 10.2l2.4 2.4 4.6-4.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Upload a bank, SIP or stock file once. No account linking.</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 10.2l2.4 2.4 4.6-4.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Two honest numbers: net savings and investment gain or loss.</span></li>
+        <li><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 10.2l2.4 2.4 4.6-4.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Delete everything yourself, any time.</span></li>
+      </ul>
+    </div>
+    <p class="art-num">INR only</p>
+  </section>
+  <main class="auth-form" id="main" tabindex="-1"><div class="box">
+{% block content %}{% endblock %}
+  </div></main>
+</div>
+<script src="{% static 'js/auth.js' %}" defer></script>
+</body>
+</html>
