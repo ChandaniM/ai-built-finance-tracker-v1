@@ -133,3 +133,17 @@ Browser/JS, real 30-minute wait, the production proxy.
 
 ## Verdict
 T-017: FAILED round 2 (one red test, S1-8). Product behavior passes every live check; status set to In progress. CEO must stop and report to the Owner. Throwaway user deleted (0 qa users remain).
+
+## T-017 round 3 (commits 3dcdbcc, 338b738)
+| Check | Result | Evidence |
+|---|---|---|
+| Diff scope | Pass | Only tests/integration/test_live_auth.py and docs/04-plan.md; no product code |
+| Test strength | Pass (stronger) | No assertion removed; adds 302 + Location == /accounts/reset/set-password/ check and POST to set-password; old link still 410 |
+| Build then full suite | Pass | `docker compose up -d --build app`; `docker compose run --rm test`: 141 passed |
+| ruff | Pass | check: All checks passed; format --check: 64 files formatted |
+| Mutation (uncommitted): `PasswordResetToken.consume` sets `used_at=None` (link reusable) | Pass (test caught it) | live reset test FAILED, 1 failed 5 passed |
+| Revert and rebuild | Pass | `git checkout` of models.py; 141 passed; `git diff src/` empty; git status shows only docs/decisions.md (CEO's, not committed) |
+| Smoke regression: sign-up, verify, login, consent and guard, reset, live | Pass | the 6 live tests in test_live_auth.py pass against the running container (no curl used) |
+
+Not tested: browser/JS, real 30-minute wait, production proxy. No throwaway users created by this round (live tests use their own users; none made by hand).
+Verdict: T-017 Verified (by tester). Bugs: none new. Incidents: none.
