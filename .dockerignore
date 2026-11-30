@@ -8,3 +8,4 @@ docs
 **/*.pyc
 src/db.sqlite3
 src/staticfiles
+media

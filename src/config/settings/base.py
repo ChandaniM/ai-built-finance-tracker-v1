@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     "apps.core",
     "apps.accounts",
     "apps.profiles",
+    "apps.documents",
 ]
 
 MIDDLEWARE = [
@@ -117,6 +118,12 @@ STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedStaticFilesStorage"},
 }
+
+# Private uploads (salary slips). NOT under STATIC_ROOT / STATICFILES_DIRS and no MEDIA_URL is
+# routed: files leave only through the authenticated download view (arch s.5). In Docker this
+# is the `media` volume; locally it is the git-ignored <repo>/media/.
+MEDIA_ROOT = Path(os.environ.get("MEDIA_ROOT") or (BASE_DIR.parent / "media"))
+MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # FR-4 / FR-24: 10 MB
 
 EMAIL_HOST = os.environ.get("EMAIL_HOST", "localhost")
 EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "1025"))

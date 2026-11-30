@@ -10,7 +10,7 @@ __pycache__/
 node_modules/
 
 # User uploads
-media/uploads
+media/
 
 # QA temp files
 docs/qa/design-review-screens/*recheck*tmp*

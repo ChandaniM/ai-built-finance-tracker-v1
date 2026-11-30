@@ -40,6 +40,9 @@ services:
       EMAIL_HOST: mailpit
       EMAIL_PORT: "1025"
       DEFAULT_FROM_EMAIL: noreply@finance-tracker.local
+      MEDIA_ROOT: /app/media
+    volumes:
+      - media:/app/media # private uploads (salary slips); never under the static/web path
     ports:
       - "127.0.0.1:8000:8000"
 
@@ -75,3 +78,4 @@ services:
 
 volumes:
   pgdata:
+  media:
