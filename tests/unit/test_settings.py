@@ -42,5 +42,7 @@ def test_prod_loads_with_env_and_is_hardened(monkeypatch):
 def test_no_secret_literals_in_prod_settings():
     from pathlib import Path
 
-    text = Path(_fresh_import("config.settings.prod").__file__).read_text()
-    assert 'SECRET_KEY = "' not in text
+    from django.conf import settings
+
+    prod = Path(settings.BASE_DIR) / "config" / "settings" / "prod.py"
+    assert 'SECRET_KEY = "' not in prod.read_text()
