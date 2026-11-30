@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}How we handle your data - Finance Tracker{% endblock %}
+{% block content %}
+<div class="page-head"><p class="micro">Before you enter anything</p><h1>How we handle your data</h1></div>
+<div class="card">
+  <ul class="consent-list">
+    <li><h3>What we store</h3><p class="muted small">Name, age, salary, CTC, your salary slip, and the transactions and holdings you confirm. Nothing else.</p></li>
+    <li><h3>Statement files are deleted after import</h3><p class="muted small">We keep only the records you confirm. Your salary slip stays until you delete it.</p></li>
+    <li><h3>No sharing, no analytics</h3><p class="muted small">No third parties. Nobody at the company can open your data by default; any admin access is logged.</p></li>
+    <li><h3>You can delete everything</h3><p class="muted small">From Account, one action removes your files, records and login. Encrypted backups keep a copy for up to {{ backup_days }} days, then it is gone.</p></li>
+  </ul>
+  <details class="notice-full">
+    <summary>Read the full privacy notice</summary>
+    <p class="small muted">Notice version {{ notice_version }}. This is a draft: it has not had legal review, and whether India's DPDP Act 2023 applies to this service has not been checked.</p>
+    <p class="small">Backups: we take a daily encrypted backup of the database. Backups are kept for {{ backup_days }} days. If you delete your data or account, your data leaves the live service at once and leaves the backups when they expire, at most {{ backup_days }} days later.</p>
+  </details>
+  {% if existing %}
+  <div class="callout ok" role="status"><div>You agreed on {{ existing.given_at|date:"d/m/Y" }} to notice version {{ existing.notice_version }}.</div></div>
+  <a class="btn" href="/">Continue</a>
+  {% else %}
+  <form method="post" novalidate style="margin-top:16px">
+    {% csrf_token %}
+    {% if error %}<div class="callout err-c" role="alert" id="errsum" tabindex="-1"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.5l8 14H2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 8v4M10 14v.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><div><b>{{ error }}</b></div></div>{% endif %}
+    <div class="check"><input type="checkbox" id="consent" name="consent"{% if error %} aria-invalid="true" aria-describedby="errsum"{% endif %}><label for="consent">I have read the privacy notice and agree that Finance Tracker stores the data I enter.</label></div>
+    <div class="btn-row" style="margin-top:20px"><button class="btn" type="submit">Agree and continue</button><a class="btn ghost" href="{% url 'profiles:declined' %}">No thanks</a></div>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}No problem - Finance Tracker{% endblock %}
+{% block content %}
+<div class="card" style="text-align:center">
+  <h1>No problem</h1>
+  <p>Without your agreement we can't store anything, so we haven't. You can come back and agree later.</p>
+  <div class="btn-row" style="justify-content:center">
+    <a class="btn" href="{% url 'profiles:consent' %}">Go back</a>
+    <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn secondary" type="submit">Sign out</button></form>
+  </div>
+</div>
+{% endblock %}

@@ -77,3 +77,16 @@ main { max-width: 1200px; margin: 0 auto; padding: 32px 24px 64px; }
   .tabbar a[aria-current="page"] { color: var(--c-on-brand); box-shadow: inset 0 3px 0 var(--c-on-brand); }
   .tabbar :focus-visible { outline-color: var(--c-focus-on-brand); outline-offset: -3px; }
 }
+
+/* Flat shell: consent and similar pages that show no navigation (T-019). */
+.app.flat { display: block; }
+.app.flat .topbar { display: flex; }
+.app.flat main { max-width: 720px; padding-bottom: 64px; }
+.consent-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.consent-list h3 { font-size: 16px; margin: 0 0 2px; }
+.consent-list p { margin: 0; }
+.notice-full { margin-top: 8px; }
+.notice-full summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
+.session-dialog { border: 1px solid var(--c-line); border-radius: var(--r-card); padding: 24px; max-width: 420px; }
+.session-dialog::backdrop { background: rgba(15, 27, 45, .5); }
+.session-dialog h2 { margin: 0 0 8px; font-size: 20px; }
