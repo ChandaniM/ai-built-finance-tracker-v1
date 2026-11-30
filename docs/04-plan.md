@@ -1,6 +1,6 @@
 # Plan: Finance Tracker
 
-Status: **v1.0 APPROVED by Owner 2026-11-30 (local-only build)**. Checkpoint C approved with defaults for all Open Questions (resolved table below). Local-only: no AWS, SES, GitHub push, server or deploy work until the Owner says "deploy" (group "Deploy" in section 3). Status as of 2026-11-30 (calculated by `docs/.pm/totals.py`): 17 of 66 MVP-local tasks Verified (25.8%). Live status is in the latest `docs/reports/` manager report.
+Status: **v1.0 APPROVED by Owner 2026-11-30 (local-only build); v1.1 reorder approved by Owner 2026-11-30** (dashboard earnings and spending in S5 before SIP and stock import in S6; see section 2 rationale). Checkpoint C approved with defaults for all Open Questions (resolved table below). Local-only: no AWS, SES, GitHub push, server or deploy work until the Owner says "deploy" (group "Deploy" in section 3). Status as of 2026-11-30 (calculated by `docs/.pm/totals.py`): 22 of 70 MVP-local tasks Verified (31.4%). Live status is in the latest `docs/reports/` manager report.
 
 Sources: `docs/01-requirements.md` (MVP scope, FR-1 to FR-26, US-1 to US-5, Resolved Questions), `docs/02-architecture.md` (sections 3, 8, 9, 11). Design inputs (`docs/03-design/`): prototype approved 2026-11-30; tasks marked Design-dependent are unblocked, provisional until the tester fix-round re-check is in `docs/qa/`. Hours are focused developer hours, one developer per task, max 14 h per task (about 2 days).
 
@@ -16,8 +16,8 @@ Status words follow CLAUDE.md: `Not started`, `In progress`, `Blocked`, `Done (s
 | E3 | Ledger: categories and manual expense CRUD | FR-6 | US-3 | S3 | T-028 to T-030 |
 | E4 | Import core: upload safety, parsing, mapping, preview, all-or-nothing commit, errors | FR-4, FR-7, FR-10, FR-22, FR-24 | US-2 | S3 to S4 | T-032 to T-037 |
 | E5 | Bank statement import (CSV/XLSX), PDF message, masking | FR-7, FR-12 (income tag), FR-22 | US-2 | S4 | T-038 to T-041 |
-| E6 | SIP and stock holdings import, investment P/L maths | FR-8, FR-9, FR-15 | US-2, US-4 | S5 | T-042 to T-046 |
-| E7 | Dashboard: earnings, spending, investments, P/L, net savings, month picker, empty state | FR-12 to FR-17, FR-25 | US-4 | S6 | T-047 to T-054 |
+| E6 | SIP and stock holdings import, investment P/L maths | FR-8, FR-9, FR-15 | US-2, US-4 | S6 | T-042 to T-046 |
+| E7 | Dashboard: earnings, spending, net savings, month picker, empty state (S5); investments, P/L, holdings table (S6, after SIP and stock import) | FR-12 to FR-17, FR-25 | US-4 | S5 (earnings, spending), S6 (investments) | T-047 to T-054, T-111 to T-114 |
 | E8 | Privacy: delete a slip, delete all data, delete account, audit and admin logging, log hygiene | FR-18, FR-21, FR-22, FR-26, NFR Privacy | US-5 | S3 (T-031), S7 | T-031, T-055 to T-059 |
 | E9 | Hardening and release (local): security tests, accessibility, E2E, performance, runbook, local release candidate | All MVP; NFR Security, Accessibility, Performance | US-1 to US-5 | S8 | T-060 to T-063, T-066, T-067 |
 | E10 | Should and Could, post-MVP (deferred, not in MVP totals) | FR-11, FR-13 (breakdown), FR-19; RQ-8 (PDF) | US-2 (dedupe, Should) | Deferred | T-101 to T-107 |
@@ -36,17 +36,26 @@ Default sprint length is one week (CLAUDE.md). The estimates per sprint are larg
 | S2 | Onboarding step 1 with validation and salary slip | Enter step 1 (17 rejected, 18+ accepted), attach a PDF, resume step 2 | 7 | 2 | 36 | 25 to 52 | 1.2 |
 | S3 | Ledger and import core | Add and delete an expense; upload a CSV with a bad row and see the error report; commit a staged import | 7 | 1 | 46 | 34 to 67 | 1.5 |
 | S4 | Bank statement import | Map columns, preview, confirm bank CSV; PDF message shown; original file gone after confirm | 7 | 4 | 40 | 29 to 57 | 1.3 |
-| S5 | SIP and stock import, P/L maths | Import SIP and stock files; P/L shows +1,500 (+15.00%) and -1,000 (-10.00%) in tests | 5 | 1 | 32 | 24 to 48 | 1.1 |
-| S6 | Dashboard | Month picker; earnings, spending, invested, P/L and net savings match hand calculation; empty state | 8 | 3 | 41 | 30 to 61 | 1.4 |
+| S5 (NEXT) | Dashboard: earnings and spending (built on S3/S4 data) | Month picker; earnings, spending and net savings match hand calculation; empty state; no holdings needed | 6 | 2 | 27 | 19 to 40 | 0.9 |
+| S6 (THEN) | SIP and stock import, then investments on the dashboard | SIP and stock files imported; invested, current value, P/L (+1,500 / +15.00%; -1,000 / -10.00% in tests) and holdings table on the dashboard | 11 | 5 | 53 | 38 to 80 | 1.8 |
 | S7 | Privacy controls | Delete one slip; delete all data; delete account; admin access logged | 5 | 2 | 26 | 18 to 39 | 0.9 |
 | S8 | Hardening and local release candidate | Security, a11y and E2E suites green locally; local RC; runbook; production deploy waits for Owner "deploy" | 9 | 1 | 53 | 39 to 77 | 1.8 |
-| **MVP-local total** | | | **66** | **21** | **359** | **256 to 525** | **12.0** |
+| **MVP-local total** | | | **70** | **24** | **366** | **259 to 536** | **12.2** |
 | Deferred (E10) | Should/Could/post-MVP, not scheduled | | 7 | 4 | 78 | 59 to 104 | not in MVP |
 | Deploy group | Only on Owner "deploy"; AWS, SES, GitHub push, server, production | | 7 | 0 | 37 | 26 to 58 | not in MVP-local |
 
-Tasks per sprint (MVP-local): S0 = 10, S1 = 8, S2 = 7, S3 = 7, S4 = 7, S5 = 5, S6 = 8, S7 = 5, S8 = 9. MVP-local total = 66 tasks, sum of estimates = 359 h. Hours by role (MVP-local): developer 325 h, devops 20 h, tester 14 h (from script output; sums to 359 h). Totals recalculated by `docs/.pm/totals.py` on 2026-11-30 (re-run after any change to section 3).
+Tasks per sprint (MVP-local): S0 = 10, S1 = 8, S2 = 7, S3 = 7, S4 = 7, S5 = 6, S6 = 11, S7 = 5, S8 = 9. MVP-local total = 70 tasks, sum of estimates = 366 h. Hours by role (MVP-local): developer 340 h, devops 12 h, tester 14 h (sums to 366 h). Totals recalculated by `docs/.pm/totals.py` on 2026-11-30 (re-run after any change to section 3). The earlier 359 h and 348 h figures were from before the T-108 to T-110 additions and the reorder; they are superseded.
 
-Progress 2026-11-30 (calculated by `docs/.pm/totals.py`): 17 of 66 MVP-local tasks Verified = 25.8%. Deploy group and deferred tasks are not counted.
+Progress 2026-11-30 (calculated by `docs/.pm/totals.py`): 22 of 70 MVP-local tasks Verified = 31.4%. Deploy group and deferred tasks are not counted.
+
+### Reorder rationale (Owner, 2026-11-30; logged in docs/decisions.md)
+
+- Owner found dead sidebar links and asked for the dashboard before SIP and stock import. Earnings, spending and net savings need only S3 expenses (T-029) and S4 bank imports (T-039), so the dashboard can be built and seen sooner.
+- Investment figures need holdings from SIP and stock import (T-042 to T-045), so they move after it in S6.
+- Sprint numbers: S0 to S4 unchanged; S5 and S6 swapped in meaning; S7 (privacy) and S8 (hardening) unchanged, so references to "Sprint 8" (T-108 to T-110) stay valid. Investments are in S6 after the import tasks, not a separate sprint (see Open Questions 15).
+- Splits: T-050 to T-050 (S5, earnings and spending) plus T-111 (S6, investments); T-052 to T-052 (S5) plus T-112 (S6); T-054 to T-054 (S5) plus T-113 (S6). New IDs keep the split tasks trackable. T-114 (holdings table) is new: the Owner named it in the reorder and no task existed before (PM estimate 6 h).
+- Dependency check (by hand): every S5 task depends only on S0 to S4 tasks (T-011, T-021, T-027, T-029, T-039, T-010). No S5 task depends on an S6 task. Tasks that depend on T-050, T-051 or T-054 (T-061, T-062) were kept and still point to the right IDs; T-051 now depends on T-111, and T-050 no longer depends on T-048.
+- Totals change: 66 to 70 tasks and 359 to 366 h (+4 tasks, +7 h). Hours: T-114 +6 h; T-052 split 4 to 3 + 2 (+1 h); T-050 split 8 to 5 + 3 (0 h); T-054 split 4 to 2 + 2 (0 h).
 
 ## 3. Tasks by sprint
 
@@ -116,7 +125,18 @@ Columns: Est = focused hours (low to high). Design-dep: yes if the UI needs the 
 | T-040 | Bank import integration tests: commit and rollback, no partial data, file deleted | E5 | 6 (4-8) | T-039 | NFR Reliability; FR-22; arch s.9 | no | developer | Not started |
 | T-041 | Account number masking: keep last 4 digits only; mask in UI | E5 | 3 (2-4) | T-039 | NFR Privacy | no | developer | Not started |
 
-### S5
+### S5 (NEXT): dashboard, earnings and spending (built on S3 and S4 data)
+
+| ID | Title | Epic | Est h (range) | Depends on | Acceptance criteria (ref) | Design-dep | Role | Status |
+|---|---|---|---|---|---|---|---|---|
+| T-047 | Dashboard calculation service: earnings, spending, net savings = earnings minus spending; investment purchases and transfers excluded | E7 | 8 (6-12) | T-029, T-039, T-021 | FR-12; FR-16; US-4 (matches hand calculation) | no | developer | Not started |
+| T-049 | Month picker and period selection; spending total for the period | E7 | 5 (3-7) | T-047 | FR-25; FR-13 (total); RQ-11 | no | developer | Not started |
+| T-050 | Dashboard layout, earnings and spending part: earnings, spending and net savings as separate figures (investment figures moved to T-111, S6) | E7 | 5 (4-8) | T-049, T-011 | FR-12; FR-13 (total); FR-16; US-4 | yes | developer | Not started |
+| T-052 | Empty state, earnings and spending part: guidance when no data, no zeros shown as facts, prompt to finish step 2 (investment empty state moved to T-112, S6) | E7 | 3 (2-4) | T-050, T-027 | FR-17; US-2 (skip shows empty state) | yes | developer | Not started |
+| T-053 | Dashboard performance: indexes on user and date; load under 2 s with 5,000 transactions | E7 | 4 (3-6) | T-047 | NFR Performance | no | developer | Not started |
+| T-054 | Dashboard maths tests, earnings, spending and net savings with hand-calculated fixtures (investment P/L cases moved to T-113, S6) | E7 | 2 (1-3) | T-047, T-010 | US-4 (net savings); R-4; arch s.9 (unit) | no | developer | Not started |
+
+### S6 (THEN): SIP and stock import, followed by investments on the dashboard
 
 | ID | Title | Epic | Est h (range) | Depends on | Acceptance criteria (ref) | Design-dep | Role | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -125,19 +145,12 @@ Columns: Est = focused hours (low to high). Design-dep: yes if the UI needs the 
 | T-044 | SIP and stock import flow: mapping, preview, confirm (reuses E4 screens) | E6 | 8 (6-12) | T-042, T-043, T-036 | FR-8; FR-9; US-2 | yes | developer | Not started |
 | T-045 | Investment P/L per holding and total: current minus invested in INR and %; guard for zero invested | E6 | 4 (3-6) | T-042 | FR-15; US-4 (+1,500 / +15.00%; -1,000 / -10.00%) | no | developer | Not started |
 | T-046 | Parser unit tests with hand-calculated SIP and stock fixtures | E6 | 4 (3-6) | T-042, T-043, T-010 | Arch s.9 (unit); R-4 | no | developer | Not started |
-
-### S6
-
-| ID | Title | Epic | Est h (range) | Depends on | Acceptance criteria (ref) | Design-dep | Role | Status |
-|---|---|---|---|---|---|---|---|---|
-| T-047 | Dashboard calculation service: earnings, spending, net savings = earnings minus spending; investment purchases and transfers excluded | E7 | 8 (6-12) | T-029, T-039, T-021 | FR-12; FR-16; US-4 (matches hand calculation) | no | developer | Not started |
 | T-048 | Investment totals: total invested and current value; all-time view | E7 | 4 (3-6) | T-045 | FR-14; FR-25 (all-time investments) | no | developer | Not started |
-| T-049 | Month picker and period selection; spending total for the period | E7 | 5 (3-7) | T-047 | FR-25; FR-13 (total); RQ-11 | no | developer | Not started |
-| T-050 | Dashboard layout: earnings, spending, invested, current value, investment P/L and net savings as separate figures | E7 | 8 (6-12) | T-048, T-049, T-011 | FR-12 to FR-16; US-4 | yes | developer | Not started |
-| T-051 | P/L display: sign, INR and %, text "Profit" or "Loss", Indian number grouping, dd/mm/yyyy dates | E7 | 4 (3-6) | T-050 | FR-15; NFR Accessibility; NFR Locale; US-4 (loss not colour-only) | yes | developer | Not started |
-| T-052 | Empty state: guidance when no data, no zeros shown as facts, prompt to finish step 2 | E7 | 4 (3-6) | T-050, T-027 | FR-17; US-2 (skip shows empty state); US-4 | yes | developer | Not started |
-| T-053 | Dashboard performance: indexes on user and date; load under 2 s with 5,000 transactions | E7 | 4 (3-6) | T-047 | NFR Performance | no | developer | Not started |
-| T-054 | Dashboard maths tests with hand-calculated fixtures (both US-4 P/L cases, net savings) | E7 | 4 (3-6) | T-047, T-045, T-010 | US-4; R-4; arch s.9 (unit) | no | developer | Not started |
+| T-111 | Investments figures on the dashboard: total invested, current value and investment P/L as separate figures in the layout (moved from T-050; new ID for the split) | E7 | 3 (2-5) | T-048, T-050, T-011 | FR-14; FR-15; FR-25 (all-time); US-4 | yes | developer | Not started |
+| T-051 | P/L display: sign, INR and %, text "Profit" or "Loss", Indian number grouping, dd/mm/yyyy dates | E7 | 4 (3-6) | T-111 | FR-15; NFR Accessibility; NFR Locale; US-4 (loss not colour-only) | yes | developer | Not started |
+| T-114 | Holdings table on the dashboard: one row per holding with invested, current value, P/L in INR and %, text "Profit" or "Loss"; added by Owner reorder 2026-11-30 (no task existed before) | E7 | 6 (4-9) | T-045, T-048, T-051, T-011 | FR-15; FR-25; US-4 (loss not colour-only); NFR Accessibility | yes | developer | Not started |
+| T-112 | Investments empty state: no holdings shows guidance to import SIP or stock files; no zero investment values shown as facts (moved from T-052; new ID for the split) | E7 | 2 (1-3) | T-111, T-052, T-044 | FR-17; US-4 | yes | developer | Not started |
+| T-113 | P/L maths tests: both US-4 cases (+1,500 / +15.00%; -1,000 / -10.00%), zero-invested guard, hand-calculated fixtures (moved from T-054; new ID for the split) | E7 | 2 (1-3) | T-045, T-048, T-010 | US-4; FR-15; R-4; arch s.9 (unit) | no | developer | Not started |
 
 ### S7
 
@@ -204,14 +217,14 @@ Deploy group total (not in MVP-local totals): 7 tasks, see section 2 note.
 | FR-5 | T-027 | Scheduled S2 |
 | FR-6 | T-028, T-029, T-030 | Scheduled S3 |
 | FR-7, FR-10 | T-033, T-035, T-036, T-039 | Scheduled S3 to S4 |
-| FR-8, FR-9 | T-042, T-043, T-044 | Scheduled S5 |
+| FR-8, FR-9 | T-042, T-043, T-044 | Scheduled S6 |
 | FR-11 (Should) | T-101 | Deferred (OQ 5) |
-| FR-12, FR-16 | T-047, T-050 | Scheduled S6 |
-| FR-13 total (Must) | T-049 | Scheduled S6 |
+| FR-12, FR-16 | T-047, T-050 | Scheduled S5 |
+| FR-13 total (Must) | T-049 | Scheduled S5 |
 | FR-13 breakdown (Should) | T-103 | Deferred (OQ 4) |
-| FR-14, FR-25 | T-048, T-049, T-050 | Scheduled S6 |
-| FR-15 | T-045, T-051 | Scheduled S5, S6 |
-| FR-17 | T-052 | Scheduled S6 |
+| FR-14, FR-25 | T-048, T-049, T-050, T-111 | Scheduled S5 (T-049, T-050), S6 (T-048, T-111) |
+| FR-15 | T-045, T-051, T-113, T-114 | Scheduled S6 |
+| FR-17 | T-052, T-112 | Scheduled S5 (T-052), S6 (T-112) |
 | FR-18 | T-019, T-057, T-058 | Scheduled S1, S7 |
 | FR-19 (Should) | T-102 | Deferred (OQ 5) |
 | FR-20 | T-009, T-013, T-014, T-015, T-016, T-017, T-018 | Scheduled S0, S1 |
@@ -222,7 +235,7 @@ Deploy group total (not in MVP-local totals): 7 tasks, see section 2 note.
 | US-1 | T-019 to T-026, T-062 | Covered |
 | US-2 | T-032 to T-038, T-044, T-052; dedupe Should via T-101 | Covered; dedupe deferred |
 | US-3 | T-029, T-030 | Covered |
-| US-4 | T-045, T-047, T-050, T-051, T-052, T-054 | Covered |
+| US-4 | T-045, T-047, T-050, T-051, T-052, T-054, T-111 to T-114 | Covered |
 | US-5 | T-057, T-058 | Covered |
 | NFR (security, privacy, a11y, performance, reliability, locale) | T-003, T-031, T-041, T-053, T-060, T-061, T-063, T-034, T-051 | Covered |
 | Arch s.8 environments and CI/CD, s.9 testing | Local: T-001 to T-006, T-009, T-062, T-063, T-066, T-067. Deploy group: T-007, T-008, T-064, T-065, T-068, T-069, T-070 | Local covered; deploy part not scheduled |
@@ -247,7 +260,7 @@ Checkpoint C is approved, so Sprint 0 may start now. Order and dependencies (one
 Sprint 0 local total: 10 tasks (see section 2 for hours). Later tasks with no design and no Deploy dependency that may start after their listed dependency: T-013, T-021, T-022, T-025, T-028, T-029, T-031, T-032 to T-034, T-042, T-043, T-045, T-046, T-048, T-055, T-059. Tasks that need the Deploy group: none of these.
 
 
-**Design-dependent MVP tasks (21 tasks, 123 h):** T-011, T-014, T-015, T-016, T-017, T-018, T-019, T-023, T-026, T-030, T-035, T-036, T-037, T-038, T-044, T-050, T-051, T-052, T-056, T-057, T-061. These wait for the approved prototype and any change to it re-opens them.
+**Design-dependent MVP tasks (24 tasks, 130 h):** T-011, T-014, T-015, T-016, T-017, T-018, T-019, T-023, T-026, T-030, T-035, T-036, T-037, T-038, T-044, T-050, T-051, T-052, T-056, T-057, T-061, T-111, T-112, T-114. These wait for the approved prototype and any change to it re-opens them.
 
 ## 6. MVP line
 
@@ -265,10 +278,10 @@ Sprint 0 local total: 10 tasks (see section 2 for hours). Later tasks with no de
 
 ## 8. Capacity note
 
-- MVP-local build estimate: 348 h (sum of point estimates, 63 tasks, script output). Range from the sums of low and high estimates: 249 h to 508 h. Deploy group (37 h, 26 to 58 h) is excluded.
-- Tester verification is not in the task estimates. Assumed at 25% of build hours (assumption AP-3): about 87 h.
-- At 30 productive hours per week (one developer, AP-1): point estimate 435 h incl. verification = about 14.5 weeks (build only 11.6 weeks).
-- Realistic range: about 9 weeks (low estimates, 35 h/week, 20% verification) to about 33 weeks (high estimates, 20 h/week, 30% verification). Calendar dates are not set (OQ 1).
+- MVP-local build estimate: 366 h (sum of point estimates, 70 tasks, script output). Range from the sums of low and high estimates: 259 h to 536 h. Deploy group (37 h, 26 to 58 h) is excluded.
+- Tester verification is not in the task estimates. Assumed at 25% of build hours (assumption AP-3): about 92 h.
+- At 30 productive hours per week (one developer, AP-1): point estimate 458 h incl. verification = about 15.2 weeks (build only 12.2 weeks).
+- Realistic range: about 9 weeks (low estimates, 35 h/week, 20% verification) to about 35 weeks (high estimates, 20 h/week, 30% verification). Calendar dates are not set (OQ 1).
 - The range is wide because the parsers (T-033, T-042, T-043) and the dashboard UI (T-050) are the least certain tasks, and the real statement formats are unknown (R-1, RQ-9). Re-estimate after Sprint 3.
 
 ## 9. Risks
@@ -276,7 +289,7 @@ Sprint 0 local total: 10 tasks (see section 2 for hours). Later tasks with no de
 | ID | Risk | Effect | Mitigation |
 |---|---|---|---|
 | RP-1 | Owner AWS or SES accounts arrive late | Only Deploy group (T-007, T-064, T-065, T-069) is blocked; local MVP is not | Accounts requested only at the Owner's "deploy"; mailpit covers local email |
-| RP-2 | Prototype changes after Checkpoint C | Re-opens 21 design-dependent tasks (123 h) | Freeze tokens and screens at approval; change request goes through CEO |
+| RP-2 | Prototype changes after Checkpoint C | Re-opens 24 design-dependent tasks (130 h) | Freeze tokens and screens at approval; change request goes through CEO |
 | RP-3 | Real statement formats differ from the generic template (R-1, RQ-9) | Parser tasks T-033, T-042, T-043 move to the high estimate or beyond | Template first; mapping screen; manual fallback (FR-10); re-estimate after S3 |
 | RP-4 | openpyxl maintenance risk (last release June 2024) and XML attacks | Security fixes or parser swap | defusedxml; zip-bomb test in T-060; parser behind an interface |
 | RP-5 | Tester capacity is not in estimates | Verification queue slows every sprint | Tester verifies per task; smoke regression per sprint; full regression only in T-067 |
@@ -285,6 +298,8 @@ Sprint 0 local total: 10 tasks (see section 2 for hours). Later tasks with no de
 | RP-8 | Legal exposure: DPDP Act applicability not verified (R-6) | Public launch blocked until lawyer check | Owner arranges lawyer check before real users; not a dev task; no real data in staging |
 | RP-9 | SES sandbox limits and production access lead time unknown | Verification and reset emails fail for real users after deploy | Request production access in T-069 at the Owner's "deploy" (Deploy group) |
 | RP-10 | Users expect PDF statements and category breakdown (persona Rahul) | Scope pressure after first release | Deferred items T-103, T-105 with Owner decision (OQ 4, OQ 5) |
+| RP-11 | Reorder adds scope to S6: holdings table T-114 (not in the old plan) makes S6 11 tasks, 53 h, about 1.8 weeks | S6 slips past one week; investments demo later than SIP import | Owner decides whether investments become a separate sprint (OQ 15); T-114 estimate is a PM estimate (4 to 9 h) |
+| RP-12 | Investment purchases (SIP debits) are not tagged by the bank import, so FR-16 exclusion from spending has no mechanism yet | Net savings wrong if SIP debits count as spending | Owner decides (OQ 14); if yes, the tag is added to T-039 before S5 |
 
 ## 10. Assumptions
 
@@ -316,6 +331,8 @@ Status: **RESOLVED by Owner 2026-11-30 ("go", all defaults).** Answers are in th
 11. Real users: production deploy (T-068) only after tester sign-off, Owner OK and a lawyer check on DPDP (R-6)? Default: yes; staging keeps fake data only.
 12. Capacity: one developer at 30 productive h/week? Default: yes; tell me if you have more or fewer hours.
 13. If the prototype changes, do you accept the re-estimate of the design-dependent tasks? Default: yes, reported at the next checkpoint.
+14. (Reorder 2026-11-30) Investment purchases such as SIP debits are excluded from spending (FR-16). How are they identified? Default: the user tags the row as "investment purchase" in the preview, the same way transfers are tagged (OQ 6); untagged debits count as spending. T-039 does not yet include this tag, so it would be added.
+15. (Reorder 2026-11-30) Investments (SIP and stock import, then investment dashboard) sit in one sprint S6 (11 tasks, 53 h). Do you want investments as a separate sprint? Default: no, keep S6. A separate sprint would renumber privacy to S8 and hardening to S9, and the "Sprint 8" references in decisions.md would need updating.
 
 ### Resolved answers (Owner, 2026-11-30)
 
@@ -345,4 +362,5 @@ Status: **RESOLVED by Owner 2026-11-30 ("go", all defaults).** Answers are in th
 - Restore, backup and deploy steps in the runbook (T-066) are not verified until the Deploy group runs.
 - AWS prices and the arch s.13 figures were not re-checked.
 - No legal research. DPDP applicability is unverified (carried from requirements; R-6).
-- Tester has not reviewed the v1.0 plan edits. Calculated 2026-11-30: 17 of 66 MVP-local tasks Verified (25.8%). Added 2026-11-30: T-108 to T-110 (Sprint 8, from Sprint 1 review findings S1-1, S1-2 and CSP).
+- Tester has not reviewed the v1.0 plan edits. Added 2026-11-30: T-108 to T-110 (Sprint 8, from Sprint 1 review findings S1-1, S1-2 and CSP).
+- Reorder v1.1 (2026-11-30): new tasks T-111 to T-114 and the split rows are PM estimates, not checked with the developer or tester. The holdings table (T-114) comes from the Owner's reorder wording, not from a BA user story; BA to confirm the story link. Open Questions 14 and 15 are unanswered; defaults apply until the Owner answers. The sprint-level developer and tester hours in section 2 were recalculated by `docs/.pm/totals.py`, which was fixed to match role text such as "developer (DevOps paused)".

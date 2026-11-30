@@ -77,7 +77,7 @@ def main():
         rows = [t for t in tasks if t["group"] == s]
         mvp_rows += rows
         r = summarise(rows)
-        roles = {k: sum(t["point"] for t in rows if t["role"] == k)
+        roles = {k: sum(t["point"] for t in rows if t["role"].split()[0] == k)
                  for k in ("developer", "devops", "tester")}
         print(f"{s} | {r['n']} | {r['design']} | {r['point']} | {r['low']} | {r['high']} | "
               f"{roles['developer']}/{roles['devops']}/{roles['tester']}")
