@@ -21,3 +21,9 @@ docs/qa/**/*.tmp
 
 # Generated large fixtures (T-010)
 tests/fixtures/generated/
+
+# Env variants and local DBs (keep the example tracked)
+.env.*
+!.env.example
+*.sqlite3
+db.sqlite3
