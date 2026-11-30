@@ -51,6 +51,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      app:
+        condition: service_started
     working_dir: /work
     volumes:
       - ./:/work:ro
@@ -64,9 +66,10 @@ services:
       DB_HOST: db
       DB_PORT: "5432"
       PYTHONDONTWRITEBYTECODE: "1"
+      LIVE_APP_URL: http://app:8000  # live-container static check (tests/integration/test_live_static.py)
     command: >
       sh -c "pip install --no-cache-dir --user -q -r requirements-dev.txt &&
-      python -m pytest -p no:cacheprovider"
+      python -m pytest -p no:cacheprovider -rs"
 
 volumes:
   pgdata:

@@ -8,6 +8,8 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY src/ /app/src/
+RUN cd /app/src \
+    && SECRET_KEY=build-time-only DJANGO_SETTINGS_MODULE=config.settings.dev python manage.py collectstatic --noinput
 RUN useradd --create-home --uid 10001 appuser && chown -R appuser /app
 USER appuser
 

@@ -1,7 +1,7 @@
 """Staging settings. SECRET_KEY, ALLOWED_HOSTS and DB_* are mandatory;"""
 
 from .base import *  # noqa: F403
-from .base import env, env_bool, postgres_from_env
+from .base import STORAGES, env, env_bool, postgres_from_env
 
 DEBUG = False
 SECRET_KEY = env("SECRET_KEY")
@@ -16,3 +16,7 @@ SECURE_HSTS_SECONDS = 31536000
 SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 SECURE_CONTENT_TYPE_NOSNIFF = True
 EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+STORAGES = {
+    **STORAGES,
+    "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
+}

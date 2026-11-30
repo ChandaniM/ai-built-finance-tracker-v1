@@ -27,3 +27,5 @@ tests/fixtures/generated/
 !.env.example
 *.sqlite3
 db.sqlite3
+
+src/staticfiles/
