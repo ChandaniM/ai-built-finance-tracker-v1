@@ -1,0 +1,13 @@
+{% extends "base_auth.html" %}
+{% block title %}Confirm email - Finance Tracker{% endblock %}
+{% block content %}
+{% if ok %}
+<h1>Email confirmed</h1>
+<div class="callout ok" role="status"><div>Thank you. Your email address is confirmed.</div></div>
+<a class="btn" href="/" style="width:100%">Continue</a>
+{% else %}
+<h1>This link no longer works</h1>
+<div class="callout warn" role="alert"><div>The link was already used, has expired, or is not valid. Sign in and ask for a new one.</div></div>
+<a class="btn" href="{% url 'accounts:login' %}" style="width:100%">Sign in</a>
+{% endif %}
+{% endblock %}
