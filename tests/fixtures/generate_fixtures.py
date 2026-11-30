@@ -70,6 +70,7 @@ def col(n):
 
 def write_xlsx(path, header, rows, numeric_cols=()):
     """Minimal valid single-sheet XLSX, standard library only."""
+
     def cell(r, c, v):
         ref = f"{col(c)}{r}"
         if c in numeric_cols and v != "":
@@ -121,7 +122,9 @@ def check_expected():
 def small():
     check_expected()
     write_csv(HERE / "bank_statement.csv", BANK_HEADER, bank_with_balance())
-    write_xlsx(HERE / "bank_statement.xlsx", BANK_HEADER, bank_with_balance(), numeric_cols=(2, 3, 4))
+    write_xlsx(
+        HERE / "bank_statement.xlsx", BANK_HEADER, bank_with_balance(), numeric_cols=(2, 3, 4)
+    )
     write_csv(HERE / "sip_holdings.csv", SIP_HEADER, SIP_ROWS)
     write_xlsx(HERE / "sip_holdings.xlsx", SIP_HEADER, SIP_ROWS, numeric_cols=(1, 2, 3))
     write_csv(HERE / "stock_holdings.csv", STOCK_HEADER, STOCK_ROWS)
@@ -147,7 +150,9 @@ def small():
         [["a", "b", "c", "d"], ["e", "f", "g", "h"]],
     )
     # wrong type: harmless fake files
-    (HERE / "wrong_type_fake.exe").write_bytes(b"MZ" + b"FAKE NOT A REAL EXECUTABLE. Test fixture only.\n" * 3)
+    (HERE / "wrong_type_fake.exe").write_bytes(
+        b"MZ" + b"FAKE NOT A REAL EXECUTABLE. Test fixture only.\n" * 3
+    )
     # PNG magic bytes but .csv extension (content/extension mismatch)
     (HERE / "png_disguised_as_statement.csv").write_bytes(b"\x89PNG\r\n\x1a\n" + b"\x00" * 64)
     (HERE / "notes.txt").write_text("Plain text file, not a statement.\n")
@@ -173,9 +178,17 @@ def large():
     assert p.stat().st_size == limit + 1
     # exactly 20,000 rows (allowed) and 20,001 rows (over the row cap)
     for n in (20000, 20001):
-        write_csv(out / f"rows_{n}.csv", BANK_HEADER, [["01/10/2026", f"ROW {i}", "1.00", "", "1.00"] for i in range(n)])
+        write_csv(
+            out / f"rows_{n}.csv",
+            BANK_HEADER,
+            [["01/10/2026", f"ROW {i}", "1.00", "", "1.00"] for i in range(n)],
+        )
     # 1,000 rows for the performance target (FR-7: under 10 s)
-    write_csv(out / "rows_1000.csv", BANK_HEADER, [["01/10/2026", f"ROW {i}", "1.00", "", "1.00"] for i in range(1000)])
+    write_csv(
+        out / "rows_1000.csv",
+        BANK_HEADER,
+        [["01/10/2026", f"ROW {i}", "1.00", "", "1.00"] for i in range(1000)],
+    )
 
 
 if __name__ == "__main__":

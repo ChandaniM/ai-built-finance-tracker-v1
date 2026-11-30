@@ -17,6 +17,8 @@ select = ["E", "F", "I", "B", "UP", "S", "DJ"]
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101"]
 "src/config/settings/*.py" = ["F403", "F405"]
+# Generator script (T-010): long inline XML/CSV literals are intentional.
+"tests/fixtures/generate_fixtures.py" = ["E501", "B007"]
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "config.settings.dev"

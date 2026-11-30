@@ -43,5 +43,30 @@ services:
     ports:
       - "127.0.0.1:8000:8000"
 
+  # Test runner against the real PostgreSQL (T-006). Run: docker compose run --rm test
+  # Mounts the repo read-only; installs dev requirements into the container user site (not the image).
+  test:
+    profiles: ["test"]
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    working_dir: /work
+    volumes:
+      - ./:/work:ro
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+      SECRET_KEY: local-dev-only-not-a-secret
+      DB_ENGINE: django.db.backends.postgresql
+      DB_NAME: finance_tracker
+      DB_USER: finance_tracker
+      DB_PASSWORD: local-dev-only
+      DB_HOST: db
+      DB_PORT: "5432"
+      PYTHONDONTWRITEBYTECODE: "1"
+    command: >
+      sh -c "pip install --no-cache-dir --user -q -r requirements-dev.txt &&
+      python -m pytest -p no:cacheprovider"
+
 volumes:
   pgdata:
