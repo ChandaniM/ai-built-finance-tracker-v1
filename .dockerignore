@@ -1,0 +1,9 @@
+.git
+.venv
+.cache
+.tools
+.env
+docs
+**/__pycache__
+**/*.pyc
+src/db.sqlite3

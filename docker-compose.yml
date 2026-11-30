@@ -1,0 +1,47 @@
+# LOCAL DEVELOPMENT ONLY. Values below are dummy local credentials, not secrets.
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: finance_tracker
+      POSTGRES_USER: finance_tracker
+      POSTGRES_PASSWORD: local-dev-only
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U finance_tracker -d finance_tracker"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:8025:8025" # web UI
+      - "127.0.0.1:1025:1025" # SMTP
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.dev
+      SECRET_KEY: local-dev-only-not-a-secret
+      ALLOWED_HOSTS: localhost,127.0.0.1
+      DB_ENGINE: django.db.backends.postgresql
+      DB_NAME: finance_tracker
+      DB_USER: finance_tracker
+      DB_PASSWORD: local-dev-only
+      DB_HOST: db
+      DB_PORT: "5432"
+      EMAIL_HOST: mailpit
+      EMAIL_PORT: "1025"
+      DEFAULT_FROM_EMAIL: noreply@finance-tracker.local
+    ports:
+      - "127.0.0.1:8000:8000"
+
+volumes:
+  pgdata:
