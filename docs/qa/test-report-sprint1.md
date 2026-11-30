@@ -65,3 +65,41 @@ Visual match to design/PNGs and show/hide password JS (no browser); screen reade
 
 ## Verdicts
 T-013 Verified, T-014 Verified, T-015 Verified, T-016 Verified. No false developer claims found; no incident logged.
+
+---
+# Sprint 1 part 2: T-017 to T-020 (tester, 2026-11-30)
+Method: re-ran everything myself. `docker compose run --rm test` = 131 passed; `ruff check` clean; `ruff format --check` 62 files formatted; `makemigrations --check --dry-run` = No changes detected. Live checks ran inside the app container against gunicorn and mailpit (urllib, throwaway users, deleted after; scratch script removed). Session age was shifted in the DB.
+
+| Task | Criterion | Result | Evidence |
+|---|---|---|---|
+| T-017 | Generic response for unknown email | Pass | known and unknown both 200, bodies identical apart from the address; no mail for unknown |
+| T-017 | Mail arrives in mailpit | Pass | 1 mail "Reset your Finance Tracker password" to the known address |
+| T-017 | Only hash stored, expiring | Pass | DB: 64-char hash, raw value not found, TTL 30 min; expired token 410, garbage token 410 |
+| T-017 | Single use | Pass | first valid POST 302; reuse GET 410, POST 410; old password rejected, new accepted; weak password 400; other session ended |
+| T-017 | Resend throttle | Pass | 2 quick requests, 1 mail |
+| T-017 | No secrets in logs (arch s.6 leaks via logs) | FAIL | see S1-5 |
+| T-018 | 30-min idle enforced server-side | Pass | at 1801 s idle: status 401, normal page 302 to sign-in, session row deleted |
+| T-018 | Polling does not extend | Pass | status polls at 25 min idle read 299 then 297 s; last_activity unchanged |
+| T-019 | Entry blocked until consent | Pass | signed in without consent: `/` 302 to `/consent/`; POST without tick 400, 0 rows |
+| T-019 | Recorded with time and version | Pass | 1 row, version 2026-11-30.1, given_at set |
+| T-019 | Notice says 14 days; declined path | Pass | "14 days" in consent page; declined page 200, data still blocked |
+| T-020 | Anonymous / no consent / consented walk | Pass | anon `/`, `/consent/`, `/consent/declined/` 302 to login; status 401; no consent 302 to consent; consented `/` 200; `/healthz/` public 200 |
+| T-020 | User A cannot read B | Pass, limited | manager tests only (Consent is the only user-owned model; no HTTP data endpoint exists). Route-walk test skips routes with `<param>`. Each later model needs its own isolation test |
+
+## Bugs
+| ID | Severity | Finding |
+|---|---|---|
+| S1-5 | Medium | Raw password-reset token written to the app log. Repro: request a reset, open the link, submit a weak password; Django logs `Bad Request: /accounts/reset/<token>/` while the token is still LIVE (6 `Gone:` lines hold spent or garbage tokens; 7 matches in total). Anyone reading logs within 30 min could take over the account. Fix: redact the path in logging (filter on django.request) or avoid logging 4xx for this route. Sample (redacted): `Bad Request: /accounts/reset/***/`. |
+| S1-6 | Low | Timeout fires about 1 s early: `int()` truncation means a session idle 1799.01 s is already signed out (1795 s still OK). |
+| S1-7 | Low | Guard is opt-in per view (decorator); the route-walk test skips parameterised routes, so a new `<id>` data route without the decorator would not be caught. |
+
+## Notes
+- Stray `docs/04-plan.md-E`: a stale sed backup from 22:23 (T-013 to T-020 all "Not started"); not made by the developer's tasks, left untracked and not deleted. Safe to delete.
+- Developer admitted a `cp` to /tmp (against the folder rule); no evidence beyond the admission; no data involved. Not logged as a false claim, but noted.
+- Developer claims matched what I found (tests, counts, behaviour). No false claim; no incident logged.
+
+## Not verified
+Warning-dialog JS (session.js) and visual match to prototype (no browser). Real 30-minute wait (time shift only). Keyboard and screen reader. Gunicorn access-log config (only the Django log checked).
+
+## Verdicts
+T-017 FAILED (S1-5; set In progress), T-018 Verified, T-019 Verified, T-020 Verified (with S1-7 caveat).
