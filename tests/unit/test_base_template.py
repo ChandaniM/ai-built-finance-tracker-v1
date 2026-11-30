@@ -10,7 +10,13 @@ NAV_LABELS = ["Dashboard", "Expenses", "Investments", "Imports", "Account"]
 
 
 @pytest.fixture
-def html(client):
+def html(client, db):
+    from apps.accounts.models import User
+    from apps.profiles.models import record_consent
+
+    user = User.objects.create_user("shell@example.com", "correct horse battery staple")
+    record_consent(user)
+    client.force_login(user)
     response = client.get("/")
     assert response.status_code == 200
     return response.content.decode()

@@ -2,7 +2,10 @@ from django.db import connection
 from django.http import HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import render
 
+from .guards import consent_required
 
+
+@consent_required
 def home(request: HttpRequest) -> HttpResponse:
     """PLACEHOLDER home page (T-005). Replaced by the real landing page in a later task."""
     return render(request, "home.html", {"active": "dashboard"})

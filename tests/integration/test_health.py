@@ -15,9 +15,3 @@ def test_health_reports_db_down(client, monkeypatch):
 
     monkeypatch.setattr(connection, "cursor", boom)
     assert client.get("/healthz/").status_code == 503
-
-
-def test_home_placeholder(client):
-    response = client.get("/")
-    assert response.status_code == 200
-    assert b"Finance Tracker" in response.content

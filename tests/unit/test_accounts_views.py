@@ -23,6 +23,10 @@ def client():
     return Client(enforce_csrf_checks=True)
 
 
+def authed(client):
+    return "_auth_user_id" in client.session
+
+
 def csrf_post(client, url, data):
     client.get(url)
     data = {**data, "csrfmiddlewaretoken": client.cookies["csrftoken"].value}
@@ -50,7 +54,7 @@ def test_signup_creates_account_logs_in_and_emails(client):
     u = User.objects.get(email="asha@example.com")
     assert u.password.startswith("argon2$")
     assert not u.is_email_verified
-    assert client.get("/").context["user"].is_authenticated
+    assert authed(client)
     assert len(mail.outbox) == 1 and mail.outbox[0].to == ["asha@example.com"]
 
 
@@ -168,9 +172,9 @@ def test_resend_requires_login():
 
 def test_banner_shown_until_verified(client):
     _signup(client)
-    assert "Confirm your email" in client.get("/").content.decode()
+    assert "Confirm your email" in client.get("/", follow=True).content.decode()
     Client().get(link_from_outbox())
-    assert "Confirm your email" not in client.get("/").content.decode()
+    assert "Confirm your email" not in client.get("/", follow=True).content.decode()
 
 
 # ---------------- T-016 ----------------
@@ -191,11 +195,11 @@ def test_login_page_renders():
 
 def test_login_success_and_logout(client, user):
     assert login(client, "ASHA@example.com", PW).status_code == 302
-    assert client.get("/").context["user"].is_authenticated
+    assert authed(client)
     client.post(
         reverse("accounts:logout"), {"csrfmiddlewaretoken": client.cookies["csrftoken"].value}
     )
-    assert not client.get("/").context["user"].is_authenticated
+    assert not authed(client)
 
 
 def test_logout_get_not_allowed(client, user):
@@ -234,7 +238,7 @@ def test_throttle_locks_after_5_failures_even_with_right_password(client, user):
     r = login(client, "asha@example.com", PW)
     assert r.status_code == 429
     assert "Too many sign-in attempts" in r.content.decode()
-    assert not client.get("/").context["user"].is_authenticated
+    assert not authed(client)
 
 
 def test_throttle_applies_to_unknown_emails_too(client):

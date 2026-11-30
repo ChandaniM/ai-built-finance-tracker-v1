@@ -40,6 +40,7 @@ INSTALLED_APPS = [
     "axes",  # login throttling (T-016)
     "apps.core",
     "apps.accounts",
+    "apps.profiles",
 ]
 
 MIDDLEWARE = [
@@ -49,6 +50,7 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
+    "apps.accounts.middleware.IdleTimeoutMiddleware",  # 30-min inactivity (T-018)
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
     "axes.middleware.AxesMiddleware",  # must be last
@@ -67,6 +69,7 @@ TEMPLATES = [
                 "django.template.context_processors.request",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "apps.accounts.context.session_settings",
             ],
         },
     },
@@ -122,8 +125,10 @@ DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "noreply@finance-track
 X_FRAME_OPTIONS = "DENY"
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
-SESSION_COOKIE_AGE = 30 * 60  # 30 min idle timeout default (arch s.6)
-SESSION_SAVE_EVERY_REQUEST = True
+SESSION_COOKIE_AGE = 30 * 60  # backstop; the real idle check is IdleTimeoutMiddleware
+SESSION_SAVE_EVERY_REQUEST = False  # the idle middleware writes the session on every normal request
+SESSION_IDLE_TIMEOUT_SECONDS = 30 * 60  # FR-20 / AQ-10
+SESSION_WARNING_SECONDS = 5 * 60  # warn this long before sign-out (not in the prototype)
 
 # --- Authentication (T-013, T-016; arch s.6) ---
 AUTH_USER_MODEL = "accounts.User"
@@ -163,3 +168,10 @@ AXES_ENABLE_ACCESS_FAILURE_LOG = False
 EMAIL_VERIFY_HOURS = 24
 EMAIL_VERIFY_RESEND_SECONDS = 60
 CSRF_COOKIE_SAMESITE = "Lax"
+
+# Password reset link lifetime, minutes (prototype copy says 30) (T-017).
+PASSWORD_RESET_MINUTES = 30
+PASSWORD_RESET_RESEND_SECONDS = 60
+
+# Disclosed in the privacy notice (AQ-6, arch s.6). Change the notice version if this changes.
+BACKUP_RETENTION_DAYS = 14

@@ -84,3 +84,62 @@ def test_wrong_login_shows_generic_error_without_revealing_account():
     )
     assert status == 400
     assert "Email or password is incorrect" in html
+
+
+# ---------------- Sprint 1 part 2 (T-017 to T-020), live container ----------------
+def _mail_for(email):
+    msgs = json.load(urllib.request.urlopen(f"{MAIL}/api/v1/search?query=to:{email}", timeout=10))
+    return [
+        json.load(urllib.request.urlopen(f"{MAIL}/api/v1/message/{m['ID']}", timeout=10))
+        for m in msgs["messages"]
+    ]
+
+
+def test_live_password_reset_email_changes_password_and_link_is_single_use():
+    email = f"live-{uuid.uuid4().hex[:8]}@example.test"
+    op, jar = session()
+    assert form_post(op, jar, APP + "/accounts/signup/", {"email": email, "password": PW})[0] == 302
+    op2, jar2 = session()
+    assert form_post(op2, jar2, APP + "/accounts/reset/", {"email": email})[0] == 200
+    reset_mail = [m for m in _mail_for(email) if "Reset your" in m["Subject"]]
+    assert len(reset_mail) == 1
+    link = re.search(r"https?://[^/\s]+(/accounts/reset/[\w-]+/)", reset_mail[0]["Text"]).group(1)
+    new = "purple monkey dishwasher lamp"
+    status, _, headers = form_post(op2, jar2, APP + link, {"password": new})
+    assert status == 302
+    assert call(session()[0], APP + link)[0] == 410  # single use
+    op3, jar3 = session()
+    assert (
+        form_post(op3, jar3, APP + "/accounts/login/", {"username": email, "password": PW})[0]
+        == 400
+    )
+    assert (
+        form_post(op3, jar3, APP + "/accounts/login/", {"username": email, "password": new})[0]
+        == 302
+    )
+
+
+def test_live_unknown_email_reset_gives_same_status_and_sends_nothing():
+    email = f"nobody-{uuid.uuid4().hex[:8]}@example.test"
+    op, jar = session()
+    status, html, _ = form_post(op, jar, APP + "/accounts/reset/", {"email": email})
+    assert status == 200 and "a reset link is on its way" in html
+    assert _mail_for(email) == []
+
+
+def test_live_consent_gate_then_data_page_and_timeout_status():
+    email = f"live-{uuid.uuid4().hex[:8]}@example.test"
+    op, jar = session()
+    assert form_post(op, jar, APP + "/accounts/signup/", {"email": email, "password": PW})[0] == 302
+    status, _, headers = call(op, APP + "/")
+    assert status == 302 and headers["Location"] == "/consent/"
+    status, html, _ = form_post(op, jar, APP + "/consent/", {})
+    assert status == 400 and "Tick the box" in html
+    assert form_post(op, jar, APP + "/consent/", {"consent": "on"})[0] == 302
+    status, html, _ = call(op, APP + "/")
+    assert status == 200 and "session-dialog" in html
+    status, body, _ = call(op, APP + "/accounts/session/status/")
+    assert status == 200 and 1700 < json.loads(body)["seconds_left"] <= 1800
+    # anonymous visitor is sent to sign-in
+    status, _, headers = call(session()[0], APP + "/")
+    assert status == 302 and headers["Location"].startswith("/accounts/login/")

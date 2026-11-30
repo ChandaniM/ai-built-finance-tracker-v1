@@ -27,7 +27,7 @@ def _get(path: str):
 
 
 def test_every_static_file_referenced_by_page_is_served():
-    page = _get("/")
+    page = _get("/accounts/login/")  # "/" now needs login and consent (T-020)
     assert page.status == 200
     urls = REF.findall(page.read().decode())
     assert urls, "page references no /static/ files; template or regex changed"
