@@ -65,7 +65,7 @@ Columns: Est = focused hours (low to high). Design-dep: yes if the UI needs the 
 | T-009 | Email wiring, LOCAL ONLY: mailpit container in docker compose catches all mail; sender address set by environment variable. SES part moved to T-069 (Deploy) | E0 | 2 (1-3) | T-004 | FR-20 (reset by email, local catcher); AQ-4 | no | devops | Not started |
 | T-010 | Made-up test fixtures: bank CSV and XLSX, SIP, stock, wrong-type, oversized, unknown-column files, with hand-calculated expected totals | E0 | 8 (6-12) | T-002 | RQ-9; AQ-8; R-4; US-4 | no | tester | Not started |
 | T-011 | Apply approved design tokens to base template: CSS variables, base layout, skip link, landmarks | E0 | 6 (4-8) | T-005, Checkpoint B prototype (approved 2026-11-30; tester fix-round re-check pending) | NFR Accessibility; arch s.7 | yes | developer | Not started |
-| T-012 | Pull request template with Definition of Done checklist (tester-verified status) | E0 | 2 (1-3) | T-001 | CLAUDE.md Definition of Done | no | developer | Not started |
+| T-012 | Pull request template with Definition of Done checklist (tester-verified status) | E0 | 2 (1-3) | T-001 | CLAUDE.md Definition of Done | no | developer | Done (self-reported) |
 
 ### S1
 
