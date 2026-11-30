@@ -95,10 +95,10 @@ Columns: Est = focused hours (low to high). Design-dep: yes if the UI needs the 
 |---|---|---|---|---|---|---|---|---|
 | T-021 | Profile model: name, age, monthly salary, annual CTC, onboarding_step; money as numeric(14,2) | E2 | 4 (3-6) | T-013 | FR-1; arch s.4 | no | developer | Verified (by tester) |
 | T-022 | Validators: age whole number 18-100; salary and CTC positive INR; warning (not block) when CTC < 12 x monthly salary | E2 | 6 (4-8) | T-021 | FR-2; FR-3; US-1 (age 17, salary 0 or negative) | no | developer | Verified (by tester) |
-| T-023 | Step 1 form UI: labels, inline errors, CTC warning, keyboard use | E2 | 6 (4-9) | T-022, T-011 | FR-1; FR-2; FR-3; US-1 | yes | developer | In progress (tester: S2-1 slip control not per design, S2-2 copy; see docs/qa/test-report-sprint2.md) |
+| T-023 | Step 1 form UI: labels, inline errors, CTC warning, keyboard use | E2 | 6 (4-9) | T-022, T-011 | FR-1; FR-2; FR-3; US-1 | yes | developer | Done (self-reported, fix round 1 of S2-1..S2-5; awaiting tester re-verify) |
 | T-024 | Under-18 submit saves nothing (no profile, file or draft); test asserts zero rows and zero files | E2 | 3 (2-4) | T-023 | FR-23; US-1 (age 17 saves nothing) | no | developer | Verified (by tester) |
 | T-025 | Salary slip storage: PDF/JPG/PNG allow-list, 10 MB limit, content check (python-magic), stored outside public web path | E2 | 8 (6-12) | T-021 | FR-4; FR-24; NFR Security; US-1 (.exe or 25 MB rejected, nothing stored) | no | developer | Verified (by tester) |
-| T-026 | Attach slip on step 1 and save: valid submit stores slip and moves to step 2 | E2 | 5 (3-7) | T-023, T-025 | US-1 (2 MB PDF saved, move to step 2) | yes | developer | In progress (tester: S2-1 slip control not per design; see docs/qa/test-report-sprint2.md) |
+| T-026 | Attach slip on step 1 and save: valid submit stores slip and moves to step 2 | E2 | 5 (3-7) | T-023, T-025 | US-1 (2 MB PDF saved, move to step 2) | yes | developer | Done (self-reported, fix round 1 of S2-1; awaiting tester re-verify) |
 | T-027 | Step 2 skip and resume: progress kept via onboarding_step | E2 | 4 (3-6) | T-026 | FR-5 | no | developer | Verified (by tester) |
 
 ### S3

@@ -24,6 +24,40 @@ def home(request: HttpRequest) -> HttpResponse:
     return render(request, "home.html", context)
 
 
+# Sidebar sections that are not built yet. Plain statements only: no dates, no fake data.
+SECTIONS = {
+    "expenses": (
+        "Expenses",
+        "Here you will see and add your spending: cash expenses and the rows from your bank files.",
+    ),
+    "investments": (
+        "Investments",
+        "Here you will see your SIPs and stock holdings and what you have put in so far.",
+    ),
+    "imports": (
+        "Imports",
+        "Here you will upload bank, SIP and stock files, check them, and then save them.",
+    ),
+    "account": (
+        "Account",
+        "Here you will manage your account and your data, including deleting everything we hold.",
+    ),
+}
+
+
+def make_section(key: str):
+    title, what = SECTIONS[key]
+
+    @consent_required
+    def view(request: HttpRequest) -> HttpResponse:
+        """PLACEHOLDER page (labelled): the feature is not built; says so plainly."""
+        context = {"active": key, "title": title, "what": what}
+        return render(request, "coming_soon.html", context)
+
+    view.__name__ = f"section_{key}"
+    return view
+
+
 def health(request: HttpRequest) -> JsonResponse:
     """Liveness plus database check. Returns no user data."""
     try:

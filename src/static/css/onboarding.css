@@ -10,8 +10,26 @@
 .stepper li.done .dot{background:var(--c-gain);border-color:var(--c-gain);color:#fff}
 .stepper li+li::before{content:"";width:24px;height:2px;background:var(--c-line-strong)}
 .saved{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--c-muted);font-weight:600}
-.drop{border:2px dashed var(--c-line-strong);border-radius:var(--r-card);padding:20px;background:#FAFBFC}
-.drop input[type=file]{display:block;max-width:100%;min-height:44px;font:inherit}
+/* Drop zone (prototype styles.css .drop). Native input is shown until JS adds .enhanced. */
+.drop{border:2px dashed var(--c-line-strong);border-radius:var(--r-card);padding:24px;text-align:center;background:#FAFBFC;position:relative}
+.drop.over{background:var(--c-info-bg);border-color:var(--c-info)}
+.drop-ico{color:var(--c-brand);line-height:0}
+.drop-title{font-weight:700;margin:8px 0 0}
+.drop-sub{font-size:14px;color:var(--c-muted);margin:2px 0 0}
+.drop input[type=file]{display:block;max-width:100%;min-height:44px;font:inherit;margin:8px auto 0}
+.drop .drop-btn{display:none;margin-top:8px;cursor:pointer}
+.drop.enhanced .drop-btn{display:inline-flex}
+.drop.enhanced input[type=file]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;min-height:0}
+.drop.enhanced input[type=file]:focus-visible+.drop-btn{outline:3px solid var(--c-focus);outline-offset:2px}
+.drop.enhanced.has-file .drop-btn{display:none}
+.drop .chip{display:flex;align-items:center;gap:12px;padding:10px 14px;margin-top:12px;border:1px solid var(--c-line);border-radius:var(--r-ctl);background:#fff;text-align:left}
+.drop .chip[hidden]{display:none}
+.drop .chip .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.topbar .who{margin-left:auto;display:flex;gap:12px;align-items:center;font-size:14px;color:var(--c-on-brand-muted);min-width:0}
+.topbar .who .em{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:36vw}
+.topbar .who form{margin:0}
+.topbar .signout{min-height:44px;padding:0 12px;border-radius:var(--r-ctl);border:2px solid var(--c-on-brand-muted);background:transparent;color:var(--c-on-brand);font:700 14px var(--f-ui);cursor:pointer}
+.topbar .signout:hover{background:var(--nav-hover)}
 .list{list-style:none;margin:0;padding:0}
 .list li{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--c-line);flex-wrap:wrap}
 .list li:last-child{border-bottom:0}

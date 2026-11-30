@@ -239,7 +239,7 @@ def test_exe_rejected_with_reason_and_nothing_stored(client, media):
     html = r.content.decode()
     assert r.status_code == 400
     assert "That file is not a PDF, JPG or PNG. Only those three are accepted." in html
-    assert "Nothing was stored" in html
+    assert "Choose the file again." in html
     assert counts() == (0, 0) and files_on_disk(media) == []
 
 

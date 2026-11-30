@@ -14,7 +14,7 @@
   --nav-hover: rgba(255, 255, 255, 0.1); --nav-active: rgba(255, 255, 255, 0.16);
   --r-card: 12px; --r-ctl: 8px; --r-pill: 999px;
   --shadow-float: 0 8px 24px rgba(15, 31, 51, 0.16);
-  /* Manrope / IBM Plex Mono are NOT bundled yet (see docs/decisions.md): system fallback is used. */
+  /* Manrope / IBM Plex Mono are self-hosted: see fonts.css and static/fonts/. System fonts are the fallback. */
   --f-ui: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --f-num: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;

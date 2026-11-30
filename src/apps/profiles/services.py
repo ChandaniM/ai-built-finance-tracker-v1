@@ -63,7 +63,8 @@ def submit_step1(user, data, files) -> Step1Result:
         try:
             mime = check_slip(upload)
         except UploadError as exc:
-            result.errors["slip"] = str(exc)
+            # A file WAS sent and refused. Browsers cannot re-fill a file input, so say so (S2-5).
+            result.errors["slip"] = f"{exc} Choose the file again."
     if result.errors:
         return result
 

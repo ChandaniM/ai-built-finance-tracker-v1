@@ -20,11 +20,21 @@
   <div class="field">
     <label for="slip">Salary slip</label>
     <div class="hint" id="slip-h" style="margin:-2px 0 8px">PDF, JPG or PNG, up to 10 MB. We store it for you; we do not read it. Type the figures above yourself.</div>
-    <div class="drop"><input type="file" id="slip" name="slip" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" aria-describedby="slip-h{% if errors.slip %} slip-e{% endif %}"{% if errors.slip %} aria-invalid="true"{% endif %}></div>
-    {% if errors.slip %}<div class="err" id="slip-e" role="alert"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5v4M8 10.8v.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>{{ errors.slip }}{% if errors.slip %} Nothing was stored. Choose the file again.{% endif %}</span></div>{% endif %}
+    {# Drop zone (S2-1). Works with JS off: the native file input stays visible until slip.js adds .enhanced. #}
+    <div class="drop" id="slip-drop" data-max-bytes="{{ max_upload_bytes }}">
+      <div class="drop-ico" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 36 36" focusable="false"><path d="M18 24V8M11 14l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 24v5h24v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+      <p class="drop-title">Drop your salary slip here</p>
+      <p class="drop-sub">or choose a file &middot; PDF, JPG, PNG &middot; max 10 MB</p>
+      <input class="native" type="file" id="slip" name="slip" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" aria-describedby="slip-h{% if errors.slip %} slip-e{% endif %}"{% if errors.slip %} aria-invalid="true"{% endif %}>
+      <label class="btn secondary drop-btn" for="slip">Choose file</label>
+      <div class="chip" id="slip-chip" hidden><span class="nm" id="slip-name"></span><span class="small muted num" id="slip-size"></span><button type="button" class="btn ghost sm" id="slip-remove">Remove<span class="sr"> selected file</span></button></div>
+    </div>
+    {% if file_was_chosen %}<div class="hint" id="slip-note" role="status" style="margin-top:8px">For security, your browser clears the chosen file. Please choose it again.</div>{% endif %}
+    <div class="err" id="slip-ce" role="alert" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5v4M8 10.8v.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span id="slip-ce-text"></span></div>
+    {% if errors.slip %}<div class="err" id="slip-e" role="alert"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5v4M8 10.8v.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>{{ errors.slip }}</span></div>{% endif %}
   </div>
   <div class="btn-row" style="margin-top:8px"><button class="btn" type="submit">Save and continue</button><span class="saved">Progress is saved each step</span></div>
 </form>
 </div>
 {% endblock %}
-{% block scripts %}<script src="{% static 'js/step1.js' %}" defer></script>{% endblock %}
+{% block scripts %}<script src="{% static 'js/step1.js' %}" defer></script><script src="{% static 'js/slip.js' %}" defer></script>{% endblock %}

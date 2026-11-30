@@ -48,7 +48,11 @@ def step1(request: HttpRequest) -> HttpResponse:
     if get_profile(request.user) is not None:
         return redirect("profiles:step2")
     if request.method == "GET":
-        return render(request, "profiles/step1.html", {"flat": True, "form": {}, "errors": {}})
+        return render(
+            request,
+            "profiles/step1.html",
+            {"flat": True, "form": {}, "errors": {}, "max_upload_bytes": settings.MAX_UPLOAD_BYTES},
+        )
 
     result = submit_step1(request.user, request.POST, request.FILES)
     if result.under_18:
@@ -62,6 +66,10 @@ def step1(request: HttpRequest) -> HttpResponse:
         return redirect("profiles:step2")
     context = {
         "flat": True,
+        "max_upload_bytes": settings.MAX_UPLOAD_BYTES,
+        "file_was_chosen": "slip" in request.FILES,  # browsers drop it on any failed submit
+        # Text fields stay filled after an error (S2-5). A file input cannot be re-filled by
+        # the server, so the file is never echoed; see decisions.md.
         "form": {k: request.POST.get(k, "") for k in ("name", "age", "salary", "ctc")},
         "errors": result.errors,
         "error_items": list(result.errors.items()),
