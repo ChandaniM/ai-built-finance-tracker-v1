@@ -105,9 +105,13 @@ def test_live_password_reset_email_changes_password_and_link_is_single_use():
     assert len(reset_mail) == 1
     link = re.search(r"https?://[^/\s]+(/accounts/reset/[\w-]+/)", reset_mail[0]["Text"]).group(1)
     new = "purple monkey dishwasher lamp"
-    status, _, headers = form_post(op2, jar2, APP + link, {"password": new})
+    # GET the emailed link: token is swapped for a session and redirected to the set-password form
+    status, _, headers = call(op2, APP + link)
     assert status == 302
-    assert call(session()[0], APP + link)[0] == 410  # single use
+    assert headers["Location"] == "/accounts/reset/set-password/"
+    status, _, headers = form_post(op2, jar2, APP + "/accounts/reset/set-password/", {"password": new})
+    assert status == 302
+    assert call(session()[0], APP + link)[0] == 410  # original link is single use
     op3, jar3 = session()
     assert (
         form_post(op3, jar3, APP + "/accounts/login/", {"username": email, "password": PW})[0]
