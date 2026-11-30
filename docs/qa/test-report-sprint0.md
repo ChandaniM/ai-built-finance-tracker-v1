@@ -88,3 +88,16 @@ Tester authored it, so the tester cannot verify it. It will be exercised by the 
 
 ## Incidents
 None logged. T-011 was reported Done with tests passing; the tests did pass, but they did not cover static serving. Treated as a test gap and a bug, not dishonesty.
+
+## Round 2: T-011 re-verification after c920bf3 (2026-11-30): PASS, Verified (by tester)
+| Check | Result / evidence |
+|---|---|
+| Rebuild, fetch from inside container | `/` 200 text/html; /static/css/base.css 200 text/css; /static/css/tokens.css 200 text/css; /static/js/shell.js 200 text/javascript. BUG-S0-1 closed |
+| `docker compose run --rm test` | 28 passed, 8 warnings (was 27; +1 live static test) |
+| ruff (host .venv; not installed in test image) | All checks passed |
+| Test catches the bug | Commented out WhiteNoiseMiddleware (base.py line 44, uncommitted), rebuilt: live test FAILED `/static/css/tokens.css -> 404`, 27 passed. Restored with git checkout, rebuilt; 28 passed; `git status` shows only .claude/settings.json (not committed) |
+| 8 warnings | `UserWarning: No directory at: /work/src/staticfiles/`, from WhiteNoise in the test container where collectstatic is not run. Harmless; the running app image runs collectstatic. Cosmetic: could be silenced by mkdir in the test image. Not a defect |
+| decisions.md | 2026-11-30 BUG-S0-1 entry present (WhiteNoise, collectstatic at build, manifest storage in prod/staging only, regression test) |
+| Shell markup in live page | 1 skip link, 1 main, 1 header, 2 nav, aria-label x2, aria-expanded (collapse toggle), aria-current x2, tokens.css linked; base.css uses 25 var(--) references |
+Not tested: visual match to prototype (no browser, per Owner rule); manifest storage in prod/staging settings was not run (only dev settings in container); contrast not recomputed this round.
+Incidents: none.
