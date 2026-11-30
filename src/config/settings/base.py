@@ -67,12 +67,11 @@ TEMPLATES = [
     },
 ]
 
-# Database: PostgreSQL is the target (arch s.3). DB_ENGINE defaults to sqlite only so that
-# unit tests run without a server; staging and prod must set DB_* variables (see .env.example).
-DB_ENGINE = os.environ.get("DB_ENGINE", "django.db.backends.sqlite3")
+# Database: PostgreSQL is the target (arch s.3). Dev may fall back to sqlite so unit tests run
+# without a server; staging and prod override DATABASES via postgres_from_env() (DB_* required).
 DATABASES = {
     "default": {
-        "ENGINE": DB_ENGINE,
+        "ENGINE": os.environ.get("DB_ENGINE", "django.db.backends.sqlite3"),
         "NAME": os.environ.get("DB_NAME", str(BASE_DIR / "db.sqlite3")),
         "USER": os.environ.get("DB_USER", ""),
         "PASSWORD": os.environ.get("DB_PASSWORD", ""),
@@ -80,6 +79,19 @@ DATABASES = {
         "PORT": os.environ.get("DB_PORT", ""),
     }
 }
+
+
+def postgres_from_env() -> dict[str, str]:
+    """PostgreSQL config where every DB_* variable is mandatory (no defaults)."""
+    return {
+        "ENGINE": "django.db.backends.postgresql",
+        "NAME": env("DB_NAME"),
+        "USER": env("DB_USER"),
+        "PASSWORD": env("DB_PASSWORD"),
+        "HOST": env("DB_HOST"),
+        "PORT": env("DB_PORT"),
+    }
+
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 

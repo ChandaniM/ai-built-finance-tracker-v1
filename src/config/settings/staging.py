@@ -1,11 +1,12 @@
-"""Staging settings. SECRET_KEY and ALLOWED_HOSTS are mandatory; startup fails without them."""
+"""Staging settings. SECRET_KEY, ALLOWED_HOSTS and DB_* are mandatory;"""
 
 from .base import *  # noqa: F403
-from .base import env, env_bool
+from .base import env, env_bool, postgres_from_env
 
 DEBUG = False
 SECRET_KEY = env("SECRET_KEY")
 ALLOWED_HOSTS = env("ALLOWED_HOSTS").split(",")
+DATABASES = {"default": postgres_from_env()}
 
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
