@@ -9,13 +9,13 @@ dependencies = ["Django>=5.2,<5.3"]
 line-length = 100
 target-version = "py313"
 src = ["src", "tests"]
-extend-exclude = [".venv", ".cache", ".tools", "docs"]
+extend-exclude = [".venv", ".cache", ".tools", "docs", "src/apps/*/migrations"]  # generated migrations
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "S", "DJ"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101"]
+"tests/**" = ["S101", "S105", "S106", "S310"]  # asserts, dummy test passwords, local URLs
 "src/config/settings/*.py" = ["F403", "F405"]
 # Generator script (T-010): long inline XML/CSV literals are intentional.
 "tests/fixtures/generate_fixtures.py" = ["E501", "B007"]

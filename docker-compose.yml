@@ -30,7 +30,7 @@ services:
     environment:
       DJANGO_SETTINGS_MODULE: config.settings.dev
       SECRET_KEY: local-dev-only-not-a-secret
-      ALLOWED_HOSTS: localhost,127.0.0.1
+      ALLOWED_HOSTS: localhost,127.0.0.1,app
       DB_ENGINE: django.db.backends.postgresql
       DB_NAME: finance_tracker
       DB_USER: finance_tracker
@@ -66,7 +66,9 @@ services:
       DB_HOST: db
       DB_PORT: "5432"
       PYTHONDONTWRITEBYTECODE: "1"
-      LIVE_APP_URL: http://app:8000  # live-container static check (tests/integration/test_live_static.py)
+      LIVE_APP_URL: http://app:8000  # live-container checks (tests/integration/test_live_*.py)
+      MAILPIT_URL: http://mailpit:8025  # mailpit API for the live email check
+      ALLOWED_HOSTS: localhost,127.0.0.1,app
     command: >
       sh -c "pip install --no-cache-dir --user -q -r requirements-dev.txt &&
       python -m pytest -p no:cacheprovider -rs"
