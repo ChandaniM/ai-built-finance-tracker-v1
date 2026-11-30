@@ -58,7 +58,7 @@ Columns: Est = focused hours (low to high). Design-dep: yes if the UI needs the 
 |---|---|---|---|---|---|---|---|---|
 | T-001 | Local git repo on main, .gitignore, README stub (GitHub repo and branch protection moved to T-070, Deploy) | E0 | 2 (1-3) | none | AQ-2 | no | devops | Done (self-reported) |
 | T-002 | Python 3.13 and Django 5.2 scaffold per architecture s.7; ruff and pytest-django configured | E0 | 4 (3-6) | T-001 | Arch s.3, s.7; NFR Platforms | no | developer | Done (self-reported) |
-| T-003 | Settings split (base, dev, staging, prod); all secrets read from environment variables; .env.example with no real values | E0 | 4 (3-6) | T-002 | NFR Security (no secrets in code) | no | developer | Not started |
+| T-003 | Settings split (base, dev, staging, prod); all secrets read from environment variables; .env.example with no real values | E0 | 4 (3-6) | T-002 | NFR Security (no secrets in code) | no | developer | Done (self-reported) |
 | T-004 | Docker image and docker compose: app, PostgreSQL 17, mailpit | E0 | 6 (4-10) | T-002 | Arch s.8 Local | no | devops | Not started |
 | T-005 | gunicorn in container, health-check URL, placeholder home page | E0 | 3 (2-4) | T-004 | Arch s.3 Web server | no | developer | Not started |
 | T-006 | CI workflow file (GitHub Actions YAML): ruff, pytest with PostgreSQL service, pip-audit, secret scan, image build. Local only: the same commands are run locally; file is NOT pushed and the GitHub run is in T-070 (Deploy) | E0 | 6 (4-10) | T-004 | Arch s.8 CI; AQ-2 | no | devops | Not started |
