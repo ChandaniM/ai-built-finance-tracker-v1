@@ -65,3 +65,36 @@ class LoginForm(AuthenticationForm):
         super().__init__(*args, **kwargs)
         self.fields["username"].error_messages["required"] = "Enter your email."
         self.fields["password"].error_messages["required"] = "Enter your password."
+
+
+class ResetRequestForm(forms.Form):
+    email = forms.EmailField(max_length=254)
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields["email"].error_messages.update(
+            invalid="Enter a valid email, like asha@example.com.",
+            required="Enter your email.",
+        )
+
+
+class ResetConfirmForm(forms.Form):
+    """New password, held to the same rules as sign-up."""
+
+    password = forms.CharField(strip=False, widget=forms.PasswordInput)
+
+    def __init__(self, *args, user=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.user = user
+        self.fields["password"].error_messages["required"] = "Enter a new password."
+
+    def clean_password(self):
+        password = self.cleaned_data["password"]
+        if len(password) < MIN_PASSWORD_LENGTH:
+            raise ValidationError(
+                f"Password needs at least {MIN_PASSWORD_LENGTH} characters. "
+                f"You have {len(password)}.",
+                code="too_short",
+            )
+        validate_password(password, user=self.user)
+        return password

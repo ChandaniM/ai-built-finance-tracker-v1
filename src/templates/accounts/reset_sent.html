@@ -1,0 +1,7 @@
+{% extends "base_auth.html" %}
+{% block title %}Check your email - Finance Tracker{% endblock %}
+{% block content %}
+<h1>Check your email</h1>
+<div class="callout ok" role="status"><div>If an account exists for <b style="display:inline">{{ email }}</b>, a reset link is on its way. It works once, for {{ minutes }} minutes.</div></div>
+<a class="btn secondary" href="{% url 'accounts:login' %}">Back to sign in</a>
+{% endblock %}

@@ -3,6 +3,7 @@
 {% block content %}
 <h1>Welcome back</h1>
 <p class="muted">Sign in to see your dashboard.</p>
+{% if messages %}{% for m in messages %}<div class="callout ok" role="status"><div>{{ m }}</div></div>{% endfor %}{% endif %}
 <form method="post" novalidate>
   {% csrf_token %}
   {% if lockout_message or form.non_field_errors %}
@@ -10,7 +11,7 @@
   {% endif %}
   {% include "accounts/_field.html" with id="email" name="username" label="Email" type="email" value=form.username.value errors=form.username.errors autocomplete="email" %}
   {% include "accounts/_field.html" with id="password" name="password" label="Password" type="password" password=True errors=form.password.errors autocomplete="current-password" %}
-  {# Password reset arrives in T-017; link added then. #}
+  <p class="small" style="margin:-8px 0 20px"><a href="{% url 'accounts:reset' %}">Forgot your password?</a></p>
   <button class="btn" style="width:100%">Sign in</button>
   {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
 </form>

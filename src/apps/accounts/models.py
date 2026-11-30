@@ -102,3 +102,52 @@ class EmailVerificationToken(models.Model):
             token.user.email_verified_at = timezone.now()
             token.user.save(update_fields=["email_verified_at"])
         return token.user
+
+
+class PasswordResetToken(models.Model):
+    """Same design as the verification token: hash only, expiring, single use (T-017)."""
+
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
+    token_hash = models.CharField(max_length=64, unique=True)
+    created_at = models.DateTimeField(default=timezone.now)
+    expires_at = models.DateTimeField()
+    used_at = models.DateTimeField(null=True, blank=True)
+
+    def __str__(self) -> str:
+        return f"reset-token#{self.pk}"
+
+    @classmethod
+    def recently_issued(cls, user: User) -> bool:
+        since = timezone.now() - timedelta(seconds=settings.PASSWORD_RESET_RESEND_SECONDS)
+        return cls.objects.filter(user=user, created_at__gt=since).exists()
+
+    @classmethod
+    def issue(cls, user: User) -> str:
+        """Create a token (invalidating older unused ones) and return the raw value once."""
+        cls.objects.filter(user=user, used_at__isnull=True).update(used_at=timezone.now())
+        raw = secrets.token_urlsafe(32)
+        cls.objects.create(
+            user=user,
+            token_hash=hash_token(raw),
+            expires_at=timezone.now() + timedelta(minutes=settings.PASSWORD_RESET_MINUTES),
+        )
+        return raw
+
+    @classmethod
+    def lookup(cls, raw: str) -> "PasswordResetToken | None":
+        """The live token for this raw value without using it, or None."""
+        return (
+            cls.objects.select_related("user")
+            .filter(token_hash=hash_token(raw), used_at__isnull=True, expires_at__gt=timezone.now())
+            .first()
+        )
+
+    @classmethod
+    def consume(cls, raw: str) -> User | None:
+        """Atomically mark used. None if unknown, used or expired: only one request can win."""
+        updated = cls.objects.filter(
+            token_hash=hash_token(raw), used_at__isnull=True, expires_at__gt=timezone.now()
+        ).update(used_at=timezone.now())
+        if not updated:
+            return None
+        return cls.objects.select_related("user").get(token_hash=hash_token(raw)).user

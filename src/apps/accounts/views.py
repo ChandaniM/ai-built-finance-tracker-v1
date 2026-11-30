@@ -2,17 +2,19 @@ from datetime import timedelta
 
 from django.conf import settings
 from django.contrib import messages
-from django.contrib.auth import login
+from django.contrib.auth import get_user_model, login
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView, LogoutView
-from django.http import HttpRequest, HttpResponse
+from django.db import transaction
+from django.http import HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
-from .emails import send_verification_email
-from .forms import LoginForm, SignupForm
-from .models import EmailVerificationToken
+from .emails import send_password_reset_email, send_verification_email
+from .forms import LoginForm, ResetConfirmForm, ResetRequestForm, SignupForm
+from .middleware import seconds_left
+from .models import EmailVerificationToken, PasswordResetToken
 
 
 def signup(request: HttpRequest) -> HttpResponse:
@@ -26,7 +28,7 @@ def signup(request: HttpRequest) -> HttpResponse:
         messages.success(
             request, "Account created. We sent a link to your email; open it to confirm."
         )
-        return redirect("/")  # consent screen (T-019) will become the next step
+        return redirect("profiles:consent")
     return render(
         request, "accounts/signup.html", {"form": form}, status=400 if form.errors else 200
     )
@@ -86,3 +88,64 @@ def resend_verification(request: HttpRequest) -> HttpResponse:
         send_verification_email(request, user)
         messages.success(request, "We sent a new link. Older links no longer work.")
     return redirect("/")
+
+
+# ---------------- T-017 password reset ----------------
+RESET_CTX = {"minutes": settings.PASSWORD_RESET_MINUTES}
+
+
+def reset_request(request: HttpRequest) -> HttpResponse:
+    """Same page and same status whether or not the email has an account."""
+    form = ResetRequestForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        email = get_user_model().objects.normalize_email(form.cleaned_data["email"])
+        user = get_user_model().objects.filter(email=email, is_active=True).first()
+        if user is not None and not PasswordResetToken.recently_issued(user):
+            send_password_reset_email(request, user)
+        return render(
+            request,
+            "accounts/reset_sent.html",
+            {"email": email, "minutes": settings.PASSWORD_RESET_MINUTES},
+        )
+    return render(
+        request, "accounts/reset_request.html", {"form": form}, status=400 if form.errors else 200
+    )
+
+
+def reset_confirm(request: HttpRequest, token: str) -> HttpResponse:
+    live = PasswordResetToken.lookup(token)
+    if live is None:
+        return render(request, "accounts/reset_invalid.html", RESET_CTX, status=410)
+    form = ResetConfirmForm(request.POST or None, user=live.user)
+    if request.method == "POST" and form.is_valid():
+        with transaction.atomic():
+            user = PasswordResetToken.consume(token)  # single use: a second request loses here
+            if user is None:
+                return render(request, "accounts/reset_invalid.html", RESET_CTX, status=410)
+            user.set_password(form.cleaned_data["password"])
+            user.save(update_fields=["password"])  # also ends every other session (auth hash)
+        messages.success(request, "Password changed. Sign in with your new password.")
+        return redirect("accounts:login")
+    return render(
+        request, "accounts/reset_confirm.html", {"form": form}, status=400 if form.errors else 200
+    )
+
+
+# ---------------- T-018 session timeout ----------------
+def expired(request: HttpRequest) -> HttpResponse:
+    return render(request, "accounts/expired.html")
+
+
+def session_status(request: HttpRequest) -> JsonResponse:
+    """Seconds left. Reading it does not count as activity (see middleware)."""
+    if not request.user.is_authenticated:
+        return JsonResponse({"expired": True}, status=401)
+    return JsonResponse({"seconds_left": max(0, seconds_left(request) or 0)})
+
+
+@require_POST
+def session_keepalive(request: HttpRequest) -> JsonResponse:
+    """The user pressed "Stay signed in". The middleware already refreshed the clock."""
+    if not request.user.is_authenticated:
+        return JsonResponse({"expired": True}, status=401)
+    return JsonResponse({"seconds_left": seconds_left(request)})
