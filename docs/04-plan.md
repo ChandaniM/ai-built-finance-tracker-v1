@@ -71,10 +71,10 @@ Columns: Est = focused hours (low to high). Design-dep: yes if the UI needs the 
 
 | ID | Title | Epic | Est h (range) | Depends on | Acceptance criteria (ref) | Design-dep | Role | Status |
 |---|---|---|---|---|---|---|---|---|
-| T-013 | Custom user model (email as login), password hashing, auth settings | E1 | 4 (3-6) | T-003 | FR-20; NFR Authentication | no | developer | Not started |
-| T-014 | Sign-up form and account creation with input validation | E1 | 6 (4-8) | T-013, T-011 | FR-20 (sign up with email and password) | yes | developer | Not started |
-| T-015 | Email verification on sign-up (single-use link, expiry) | E1 | 5 (3-7) | T-014, T-009 | Arch s.11 E1 "verify" (not in FR-20; see Open Questions 2) | yes | developer | Not started |
-| T-016 | Login and logout with generic error messages and login throttling | E1 | 6 (4-8) | T-013, T-011 | FR-20; NFR Authentication | yes | developer | Not started |
+| T-013 | Custom user model (email as login), password hashing, auth settings | E1 | 4 (3-6) | T-003 | FR-20; NFR Authentication | no | developer | Verified (by tester) |
+| T-014 | Sign-up form and account creation with input validation | E1 | 6 (4-8) | T-013, T-011 | FR-20 (sign up with email and password) | yes | developer | Verified (by tester) |
+| T-015 | Email verification on sign-up (single-use link, expiry) | E1 | 5 (3-7) | T-014, T-009 | Arch s.11 E1 "verify" (not in FR-20; see Open Questions 2) | yes | developer | Verified (by tester) |
+| T-016 | Login and logout with generic error messages and login throttling | E1 | 6 (4-8) | T-013, T-011 | FR-20; NFR Authentication | yes | developer | Verified (by tester) |
 | T-017 | Password reset by email (single-use token, expiry) | E1 | 6 (4-9) | T-016, T-009 | FR-20; AQ-4 | yes | developer | Not started |
 | T-018 | 30-minute inactivity timeout, server-side, with warning and re-login | E1 | 5 (3-7) | T-016 | FR-20; AQ-10 | yes | developer | Not started |
 | T-019 | Consent screen and privacy notice (states 14-day backup retention); consent recorded with time and version | E1 | 6 (4-8) | T-016, T-011 | FR-21; FR-18; AQ-6; US-1 (blocked until accepted) | yes | developer | Not started |
