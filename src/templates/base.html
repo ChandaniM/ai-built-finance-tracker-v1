@@ -1,0 +1,46 @@
+{% load static %}<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}Finance Tracker{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="app" id="appshell">
+  <aside class="side on-dark">
+    <a class="brand" href="/" title="Finance Tracker"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect width="28" height="28" rx="8" fill="#fff"/><path d="M7 20V15M12 20V11M17 20V13M22 20V8" stroke="#1F3A5F" stroke-width="3" stroke-linecap="round"/></svg><span class="lbl">Finance Tracker</span></a>
+    <nav aria-label="Main">
+    <ul>
+      <li><a href="/" title="Dashboard"{% if active == "dashboard" %} aria-current="page"{% endif %}><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="12" y="3" width="7" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="12" y="10" width="7" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="lbl">Dashboard</span></a></li>
+      <li><a href="#" title="Expenses"{% if active == "expenses" %} aria-current="page"{% endif %}><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M4 5h14M4 11h14M4 17h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="lbl">Expenses</span></a></li>
+      <li><a href="#" title="Investments"{% if active == "investments" %} aria-current="page"{% endif %}><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M3 17l5-6 4 3 7-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Investments</span></a></li>
+      <li><a href="#" title="Imports"{% if active == "imports" %} aria-current="page"{% endif %}><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M11 14V3M6.5 7.5L11 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 13v5h15v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="lbl">Imports</span></a></li>
+      <li><a href="#" title="Account"{% if active == "account" %} aria-current="page"{% endif %}><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><circle cx="11" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 19c0-4 3-6 7-6s7 2 7 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="lbl">Account</span></a></li>
+    </ul>
+    </nav>
+    <div class="side-foot">
+      <ul>
+        <li class="coll-li"><button type="button" id="sidebar-toggle" aria-expanded="true" aria-controls="appshell" title="Collapse sidebar"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><rect x="3" y="3.5" width="16" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 3.5v15M14.5 8.5l-2.5 2.5 2.5 2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Collapse sidebar</span></button></li>
+      </ul>
+    </div>
+  </aside>
+  <div class="content">
+    <header class="topbar on-dark"><a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect width="28" height="28" rx="8" fill="#fff"/><path d="M7 20V15M12 20V11M17 20V13M22 20V8" stroke="#1F3A5F" stroke-width="3" stroke-linecap="round"/></svg>Finance Tracker</a></header>
+    <main id="main" tabindex="-1">
+{% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+<nav class="tabbar on-dark" aria-label="Main (tab bar)">
+    <a href="/"{% if active == "dashboard" %} aria-current="page"{% endif %}><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="12" y="3" width="7" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="12" y="10" width="7" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Dashboard</span></a>
+    <a href="#"{% if active == "expenses" %} aria-current="page"{% endif %}><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M4 5h14M4 11h14M4 17h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Expenses</span></a>
+    <a href="#"{% if active == "investments" %} aria-current="page"{% endif %}><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M3 17l5-6 4 3 7-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Investments</span></a>
+    <a href="#"{% if active == "imports" %} aria-current="page"{% endif %}><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M11 14V3M6.5 7.5L11 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 13v5h15v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Imports</span></a>
+    <a href="#"{% if active == "account" %} aria-current="page"{% endif %}><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><circle cx="11" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 19c0-4 3-6 7-6s7 2 7 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Account</span></a>
+</nav>
+<script src="{% static 'js/shell.js' %}" defer></script>
+</body>
+</html>

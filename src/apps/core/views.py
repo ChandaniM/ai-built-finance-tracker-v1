@@ -5,7 +5,7 @@ from django.shortcuts import render
 
 def home(request: HttpRequest) -> HttpResponse:
     """PLACEHOLDER home page (T-005). Replaced by the real landing page in a later task."""
-    return render(request, "home.html")
+    return render(request, "home.html", {"active": "dashboard"})
 
 
 def health(request: HttpRequest) -> JsonResponse:
