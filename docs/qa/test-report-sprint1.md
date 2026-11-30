@@ -103,3 +103,33 @@ Warning-dialog JS (session.js) and visual match to prototype (no browser). Real 
 
 ## Verdicts
 T-017 FAILED (S1-5; set In progress), T-018 Verified, T-019 Verified, T-020 Verified (with S1-7 caveat).
+
+---
+# Round 2: T-017 re-verification (commit 44ecd50), 2026-11-30
+
+| # | Check | Result | Evidence |
+|---|---|---|---|
+| 1 | `docker compose up -d --build app` | Pass | built, containers running |
+| 2 | Live flow (urllib inside container, throwaway user) | Pass | first GET 302 -> /accounts/reset/set-password/; GET there 200; weak submit 400; valid submit 302 -> /accounts/login/; new password works, old does not; reuse of set-password 410; reuse of original token 410; garbage token 410; expired token 410; garbage verify 410 |
+| 3 | Token in `docker compose logs app` | Pass | `grep -c -F <my token>` = 0. Log shows `Gone: /accounts/reset/***/`, `Gone: /accounts/verify/***/`, `Bad Request: /accounts/reset/set-password/` |
+| 4 | Gunicorn access log | Pass | Dockerfile CMD has no --access-logfile, no gunicorn.conf.py, no GUNICORN env; 0 HTTP request lines in app log. Disabled by default |
+| 5 | S1-6 boundary | Pass | tests 1799 s and 1799.01 s alive, 1800 s expired; 3 passed (time-shifted, not a real wait) |
+| 6a | `docker compose run --rm test` | **FAIL** | 140 passed, 1 failed: `tests/integration/test_live_auth.py::test_live_password_reset_email_changes_password_and_link_is_single_use`, `assert 302 == 410` |
+| 6b | ruff | Pass | `ruff check` All checks passed; `ruff format --check` 64 files formatted (run in test container with --no-cache, repo mount is read-only) |
+| 6c | Mutation: remove `"filters"` from console handler | Pass | 1 failed (test_settings_attach_the_filter_to_the_console_handler), 4 passed |
+| 6d | Mutation: `redact()` returns text unchanged | Pass | 3 failed (both 410-log tests, redact test). Both mutations restored with git checkout; `git status` clean |
+
+## Bug S1-8 (new): live reset test not updated for the new redirect flow
+- Steps: `docker compose run --rm test`.
+- Expected: green suite. Actual: the live test POSTs the password to the emailed token URL; that URL now answers 302 (token move into session), so the password is never changed and the "link is single use" assertion sees 302 instead of 410. The behavior itself is correct (check 2); the test is stale and does not cover the real flow live.
+- Severity: Medium (red regression suite; the live end-to-end reset test no longer tests the reset). The developer's change broke their own test and did not run or report the full suite.
+- Fix: update the test to GET link, follow the redirect with the same cookie jar, POST to /accounts/reset/set-password/, then assert 410 on reuse.
+
+## Residual risk R-1
+Verify tokens (/accounts/verify/<token>/) still sit in the URL and are protected only by the log filter (reset tokens are now moved off the URL). A new log handler, proxy or access log added later leaks a live token for 24 h (single use, hashed in DB). Severity: Low-Medium for local; becomes Medium at deploy (reverse proxy access logs must redact or drop /accounts/verify/*). DevOps must be told.
+
+## Not tested
+Browser/JS, real 30-minute wait, the production proxy.
+
+## Verdict
+T-017: FAILED round 2 (one red test, S1-8). Product behavior passes every live check; status set to In progress. CEO must stop and report to the Owner. Throwaway user deleted (0 qa users remain).
