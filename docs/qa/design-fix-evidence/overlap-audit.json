@@ -1,0 +1,208 @@
+[
+ {
+  "n": "dashboard",
+  "vn": "laptop",
+  "ctl": "relative",
+  "fixedCover": [],
+  "clipped": [],
+  "small": [
+   "Nov 2026 92x40",
+   "All time 79x40"
+  ],
+  "overflowX": false
+ },
+ {
+  "n": "dashboard-oct-deficit",
+  "vn": "laptop",
+  "ctl": "relative",
+  "fixedCover": [],
+  "clipped": [],
+  "small": [
+   "Oct 2026 90x40",
+   "All time 79x40"
+  ],
+  "overflowX": false
+ },
+ {
+  "n": "dashboard-stress",
+  "vn": "laptop",
+  "ctl": "relative",
+  "fixedCover": [],
+  "clipped": [],
+  "small": [
+   "Nov 2026 92x40",
+   "All time 79x40"
+  ],
+  "overflowX": false
+ },
+ {
+  "n": "investments",
+  "vn": "laptop",
+  "ctl": "relative",
+  "fixedCover": [],
+  "clipped": [],
+  "small": [
+   "Upload SIP file 125x36",
+   "Upload stock file 141x36"
+  ],
+  "overflowX": false
+ },
+ {
+  "n": "investments-stress",
+  "vn": "laptop",
+  "ctl": "relative",
+  "fixedCover": [],
+  "clipped": [],
+  "small": [
+   "Upload SIP file 125x36",
+   "Upload stock file 141x36"
+  ],
+  "overflowX": false
+ },
+ {
+  "n": "expenses",
+  "vn": "laptop",
+  "ctl": "relative",
+  "fixedCover": [],
+  "clipped": [],
+  "small": [
+   "Edit 55x36",
+   "Delete 73x36",
+   "Add expense 115x36"
+  ],
+  "overflowX": false
+ },
+ {
+  "n": "settings",
+  "vn": "laptop",
+  "ctl": "relative",
+  "fixedCover": [],
+  "clipped": [],
+  "small": [
+   "Delete slip 100x36"
+  ],
+  "overflowX": false
+ },
+ {
+  "n": "import-bank",
+  "vn": "laptop",
+  "ctl": "relative",
+  "fixedCover": [],
+  "clipped": [],
+  "small": [],
+  "overflowX": false
+ },
+ {
+  "n": "dashboard-error",
+  "vn": "laptop",
+  "ctl": "relative",
+  "fixedCover": [],
+  "clipped": [],
+  "small": [
+   "Try again 89x36",
+   "View holdings instea 175x36"
+  ],
+  "overflowX": false
+ },
+ {
+  "n": "dashboard-empty",
+  "vn": "laptop",
+  "ctl": "relative",
+  "fixedCover": [],
+  "clipped": [],
+  "small": [
+   "Finish setup 111x36"
+  ],
+  "overflowX": false
+ },
+ {
+  "n": "dashboard",
+  "vn": "phone",
+  "ctl": "relative",
+  "fixedCover": [],
+  "clipped": [],
+  "small": [],
+  "overflowX": false
+ },
+ {
+  "n": "dashboard-oct-deficit",
+  "vn": "phone",
+  "ctl": "relative",
+  "fixedCover": [],
+  "clipped": [],
+  "small": [],
+  "overflowX": false
+ },
+ {
+  "n": "dashboard-stress",
+  "vn": "phone",
+  "ctl": "relative",
+  "fixedCover": [],
+  "clipped": [],
+  "small": [],
+  "overflowX": false
+ },
+ {
+  "n": "investments",
+  "vn": "phone",
+  "ctl": "relative",
+  "fixedCover": [],
+  "clipped": [],
+  "small": [],
+  "overflowX": false
+ },
+ {
+  "n": "investments-stress",
+  "vn": "phone",
+  "ctl": "relative",
+  "fixedCover": [],
+  "clipped": [],
+  "small": [],
+  "overflowX": false
+ },
+ {
+  "n": "expenses",
+  "vn": "phone",
+  "ctl": "relative",
+  "fixedCover": [],
+  "clipped": [],
+  "small": [],
+  "overflowX": false
+ },
+ {
+  "n": "settings",
+  "vn": "phone",
+  "ctl": "relative",
+  "fixedCover": [],
+  "clipped": [],
+  "small": [],
+  "overflowX": false
+ },
+ {
+  "n": "import-bank",
+  "vn": "phone",
+  "ctl": "relative",
+  "fixedCover": [],
+  "clipped": [],
+  "small": [],
+  "overflowX": false
+ },
+ {
+  "n": "dashboard-error",
+  "vn": "phone",
+  "ctl": "relative",
+  "fixedCover": [],
+  "clipped": [],
+  "small": [],
+  "overflowX": false
+ },
+ {
+  "n": "dashboard-empty",
+  "vn": "phone",
+  "ctl": "relative",
+  "fixedCover": [],
+  "clipped": [],
+  "small": [],
+  "overflowX": false
+ }
+]

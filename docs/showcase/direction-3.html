@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Direction 3 Signal | Finance Tracker</title>
+<!-- Showcase only: Google Fonts via CDN. Production will self-host the chosen faces. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ---------- showcase chrome (not part of any direction) ---------- */
+*{box-sizing:border-box}
+html{font-family:system-ui,sans-serif}
+body{margin:0;background:#E7E7E4;color:#1b1b1b}
+.page-h{max-width:1280px;margin:0 auto;padding:28px 24px 8px}
+.page-h h1{font:600 20px/1.3 system-ui,sans-serif;margin:0 0 4px}
+.page-h p{margin:0;font-size:14px;color:#444;max-width:78ch;line-height:1.5}
+.ctrl{max-width:1280px;margin:0 auto;padding:16px 24px;display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1px solid #888;border-radius:8px;overflow:hidden;background:#fff}
+.seg button{font:500 14px system-ui,sans-serif;padding:9px 16px;border:0;background:#fff;color:#1b1b1b;cursor:pointer;border-right:1px solid #ccc}
+.seg button:last-child{border-right:0}
+.seg button[aria-selected="true"]{background:#1b1b1b;color:#fff}
+.seg button:focus-visible{outline:3px solid #0b57d0;outline-offset:-3px}
+.stage{max-width:1280px;margin:0 auto;padding:0 24px 48px}
+.note{font-size:13px;color:#444;margin:0 0 12px;line-height:1.5}
+.laptop{overflow-x:auto;border-radius:10px;border:1px solid #bbb;background:#fff}
+.laptop .mock{width:1200px}
+.phone-wrap{display:flex;justify-content:center;padding:8px 0 24px}
+.phone{width:410px;border:10px solid #151515;border-radius:44px;overflow:hidden;background:#fff;box-shadow:0 2px 0 #000}
+.phone .mock{width:390px;height:780px;overflow-y:auto}
+[hidden]{display:none!important}
+
+/* ---------- shared dashboard anatomy ---------- */
+.mock{container-type:inline-size;container-name:mock;position:relative;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.mock *{box-sizing:border-box}
+.mock button,.mock a{font:inherit;color:inherit}
+.mock :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+.num{font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.shell{display:grid;min-height:100%}
+.main{min-width:0;padding:var(--pad)}
+.tabbar{display:none}
+.nav a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--muted);padding:8px 10px;border-radius:var(--r-s)}
+.nav a[aria-current="page"]{color:var(--text);background:var(--nav-active);font-weight:600}
+.nav svg,.tabbar svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:var(--gap-l)}
+.head h2{margin:0;font:var(--h-weight) var(--h-size)/1.2 var(--font);letter-spacing:var(--h-track)}
+.head p{margin:4px 0 0;color:var(--muted)}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.picker{display:inline-flex;align-items:center;border:1px solid var(--line-strong);border-radius:var(--r-s);background:var(--surface)}
+.picker button{border:0;background:none;padding:7px 10px;cursor:pointer;color:var(--text);min-height:36px}
+.picker .cur{font-weight:600;padding:7px 8px;min-width:128px;text-align:center}
+.alltime{display:inline-flex;border:1px solid var(--line-strong);border-radius:var(--r-s);overflow:hidden;background:var(--surface)}
+.alltime button{border:0;background:none;padding:7px 12px;min-height:36px;cursor:pointer;color:var(--muted)}
+.alltime button[aria-pressed="true"]{background:var(--text);color:var(--surface);font-weight:600}
+.kpi .lbl{color:var(--muted);font-size:13px;display:flex;gap:6px;align-items:center}
+.kpi .val{font:var(--kpi-weight) var(--kpi-size)/1.15 var(--font-num);letter-spacing:var(--kpi-track);margin:6px 0 4px;white-space:nowrap}
+.kpi .sub{font-size:12.5px;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:1px 7px;border-radius:99px;white-space:nowrap}
+.chip.pos{color:var(--pos);background:var(--pos-bg)}
+.chip.neg{color:var(--neg);background:var(--neg-bg)}
+.pos{color:var(--pos)} .neg{color:var(--neg)}
+.panel-t{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 14px}
+.panel-t h3{margin:0;font:600 15px/1.3 var(--font)}
+.panel-t span{color:var(--muted);font-size:12.5px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.legend i{display:inline-block;vertical-align:middle;margin-right:6px}
+svg.chart{display:block;width:100%;height:auto;overflow:visible}
+svg.chart text{font-family:var(--font-num);font-size:11.5px;fill:var(--muted)}
+svg.chart .grid{stroke:var(--line);stroke-width:1}
+svg.chart .axis{stroke:var(--line-strong);stroke-width:1}
+table.hold{width:100%;border-collapse:collapse}
+table.hold th{font-weight:500;color:var(--muted);font-size:12.5px;text-align:right;padding:8px 12px;border-bottom:1px solid var(--line-strong);white-space:nowrap}
+table.hold th:first-child,table.hold td:first-child{text-align:left}
+table.hold td{padding:var(--row-pad) 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+table.hold td:first-child{white-space:normal}
+table.hold .nm{font-weight:600;display:block}
+table.hold .meta{color:var(--muted);font-size:12.5px;display:block}
+table.hold tfoot td{font-weight:600;border-bottom:0;border-top:1px solid var(--line-strong)}
+.pl{display:inline-flex;flex-direction:column;align-items:flex-end;gap:2px;font-weight:600}
+.pl .pct{font-weight:500;font-size:12.5px}
+.pl .w{margin-left:4px;font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.empty-note{color:var(--muted);font-size:12.5px;margin-top:10px}
+.foot{color:var(--muted);font-size:12.5px;margin-top:var(--gap-l);display:flex;gap:16px;flex-wrap:wrap}
+
+/* ---------- Direction A: Paper ---------- */
+.d-a{--font:"Geist",system-ui,sans-serif;--font-num:"Geist",system-ui,sans-serif;
+ --bg:#FFFFFF;--surface:#FFFFFF;--subtle:#F7F6F3;--text:#1A1A1A;--muted:#5F5E5B;--line:#ECEAE5;--line-strong:#D9D7D0;
+ --accent:#0B6E5F;--pos:#1B7A43;--pos-bg:#EAF5EE;--neg:#B3261E;--neg-bg:#FBEDEB;--focus:#0B6E5F;--nav-active:#F1F0EC;
+ --r-s:6px;--pad:40px 48px 56px;--gap-l:36px;--row-pad:14px;--h-size:30px;--h-weight:600;--h-track:-.02em;--kpi-size:26px;--kpi-weight:500;--kpi-track:-.03em}
+.d-a .shell{grid-template-columns:232px 1fr}
+.d-a .side{background:var(--subtle);border-right:1px solid var(--line);padding:20px 12px;display:flex;flex-direction:column;gap:20px;min-height:100%}
+.d-a .brand{font-weight:600;padding:4px 10px;display:flex;align-items:center;gap:8px;letter-spacing:-.01em}
+.d-a .brand b{width:18px;height:18px;border-radius:5px;background:var(--accent);display:inline-block}
+.d-a .nav{display:flex;flex-direction:column;gap:2px}
+.d-a .who{margin-top:auto;padding:8px 10px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+.d-a .who b{display:block;color:var(--text);font-weight:600}
+.d-a .kpis{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong)}
+.d-a .kpi{padding:20px 20px 20px 0;margin-left:20px;border-left:1px solid var(--line);padding-left:20px;margin-left:0}
+.d-a .kpi:first-child{border-left:0;padding-left:0}
+.d-a .grid2{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;margin-top:44px}
+.d-a section.hold-s{margin-top:52px}
+.d-a .cat{display:grid;grid-template-columns:118px 1fr 84px 44px;gap:12px;align-items:center;padding:7px 0;font-size:13.5px}
+.d-a .cat .bar{height:8px;background:var(--subtle);border-radius:2px;overflow:hidden}
+.d-a .cat .bar i{display:block;height:100%;background:#77756F}
+.d-a .cat.top .bar i{background:var(--accent)}
+.d-a .cat .a{text-align:right}.d-a .cat .p{text-align:right;color:var(--muted)}
+.d-a table.hold th{text-transform:none}
+.d-a .tabbar{background:#fff}
+
+/* ---------- Direction B: Harbour ---------- */
+.d-b{--font:"Manrope",system-ui,sans-serif;--font-num:"Manrope",system-ui,sans-serif;
+ --bg:#F4F6F8;--surface:#FFFFFF;--text:#0F1F33;--muted:#4B5B6E;--line:#E6EAEF;--line-strong:#D3DAE3;
+ --accent:#1F3A5F;--pos:#17703D;--pos-bg:#E5F4EA;--neg:#B42318;--neg-bg:#FCEBE9;--focus:#2F6DA3;--nav-active:#E9EEF4;
+ --r-s:10px;--pad:32px 40px 48px;--gap-l:28px;--row-pad:13px;--h-size:26px;--h-weight:800;--h-track:-.025em;--kpi-size:25px;--kpi-weight:700;--kpi-track:-.02em}
+.d-b .topbar{background:#fff;border-bottom:1px solid var(--line-strong);display:flex;align-items:center;gap:32px;padding:0 40px;height:60px}
+.d-b .brand{font-weight:800;letter-spacing:-.02em;font-size:16px;display:flex;gap:8px;align-items:center;color:var(--accent)}
+.d-b .brand b{width:22px;height:22px;border-radius:50%;background:var(--accent);display:inline-block;box-shadow:inset -6px -6px 0 #2F6DA3}
+.d-b .nav{display:flex;gap:4px}
+.d-b .nav a{padding:8px 14px;border-radius:99px}
+.d-b .nav svg{display:none}
+.d-b .nav a[aria-current="page"]{background:var(--accent);color:#fff}
+.d-b .avatar{margin-left:auto;display:flex;align-items:center;gap:10px;font-weight:600}
+.d-b .avatar i{width:32px;height:32px;border-radius:50%;background:#E9EEF4;display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--accent);font-size:13px}
+.d-b .card{background:var(--surface);border:1px solid var(--line-strong);border-radius:16px;padding:22px 24px}
+.d-b .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.d-b .kpi{background:var(--surface);border:1px solid var(--line-strong);border-radius:16px;padding:18px 20px}
+.d-b .kpi.hero{grid-column:1/3;grid-row:1/3;background:var(--accent);color:#fff;border-color:var(--accent);padding:26px 28px;display:flex;flex-direction:column;justify-content:space-between}
+.d-b .kpi.hero .lbl,.d-b .kpi.hero .sub{color:#D5E0EE}
+.d-b .kpi.hero .val{font-size:46px;letter-spacing:-.035em;margin:14px 0 6px}
+.d-b .kpi.hero .chip.pos{background:#fff;color:var(--pos)}
+.d-b .kpi.hero .meter{height:8px;border-radius:99px;background:#34527A;margin:16px 0 8px;overflow:hidden}
+.d-b .kpi.hero .meter i{display:block;height:100%;background:#fff}
+.d-b .grid2{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;margin-top:16px}
+.d-b .donutrow{display:grid;grid-template-columns:170px 1fr;gap:22px;align-items:center}
+.d-b .lg{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13px}
+.d-b .lg li{display:grid;grid-template-columns:12px 1fr auto 40px;gap:8px;align-items:center}
+.d-b .lg i{width:10px;height:10px;border-radius:3px}
+.d-b .lg .p{color:var(--muted);text-align:right}
+.d-b .hold-s{margin-top:16px}
+.d-b table.hold th{background:#F4F6F8;border-bottom:0}
+.d-b table.hold th:first-child{border-radius:10px 0 0 10px}.d-b table.hold th:last-child{border-radius:0 10px 10px 0}
+.d-b .tabbar{background:#fff}
+
+/* ---------- Direction C: Signal ---------- */
+.d-c{--font:"IBM Plex Sans",system-ui,sans-serif;--font-num:"IBM Plex Mono",ui-monospace,monospace;
+ --bg:#F6F7F9;--surface:#FFFFFF;--text:#111827;--muted:#5B6472;--line:#E7EAEE;--line-strong:#D5DAE1;
+ --accent:#2B50AA;--pos:#0E7A3D;--pos-bg:#E4F4EA;--neg:#B42318;--neg-bg:#FCEBE9;--focus:#2B50AA;--nav-active:#E8EDF8;
+ --r-s:4px;--pad:20px 24px 32px;--gap-l:18px;--row-pad:8px;--h-size:20px;--h-weight:600;--h-track:-.01em;--kpi-size:21px;--kpi-weight:500;--kpi-track:-.02em}
+.d-c{font-size:13px}
+.d-c .shell{grid-template-columns:60px 1fr}
+.d-c .rail{background:#111827;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0;min-height:100%}
+.d-c .rail .logo{width:30px;height:30px;border-radius:4px;background:#fff;color:#111827;font:600 14px var(--font-num);display:grid;place-items:center;margin-bottom:12px}
+.d-c .rail a{width:40px;height:40px;display:grid;place-items:center;border-radius:4px;color:#B8C0CC;text-decoration:none}
+.d-c .rail a[aria-current="page"]{background:#2B3548;color:#fff}
+.d-c .rail svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.d-c .crumbs{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px;padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid var(--line-strong)}
+.d-c .panel{background:var(--surface);border:1px solid var(--line-strong);border-radius:6px}
+.d-c .kpis{display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface);border:1px solid var(--line-strong);border-radius:6px}
+.d-c .kpi{padding:14px 16px;border-left:1px solid var(--line)}
+.d-c .kpi:first-child{border-left:0}
+.d-c .kpi .row{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.d-c .kpi .lbl{text-transform:uppercase;letter-spacing:.06em;font-size:11px;font-weight:500}
+.d-c .spark{width:64px;height:26px;flex:none}
+.d-c .grid2{display:grid;grid-template-columns:1fr 1.35fr;gap:12px;margin-top:12px}
+.d-c .panel .in{padding:16px}
+.d-c .stack{display:flex;height:14px;gap:2px;margin-bottom:12px}
+.d-c .stack i{display:block;height:100%}
+.d-c .crow{display:grid;grid-template-columns:10px 1fr 76px 42px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.d-c .crow:last-child{border-bottom:0}
+.d-c .crow i{width:9px;height:9px;border-radius:2px}
+.d-c .crow .a{text-align:right}.d-c .crow .p{text-align:right;color:var(--muted)}
+.d-c .hold-s{margin-top:12px}
+.d-c .hold-s .in{padding:0}
+.d-c .hold-s .panel-t{padding:14px 16px 6px;margin:0}
+.d-c table.hold th{text-transform:uppercase;letter-spacing:.05em;font-size:11px;background:#FAFBFC}
+.d-c table.hold td{font-family:var(--font-num);font-size:12.5px}
+.d-c table.hold td:first-child{font-family:var(--font)}
+.d-c table.hold .pl .w{font-family:var(--font)}
+.d-c .tabbar{background:#111827;color:#B8C0CC}
+.d-c .tabbar a[aria-current="page"]{color:#fff}
+
+/* ---------- phone / narrow container ---------- */
+@container mock (max-width:760px){
+ .shell{grid-template-columns:1fr!important}
+ .side,.rail,.topbar .nav,.d-c .crumbs{display:none!important}
+ .d-b .topbar{padding:0 16px;height:54px}
+ .main{padding:20px 16px 88px!important}
+ .head{margin-bottom:20px}
+ .head h2{font-size:22px!important}
+ .tools{width:100%}
+ .tools .picker{flex:1;justify-content:space-between}
+ .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:sticky;bottom:0;border-top:1px solid var(--line-strong);z-index:3;padding:6px 4px 10px}
+ .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;text-decoration:none;color:var(--muted);padding:6px 2px;min-height:48px}
+ .tabbar a[aria-current="page"]{color:var(--text);font-weight:600}
+ .d-c .tabbar a{color:#B8C0CC}.d-c .tabbar a[aria-current="page"]{color:#fff}
+ .d-a .kpis,.d-c .kpis{grid-template-columns:1fr 1fr}
+ .d-a .kpi{border-left:0;padding:16px 12px 16px 0;border-bottom:1px solid var(--line)}
+ .d-a .kpi:nth-child(even){border-left:1px solid var(--line);padding-left:16px}
+ .d-a .kpi:last-child{grid-column:1/-1;border-bottom:0;border-left:0;padding-left:0}
+ .d-c .kpi{border-left:0;border-bottom:1px solid var(--line)}
+ .d-c .kpi:nth-child(even){border-left:1px solid var(--line)}
+ .d-c .kpi:last-child{grid-column:1/-1;border-bottom:0;border-left:0}
+ .d-a .grid2,.d-b .grid2,.d-c .grid2{grid-template-columns:1fr;gap:32px}
+ .d-b .grid2,.d-c .grid2{gap:12px}
+ .d-a .cat{grid-template-columns:96px 1fr 76px;}
+ .d-a .cat .p{display:none}
+ .d-b .kpis{grid-template-columns:1fr 1fr;gap:10px}
+ .d-b .kpi.hero{grid-column:1/-1;grid-row:auto}
+ .d-b .kpi.hero .val{font-size:38px}
+ .d-b .kpi{padding:16px}
+ .d-b .card{padding:18px 16px}
+ .d-b .donutrow{grid-template-columns:1fr;justify-items:center}
+ .d-b .lg{width:100%}
+ .d-c .spark{display:none}
+ .kpi .val{font-size:21px!important}
+ .d-b .kpi.hero .val{font-size:38px!important}
+ table.hold .c-type,table.hold .c-inv{display:none}
+ table.hold th,table.hold td{padding-left:8px;padding-right:8px}
+ .d-a .hold-s .scroll,.d-b .hold-s .scroll,.d-c .hold-s .scroll{overflow-x:visible}
+}
+@media (prefers-reduced-motion:no-preference){.mock button{transition:background .12s}}
+</style>
+</head>
+<body>
+<header class="page-h"><h1>Direction 3: Signal</h1>
+ <p id="blurb"></p><p style="margin-top:8px;font-size:13px"><a href="directions-v2.html">Index</a> &nbsp;|&nbsp; <a href="direction-1.html">1 Paper</a> &nbsp;|&nbsp; <a href="direction-2.html">2 Harbour</a> &nbsp;|&nbsp; <a href="direction-3.html">3 Signal</a>. Fictional data; fonts from Google Fonts for this showcase only.</p></header>
+<main class="stage"><h2 style="font:600 15px system-ui;margin:16px 0 8px">Laptop (1200 px wide, scrolls sideways on small screens)</h2><div id="lap"></div>
+<h2 style="font:600 15px system-ui;margin:32px 0 8px">Phone (390 px, scrolls inside the frame)</h2><div id="ph"></div></main>
+
+<script>
+/* ---------- fictional data, all derived values computed here ---------- */
+const MONTHS=['Jun','Jul','Aug','Sep','Oct','Nov'];
+const EARN=[135000,135000,135000,138000,135000,142500];
+const SPEND=[58200,61450,72300,64800,79600,68240];
+const CATS=[['Rent',24000],['Food & dining',11850],['Groceries',8420],['Shopping',7980],['Bills & utilities',6230],['Transport',5360],['Entertainment',2300],['Health',2100]];
+const HOLD=[
+ {n:'Parag Parikh Flexi Cap Fund, Direct',m:'Mutual fund, SIP  |  2,845.312 units',t:'Fund',inv:180000,cur:206420},
+ {n:'UTI Nifty 50 Index Fund, Direct',m:'Mutual fund, SIP  |  611.204 units',t:'Fund',inv:120000,cur:131880},
+ {n:'Bandhan Small Cap Fund, Direct',m:'Mutual fund, SIP  |  1,402.118 units',t:'Fund',inv:42100,cur:49300},
+ {n:'TCS',m:'NSE: TCS  |  8 shares at avg ₹3,400',t:'Stock',inv:27200,cur:30240},
+ {n:'Infosys',m:'NSE: INFY  |  35 shares at avg ₹1,620',t:'Stock',inv:56700,cur:52010},
+ {n:'Asian Paints',m:'NSE: ASIANPAINT  |  20 shares at avg ₹2,950',t:'Stock',inv:59000,cur:49600},
+];
+const I=n=>Math.abs(n).toLocaleString('en-IN');
+const R=n=>'₹'+I(n);
+const SG=n=>(n<0?'−':'+')+'₹'+I(n);
+const PC=(n,d=2)=>(n<0?'−':'+')+Math.abs(n).toFixed(d)+'%';
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const E=EARN[5],S=SPEND[5],NS=E-S;
+const INV=sum(HOLD.map(h=>h.inv)),CUR=sum(HOLD.map(h=>h.cur)),PL=CUR-INV,PLP=PL/INV*100;
+const dE=(E/EARN[4]-1)*100,dS=(S/SPEND[4]-1)*100,NSprev=EARN[4]-SPEND[4],dN=(NS/NSprev-1)*100;
+const RATE=NS/E*100;
+
+/* ---------- small helpers ---------- */
+const ICON={
+ home:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>',
+ list:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>',
+ trend:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>',
+ up:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>',
+ gear:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>'};
+const NAV=[['Dashboard','home'],['Transactions','list'],['Investments','trend'],['Uploads','up'],['Settings','gear']];
+const navLinks=(cls)=>NAV.map(([t,i],k)=>`<a href="#" ${k==0?'aria-current="page"':''}>${ICON[i]}<span>${t}</span></a>`).join('');
+const tabbar=()=>`<nav class="tabbar" aria-label="Primary">${NAV.slice(0,4).map(([t,i],k)=>`<a href="#" ${k==0?'aria-current="page"':''}>${ICON[i]}<span>${t}</span></a>`).join('')}</nav>`;
+const picker=()=>`<div class="picker" role="group" aria-label="Month"><button aria-label="Previous month">‹</button><span class="cur">November 2026</span><button aria-label="Next month" disabled style="opacity:.4;cursor:default">›</button></div>`;
+const alltime=()=>`<div class="alltime" role="group" aria-label="Investments range"><button aria-pressed="true">This month</button><button aria-pressed="false">All time</button></div>`;
+const head=(sub)=>`<div class="head"><div><h2>Good evening, Priya</h2><p>${sub}</p></div><div class="tools">${picker()}${alltime()}</div></div>`;
+const chip=(v,txt,good)=>`<span class="chip ${good?'pos':'neg'}"><span aria-hidden="true">${v<0?'▼':'▲'}</span>${txt}</span>`;
+const lbl=t=>`<div class="lbl">${t}</div>`;
+const plCell=v=>{const l=v.cur-v.inv,p=l/v.inv*100,c=l<0?'neg':'pos';
+ return `<span class="pl ${c}"><span><span aria-hidden="true">${l<0?'▼':'▲'}</span> ${SG(l)}</span><span class="pct">${PC(p)} <span class="w">${l<0?'Loss':'Gain'}</span></span></span>`};
+const holdTable=()=>`<div class="scroll" style="overflow-x:auto"><table class="hold num"><caption class="sr">Holdings with invested amount, current value and profit or loss</caption>
+<thead><tr><th scope="col">Holding</th><th scope="col" class="c-type">Type</th><th scope="col" class="c-inv">Invested</th><th scope="col">Current value</th><th scope="col">Profit / loss</th></tr></thead>
+<tbody>${HOLD.map(h=>`<tr><td><span class="nm">${h.n}</span><span class="meta">${h.m}</span></td><td class="c-type">${h.t}</td><td class="c-inv">${R(h.inv)}</td><td>${R(h.cur)}</td><td>${plCell(h)}</td></tr>`).join('')}</tbody>
+<tfoot><tr><td>Total (${HOLD.length} holdings)</td><td class="c-type"></td><td class="c-inv">${R(INV)}</td><td>${R(CUR)}</td><td>${plCell({inv:INV,cur:CUR})}</td></tr></tfoot></table></div>`;
+const lblY=v=>v===0?'0':v>=100000?(v/100000)+'L':(v/1000)+'k';
+const yScale=(h,t,b,max)=>v=>h-b-(v/max)*(h-t-b);
+
+/* ---------- trend charts ---------- */
+function trendLine(w){ // A: lines, earnings solid with circles, spending dashed with squares
+ const h=250,l=44,r=10,t=14,b=28,max=150000,y=yScale(h,t,b,max),x=i=>l+(w-l-r)*(i+.5)/6;
+ const pts=a=>a.map((v,i)=>`${x(i)},${y(v)}`).join(' ');
+ let g='';[0,50000,100000,150000].forEach(v=>g+=`<line class="grid" x1="${l}" x2="${w-r}" y1="${y(v)}" y2="${y(v)}"/><text x="${l-8}" y="${y(v)+4}" text-anchor="end">${lblY(v)}</text>`);
+ const lab=MONTHS.map((m,i)=>`<text x="${x(i)}" y="${h-8}" text-anchor="middle">${m}</text>`).join('');
+ const dE=EARN.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="#fff" stroke="var(--accent)" stroke-width="2"/>`).join('');
+ const dS=SPEND.map((v,i)=>`<rect x="${x(i)-3.5}" y="${y(v)-3.5}" width="7" height="7" fill="var(--text)"/>`).join('');
+ return `<div class="legend"><span><svg width="26" height="10" aria-hidden="true"><line x1="0" x2="26" y1="5" y2="5" stroke="var(--accent)" stroke-width="2"/><circle cx="13" cy="5" r="3.5" fill="#fff" stroke="var(--accent)" stroke-width="2"/></svg>Earnings</span><span><svg width="26" height="10" aria-hidden="true" style="margin-right:6px"><line x1="0" x2="26" y1="5" y2="5" stroke="var(--text)" stroke-width="2" stroke-dasharray="5 3"/><rect x="9.5" y="1.5" width="7" height="7" fill="var(--text)"/></svg>Spending</span></div>
+ <svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Earnings versus spending, June to November 2026. Earnings stay near 1.35 to 1.43 lakh. Spending ranges from 58,200 to 79,600 and was 68,240 in November.">${g}${lab}
+ <polyline fill="none" stroke="var(--accent)" stroke-width="2" points="${pts(EARN)}"/><polyline fill="none" stroke="var(--text)" stroke-width="2" stroke-dasharray="6 4" points="${pts(SPEND)}"/>${dE}${dS}
+ <text x="${x(5)}" y="${y(EARN[5])-12}" text-anchor="middle" style="fill:var(--text);font-weight:500">${R(EARN[5])}</text>
+ <text x="${x(5)}" y="${y(SPEND[5])+22}" text-anchor="middle" style="fill:var(--text);font-weight:500">${R(SPEND[5])}</text></svg>`}
+
+function trendBars(w){ // B: grouped bars; spending uses hatch
+ const h=250,l=44,r=6,t=14,b=28,max=150000,y=yScale(h,t,b,max),cw=(w-l-r)/6,bw=Math.min(26,cw*.32);
+ let g='';[0,50000,100000,150000].forEach(v=>g+=`<line class="grid" x1="${l}" x2="${w-r}" y1="${y(v)}" y2="${y(v)}"/><text x="${l-8}" y="${y(v)+4}" text-anchor="end">${lblY(v)}</text>`);
+ let bars='';MONTHS.forEach((m,i)=>{const cx=l+cw*(i+.5);
+  bars+=`<rect x="${cx-bw-2}" y="${y(EARN[i])}" width="${bw}" height="${y(0)-y(EARN[i])}" rx="4" fill="var(--accent)"/><rect x="${cx+2}" y="${y(SPEND[i])}" width="${bw}" height="${y(0)-y(SPEND[i])}" rx="4" fill="url(#hatchB)" stroke="#B45F06" stroke-width="1.5"/><text x="${cx}" y="${h-8}" text-anchor="middle">${m}</text>`});
+ return `<div class="legend"><span><svg width="14" height="14" aria-hidden="true" style="margin-right:6px"><rect width="14" height="14" rx="3" fill="var(--accent)"/></svg>Earnings</span><span><svg width="14" height="14" aria-hidden="true" style="margin-right:6px"><rect x=".75" y=".75" width="12.5" height="12.5" rx="3" fill="url(#hatchB)" stroke="#B45F06" stroke-width="1.5"/></svg>Spending</span></div>
+ <svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Earnings versus spending by month, June to November 2026. November: earnings 1,42,500, spending 68,240."><defs><pattern id="hatchB" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#FBEEDC"/><line x1="0" y1="0" x2="0" y2="6" stroke="#B45F06" stroke-width="2"/></pattern></defs>${g}${bars}</svg>`}
+
+function trendBullet(w){ // C: wide light bar = earnings, narrow dark bar = spending, saved amount on top
+ const h=230,l=40,r=4,t=24,b=26,max=150000,y=yScale(h,t,b,max),cw=(w-l-r)/6,bw=Math.min(44,cw*.62);
+ let g='';[0,50000,100000,150000].forEach(v=>g+=`<line class="grid" x1="${l}" x2="${w-r}" y1="${y(v)}" y2="${y(v)}"/><text x="${l-6}" y="${y(v)+4}" text-anchor="end">${lblY(v)}</text>`);
+ let bars='';MONTHS.forEach((m,i)=>{const cx=l+cw*(i+.5),sv=EARN[i]-SPEND[i];
+  bars+=`<rect x="${cx-bw/2}" y="${y(EARN[i])}" width="${bw}" height="${y(0)-y(EARN[i])}" fill="#C9D5EE" stroke="var(--accent)" stroke-width="1"/><rect x="${cx-bw/4}" y="${y(SPEND[i])}" width="${bw/2}" height="${y(0)-y(SPEND[i])}" fill="var(--text)"/><text x="${cx}" y="${y(EARN[i])-6}" text-anchor="middle" style="fill:var(--text)">+${Math.round(sv/1000)}k</text><text x="${cx}" y="${h-8}" text-anchor="middle">${m}</text>`});
+ return `<div class="legend"><span><svg width="14" height="12" aria-hidden="true" style="margin-right:6px"><rect x=".5" y=".5" width="13" height="11" fill="#C9D5EE" stroke="var(--accent)"/></svg>Earnings</span><span><svg width="14" height="12" aria-hidden="true" style="margin-right:6px"><rect x="3" width="8" height="12" fill="var(--text)"/></svg>Spending</span><span>Label above bar = saved that month</span></div>
+ <svg class="chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="Earnings versus spending by month with amount saved. November: earnings 1,42,500, spending 68,240, saved 74,260.">${g}${bars}</svg>`}
+
+/* ---------- category charts ---------- */
+const CAT_B=['#1F3A5F','#2F6DA3','#4A86B8','#2A8070','#A67C00','#B45F06','#8A5A44','#6B7785'];
+const CAT_C=['#1E3A8A','#2B50AA','#4468BE','#5F83CF','#8099D6','#A3B4E0','#C3CEEB','#DDE3F3'];
+function donut(){const cx=85,cy=85,ro=82,ri=54;let a0=-Math.PI/2,s='';
+ CATS.forEach(([n,v],i)=>{const a1=a0+v/S*2*Math.PI,lg=a1-a0>Math.PI?1:0,P=(r,a)=>`${cx+r*Math.cos(a)} ${cy+r*Math.sin(a)}`;
+  s+=`<path d="M${P(ro,a0)} A${ro} ${ro} 0 ${lg} 1 ${P(ro,a1)} L${P(ri,a1)} A${ri} ${ri} 0 ${lg} 0 ${P(ri,a0)}Z" fill="${CAT_B[i]}" stroke="#fff" stroke-width="2"/>`;a0=a1});
+ return `<svg viewBox="0 0 170 170" width="170" height="170" role="img" aria-label="Spending by category, total ${R(S)}. Largest: Rent ${(CATS[0][1]/S*100).toFixed(1)} percent.">${s}<text x="85" y="80" text-anchor="middle" style="font-size:11px;fill:var(--muted)">Spent</text><text x="85" y="100" text-anchor="middle" style="font-size:16px;font-weight:700;fill:var(--text)">${R(S)}</text></svg>`}
+
+/* ---------- C sparkline ---------- */
+const spark=(a,col)=>{const mx=Math.max(...a),mn=Math.min(...a),p=a.map((v,i)=>`${i*(64/(a.length-1))},${24-(v-mn)/(mx-mn||1)*20}`).join(' ');return `<svg class="spark" viewBox="0 0 64 26" aria-hidden="true"><polyline points="${p}" fill="none" stroke="${col}" stroke-width="1.6"/><circle cx="64" cy="${p.split(' ').pop().split(',')[1]}" r="2.4" fill="${col}"/></svg>`};
+const NSs=EARN.map((e,i)=>e-SPEND[i]);
+
+/* ---------- three shells ---------- */
+function viewA(phone){const w=phone?330:560;return `<div class="mock d-a"><div class="shell">
+ <aside class="side"><div class="brand"><b></b>Finance Tracker</div><nav class="nav" aria-label="Primary">${navLinks()}</nav><div class="who"><b>Priya Nair</b>3 files imported this month</div></aside>
+ <div><div class="main">${head('Here is where November stands. Figures come only from files you uploaded.')}
+ <div class="kpis num">
+  <div class="kpi">${lbl('Earnings')}<div class="val">${R(E)}</div><div class="sub">${chip(dE,PC(dE,1),true)} vs October</div></div>
+  <div class="kpi">${lbl('Spending')}<div class="val">${R(S)}</div><div class="sub">${chip(dS,PC(dS,1),true)} vs October</div></div>
+  <div class="kpi">${lbl('Invested (at cost)')}<div class="val">${R(INV)}</div><div class="sub">Worth ${R(CUR)} now</div></div>
+  <div class="kpi">${lbl('Investment P/L')}<div class="val pos">${SG(PL)}</div><div class="sub">${chip(PL,PC(PLP),true)} all time</div></div>
+  <div class="kpi">${lbl('Net savings')}<div class="val">${R(NS)}</div><div class="sub">${RATE.toFixed(1)}% of earnings kept</div></div>
+ </div>
+ <div class="grid2"><section aria-labelledby="ca"><div class="panel-t"><h3 id="ca">Spending by category</h3><span>November</span></div>
+  <div class="num">${CATS.map(([n,v],i)=>`<div class="cat ${i==0?'top':''}"><span>${n}</span><span class="bar"><i style="width:${v/CATS[0][1]*100}%"></i></span><span class="a">${R(v)}</span><span class="p">${(v/S*100).toFixed(0)}%</span></div>`).join('')}</div></section>
+  <section aria-labelledby="tr"><div class="panel-t"><h3 id="tr">Earnings vs spending</h3><span>Last 6 months</span></div>${trendLine(w)}</section></div>
+ <section class="hold-s" aria-labelledby="hd"><div class="panel-t"><h3 id="hd">Holdings</h3><span>As of 28/11/2026, from uploaded statements</span></div>${holdTable()}</section>
+ <div class="foot"><span>Uploaded files are deleted after import.</span><span>Last import 28/11/2026</span></div>
+ </div></div></div>${tabbar()}</div>`}
+
+function viewB(phone){const w=phone?330:500;return `<div class="mock d-b"><header class="topbar"><div class="brand"><b></b>Finance Tracker</div><nav class="nav" aria-label="Primary">${navLinks()}</nav><div class="avatar"><span class="sr">Account: </span><i>PN</i></div></header>
+ <div class="main">${head('Your November at a glance. Figures come only from files you uploaded.')}
+ <div class="kpis num">
+  <div class="kpi hero">${lbl('Net savings, November')}<div><div class="val">${R(NS)}</div><div class="sub">${chip(dN,PC(dN,1),true)} vs October</div></div>
+   <div><div class="meter" role="img" aria-label="Kept ${RATE.toFixed(1)} percent of earnings"><i style="width:${RATE}%"></i></div><div class="sub">You kept ${RATE.toFixed(1)}% of ${R(E)} earned</div></div></div>
+  <div class="kpi">${lbl('Earnings')}<div class="val">${R(E)}</div><div class="sub">${chip(dE,PC(dE,1),true)} vs Oct</div></div>
+  <div class="kpi">${lbl('Spending')}<div class="val">${R(S)}</div><div class="sub">${chip(dS,PC(dS,1),true)} vs Oct</div></div>
+  <div class="kpi">${lbl('Investments')}<div class="val">${R(CUR)}</div><div class="sub">${R(INV)} at cost</div></div>
+  <div class="kpi">${lbl('Investment P/L')}<div class="val pos">${SG(PL)}</div><div class="sub">${chip(PL,PC(PLP),true)} all time</div></div>
+ </div>
+ <div class="grid2"><section class="card" aria-labelledby="ca"><div class="panel-t"><h3 id="ca">Spending by category</h3><span>November</span></div>
+  <div class="donutrow num">${donut()}<ul class="lg">${CATS.map(([n,v],i)=>`<li><i style="background:${CAT_B[i]}"></i><span>${n}</span><span>${R(v)}</span><span class="p">${(v/S*100).toFixed(0)}%</span></li>`).join('')}</ul></div></section>
+  <section class="card" aria-labelledby="tr"><div class="panel-t"><h3 id="tr">Earnings vs spending</h3><span>Last 6 months</span></div>${trendBars(w)}</section></div>
+ <section class="card hold-s" aria-labelledby="hd"><div class="panel-t"><h3 id="hd">Holdings</h3><span>As of 28/11/2026</span></div>${holdTable()}</section>
+ <div class="foot"><span>Uploaded files are deleted after import.</span><span>Last import 28/11/2026</span></div>
+ </div>${tabbar()}</div>`}
+
+function viewC(phone){const w=phone?340:600;
+ const k=(l,v,sub,sp,cls='')=>`<div class="kpi">${lbl(l)}<div class="row"><div><div class="val ${cls}">${v}</div><div class="sub">${sub}</div></div>${sp}</div></div>`;
+ return `<div class="mock d-c"><div class="shell">
+ <nav class="rail" aria-label="Primary"><span class="logo" aria-hidden="true">FT</span>${NAV.map(([t,i],n)=>`<a href="#" ${n==0?'aria-current="page"':''} aria-label="${t}" title="${t}">${ICON[i]}</a>`).join('')}</nav>
+ <div class="main"><div class="crumbs"><span>Finance Tracker / Dashboard</span><span>Data to 28/11/2026</span></div>${head('November 2026 summary. Figures come only from files you uploaded.')}
+ <div class="kpis num">
+  ${k('Earnings',R(E),chip(dE,PC(dE,1),true)+' vs Oct',spark(EARN,'#2B50AA'))}
+  ${k('Spending',R(S),chip(dS,PC(dS,1),true)+' vs Oct',spark(SPEND,'#111827'))}
+  ${k('Invested',R(INV),'Worth '+R(CUR),'')}
+  ${k('Investment P/L',SG(PL),chip(PL,PC(PLP),true)+' all time','','pos')}
+  ${k('Net savings',R(NS),RATE.toFixed(1)+'% of earnings',spark(NSs,'#0E7A3D'))}
+ </div>
+ <div class="grid2"><section class="panel" aria-labelledby="ca"><div class="in"><div class="panel-t"><h3 id="ca">Spending by category</h3><span>November</span></div>
+  <div class="stack" role="img" aria-label="Share of spending by category, see list below">${CATS.map(([n,v],i)=>`<i style="width:${v/S*100}%;background:${CAT_C[i]}"></i>`).join('')}</div>
+  <div class="num">${CATS.map(([n,v],i)=>`<div class="crow"><i style="background:${CAT_C[i]};${i>4?'border:1px solid #5F83CF':''}"></i><span>${n}</span><span class="a">${R(v)}</span><span class="p">${(v/S*100).toFixed(1)}%</span></div>`).join('')}</div></div></section>
+  <section class="panel" aria-labelledby="tr"><div class="in"><div class="panel-t"><h3 id="tr">Earnings vs spending</h3><span>Last 6 months</span></div>${trendBullet(w)}</div></section></div>
+ <section class="panel hold-s" aria-labelledby="hd"><div class="in"><div class="panel-t"><h3 id="hd">Holdings</h3><span>As of 28/11/2026</span></div>${holdTable()}</div></section>
+ <div class="foot"><span>Uploaded files are deleted after import.</span><span>Last import 28/11/2026</span></div>
+ </div></div>${tabbar()}</div>`}
+
+/* ---------- wiring ---------- */
+const BLURB={a:'White page, no card boxes, hairline rules, one teal accent. Notion-like calm and generous space. Geist.',b:'Pale canvas, white bordered cards, deep navy, one large Net savings hero. Neobank-friendly, rounder. Manrope.',c:'Compact, data-first: dense table, sparklines, monospaced figures, slim dark rail. IBM Plex Sans and Mono.'};
+const V={a:viewA,b:viewB,c:viewC};const D='c';
+document.getElementById('blurb').textContent=BLURB[D];
+document.getElementById('lap').innerHTML='<div class="laptop">'+V[D](false)+'</div>';
+document.getElementById('ph').innerHTML='<div class="phone-wrap"><div class="phone">'+V[D](true)+'</div></div>';
+document.addEventListener('click',e=>{const b=e.target.closest('.alltime button');if(!b)return;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+</script>
+</body>
+</html>

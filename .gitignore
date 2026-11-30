@@ -1,0 +1,20 @@
+# Python / env
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# Local tooling and caches
+.tools/
+.cache/
+node_modules/
+
+# User uploads
+media/uploads
+
+# QA temp files
+docs/qa/design-review-screens/*recheck*tmp*
+docs/qa/**/*.tmp
+
+# OS
+.DS_Store

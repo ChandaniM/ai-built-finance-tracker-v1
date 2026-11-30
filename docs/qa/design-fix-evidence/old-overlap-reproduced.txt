@@ -1,0 +1,1 @@
+OLD prototype (backup of pre-fix build), 1280x800, scroll 0, controls closed: text under fixed control = ["₹7,420","13%","₹2,020","3%"]

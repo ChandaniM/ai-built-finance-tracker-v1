@@ -1,0 +1,72 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Finance Tracker: three design directions</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#e9e9e9;color:#222}
+h1{font:600 22px Georgia,serif;margin:0;padding:20px 24px 4px}p.n{margin:0;padding:0 24px 16px;font-size:14px;color:#444}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;padding:0 16px 24px}
+.d{padding:20px;border:1px solid rgba(0,0,0,.15)}
+.d h2{margin:0 0 2px;font-size:26px}.d .c{margin:0 0 14px;font-size:14px}
+.sw{display:flex;margin:0 0 14px}.sw i{flex:1;height:34px;display:block}
+.k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin:14px 0 4px;opacity:.8}
+.row{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0}
+.big{font-size:34px;line-height:1.1}.tag{font-size:13px}
+.bar{height:12px;margin-top:4px}
+a:focus,button:focus{outline:3px solid currentColor;outline-offset:2px}
+/* A */
+.A{background:#F5EFE0;color:#1F2A44;font-family:Georgia,'Times New Roman',serif}
+.A .row{border-bottom:1px solid #D9CFB8}.A .tot{border-top:1px solid #1F2A44;border-bottom:3px double #1F2A44;font-weight:700}
+.A .gain{color:#1E6B4A}.A .loss{color:#A62B1A}.A .ui{font-family:system-ui,sans-serif;font-size:13px;color:#5B5648}
+.A .bar.l{background:repeating-linear-gradient(45deg,#A62B1A 0 4px,#F5EFE0 4px 7px);border:1px solid #A62B1A}.A .bar.g{background:#1E6B4A}
+/* B */
+.B{background:#FFF6E3;color:#16222B;font-family:'Trebuchet MS',Verdana,sans-serif}
+.B .hero{background:#F5A800;color:#16222B;padding:16px;margin:0 -4px 12px;border-radius:2px}
+.B .gain{color:#1B6B3A;font-weight:700}.B .loss{color:#B3261E;font-weight:700}
+.B .bar.l{background:repeating-linear-gradient(45deg,#B3261E 0 5px,#FFF6E3 5px 9px);border:2px solid #B3261E;height:16px}.B .bar.g{background:#0B5560;height:16px}
+.B .tabs{display:flex;gap:0;margin-top:14px;background:#0B5560;color:#FFF6E3;font-size:13px}.B .tabs span{flex:1;text-align:center;padding:12px 0}
+.B .big{font-weight:800}
+/* C */
+.C{background:#EEF1F0;color:#1B1F23;font-family:'Helvetica Neue',Arial,sans-serif}
+.C .m{font-family:ui-monospace,Menlo,Consolas,monospace}.C .row{border-bottom:1px solid #CBD2D1;font-size:14px}
+.C .gain{color:#146C43}.C .loss{color:#B42318}.C .acc{color:#1F6F6A}.C .ui{color:#555F66;font-size:13px}
+.C .bar.l{background:repeating-linear-gradient(45deg,#B42318 0 3px,#EEF1F0 3px 6px);border:1px solid #B42318;height:8px}.C .bar.g{background:#1F6F6A;height:8px}
+.C .big{font-size:28px}
+</style></head><body>
+<h1>Finance Tracker: three directions</h1>
+<p class="n">Static sample, fictional data. Fonts shown are system fallbacks; the real directions use self-hosted faces named in each card. Loss is always marked with a minus, the word Loss, a down triangle, and a hatched bar.</p>
+<main class="g">
+
+<section class="d A" aria-labelledby="ta"><h2 id="ta">A. Khata</h2><p class="c">The ledger book, modernised. Warm paper, ink, ruled lines, double-rule totals. Fraunces + IBM Plex Sans.</p>
+<div class="sw" aria-hidden="true"><i style="background:#F5EFE0;border:1px solid #D9CFB8"></i><i style="background:#1F2A44"></i><i style="background:#1E6B4A"></i><i style="background:#A62B1A"></i><i style="background:#C98A00"></i></div>
+<div class="ui">November 2026 (dd/mm/yyyy: 30/11/2026)</div>
+<div class="row"><span>Earnings</span><span>&#8377; 1,25,000</span></div>
+<div class="row"><span>Spending</span><span>&#8377; 78,450</span></div>
+<div class="row tot"><span>Net savings</span><span class="gain">&#9650; +&#8377; 46,550</span></div>
+<div class="k">Investments, all time</div>
+<div class="row"><span>SIP: Nifty 50 Index</span><span class="gain">&#9650; +&#8377; 1,500 (+15.00%)</span></div>
+<div class="bar g" style="width:80%"></div>
+<div class="row"><span>Stock: Infosys</span><span class="loss">&#9660; Loss &minus;&#8377; 1,000 (&minus;10.00%)</span></div>
+<div class="bar l" style="width:55%"></div>
+<div class="ui" style="margin-top:12px">Account XXXX 4821. Statement files are deleted after import.</div></section>
+
+<section class="d B" aria-labelledby="tb"><h2 id="tb">B. Haldi</h2><p class="c">Bold, poster-like, phone-first. Marigold block, peacock teal, big figures. Bricolage Grotesque + DM Sans.</p>
+<div class="sw" aria-hidden="true"><i style="background:#FFF6E3;border:1px solid #ccc"></i><i style="background:#16222B"></i><i style="background:#0B5560"></i><i style="background:#F5A800"></i><i style="background:#B3261E"></i></div>
+<div class="hero"><div class="tag">Nov 2026 &middot; Net savings</div><div class="big">&#9650; +&#8377; 46,550</div><div class="tag">Earned &#8377; 1,25,000 &middot; Spent &#8377; 78,450</div></div>
+<div class="row"><span>SIP: Nifty 50 Index</span><span class="gain">&#9650; +&#8377; 1,500 (+15.00%)</span></div>
+<div class="bar g" style="width:80%"></div>
+<div class="row"><span>Stock: Infosys</span><span class="loss">&#9660; Loss &minus;&#8377; 1,000 (&minus;10.00%)</span></div>
+<div class="bar l" style="width:55%"></div>
+<div class="tabs" aria-hidden="true"><span>Home</span><span>Add</span><span>Import</span><span>Me</span></div></section>
+
+<section class="d C" aria-labelledby="tc"><h2 id="tc">C. Graphite</h2><p class="c">Calm, dense, data-first. Cool grey, hairlines, monospaced figures. Instrument Sans + JetBrains Mono.</p>
+<div class="sw" aria-hidden="true"><i style="background:#EEF1F0;border:1px solid #CBD2D1"></i><i style="background:#1B1F23"></i><i style="background:#1F6F6A"></i><i style="background:#146C43"></i><i style="background:#B42318"></i></div>
+<div class="ui">Nov 2026 &middot; All figures INR</div>
+<div class="row"><span>Earnings</span><span class="m">1,25,000</span></div>
+<div class="row"><span>Spending</span><span class="m">78,450</span></div>
+<div class="row"><span><b>Net savings</b></span><span class="m gain"><b>&#9650; +46,550</b></span></div>
+<div class="k">Investments, all time</div>
+<div class="row"><span>SIP: Nifty 50 Index</span><span class="m gain">&#9650; +1,500 (+15.00%)</span></div>
+<div class="bar g" style="width:80%"></div>
+<div class="row"><span>Stock: Infosys</span><span class="m loss">&#9660; Loss &minus;1,000 (&minus;10.00%)</span></div>
+<div class="bar l" style="width:55%"></div>
+<div class="ui" style="margin-top:12px">Bars: solid = gain, hatched = loss.</div></section>
+</main></body></html>

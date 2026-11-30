@@ -1,0 +1,345 @@
+# Plan: Finance Tracker
+
+Status: **v1.0 APPROVED by Owner 2026-11-30 (local-only build)**. Checkpoint C approved with defaults for all Open Questions (resolved table below). Local-only: no AWS, SES, GitHub push, server or deploy work until the Owner says "deploy" (group "Deploy" in section 3). No task is set to Verified. All statuses are `Not started`.
+
+Sources: `docs/01-requirements.md` (MVP scope, FR-1 to FR-26, US-1 to US-5, Resolved Questions), `docs/02-architecture.md` (sections 3, 8, 9, 11). Design inputs (`docs/03-design/`): prototype approved 2026-11-30; tasks marked Design-dependent are unblocked, provisional until the tester fix-round re-check is in `docs/qa/`. Hours are focused developer hours, one developer per task, max 14 h per task (about 2 days).
+
+Status words follow CLAUDE.md: `Not started`, `In progress`, `Blocked`, `Done (self-reported)`, `Verified (by tester)`. Only the tester sets Verified.
+
+## 1. Epics
+
+| Epic | Scope | Requirements | Stories | Sprint(s) | Tasks |
+|---|---|---|---|---|---|
+| E0 | Repo (local git), Docker, CI workflow (run locally), settings, design tokens on base template; staging moved to Deploy | Arch s.8; AQ-2 | none | S0 | T-001 to T-006, T-009 to T-012 (T-007, T-008 in Deploy) |
+| E1 | Accounts: sign-up, verify, login, reset, 30-min timeout, consent gate | FR-18, FR-20, FR-21 | US-5 (consent gate in US-1) | S1 | T-013 to T-020 |
+| E2 | Onboarding step 1, validation, salary slip storage, step 2 resume | FR-1 to FR-5, FR-23, FR-24 | US-1 | S2 | T-021 to T-027 |
+| E3 | Ledger: categories and manual expense CRUD | FR-6 | US-3 | S3 | T-028 to T-030 |
+| E4 | Import core: upload safety, parsing, mapping, preview, all-or-nothing commit, errors | FR-4, FR-7, FR-10, FR-22, FR-24 | US-2 | S3 to S4 | T-032 to T-037 |
+| E5 | Bank statement import (CSV/XLSX), PDF message, masking | FR-7, FR-12 (income tag), FR-22 | US-2 | S4 | T-038 to T-041 |
+| E6 | SIP and stock holdings import, investment P/L maths | FR-8, FR-9, FR-15 | US-2, US-4 | S5 | T-042 to T-046 |
+| E7 | Dashboard: earnings, spending, investments, P/L, net savings, month picker, empty state | FR-12 to FR-17, FR-25 | US-4 | S6 | T-047 to T-054 |
+| E8 | Privacy: delete a slip, delete all data, delete account, audit and admin logging, log hygiene | FR-18, FR-21, FR-22, FR-26, NFR Privacy | US-5 | S3 (T-031), S7 | T-031, T-055 to T-059 |
+| E9 | Hardening and release (local): security tests, accessibility, E2E, performance, runbook, local release candidate | All MVP; NFR Security, Accessibility, Performance | US-1 to US-5 | S8 | T-060 to T-063, T-066, T-067 |
+| E10 | Should and Could, post-MVP (deferred, not in MVP totals) | FR-11, FR-13 (breakdown), FR-19; RQ-8 (PDF) | US-2 (dedupe, Should) | Deferred | T-101 to T-107 |
+| DEP | Deploy group: AWS staging and production, SES, server backups, CD, GitHub push and CI run, production deploy. Only on Owner's "deploy" | Arch s.8; AQ-1, AQ-6; NFR Hosting | none | Deploy (not scheduled, not in MVP-local totals) | T-007, T-008, T-064, T-065, T-068, T-069, T-070 |
+
+Epics E0 to E9 cover all Must items. The Should items (FR-11, FR-13 breakdown, FR-19) and the PDF statement parser are in E10 and deferred (see Open Questions 4 and 5).
+
+## 2. Sprints and totals
+
+Default sprint length is one week (CLAUDE.md). The estimates per sprint are larger than 30 productive hours, so the `Weeks` column shows the realistic duration at 30 h/week. Totals below are computed from the task table, not guessed.
+
+| Sprint | Goal | Demo-able outcome | Tasks | Design-dep tasks | Est h (sum) | Range h (sum of low to high) | Weeks at 30 h/week |
+|---|---|---|---|---|---|---|---|
+| S0 | Setup, local only: repo, Docker compose, CI workflow run locally, design tokens, fixtures | Placeholder page at localhost via docker compose; local CI commands green; fixtures in repo; mailpit catches mail | 10 | 1 | 43 | 29 to 65 | 1.4 |
+| S1 | Accounts and consent gate | Sign up, verify email (mailpit), log in, reset password, 30-min timeout, consent blocks data entry | 8 | 6 | 42 | 28 to 59 | 1.4 |
+| S2 | Onboarding step 1 with validation and salary slip | Enter step 1 (17 rejected, 18+ accepted), attach a PDF, resume step 2 | 7 | 2 | 36 | 25 to 52 | 1.2 |
+| S3 | Ledger and import core | Add and delete an expense; upload a CSV with a bad row and see the error report; commit a staged import | 7 | 1 | 46 | 34 to 67 | 1.5 |
+| S4 | Bank statement import | Map columns, preview, confirm bank CSV; PDF message shown; original file gone after confirm | 7 | 4 | 40 | 29 to 57 | 1.3 |
+| S5 | SIP and stock import, P/L maths | Import SIP and stock files; P/L shows +1,500 (+15.00%) and -1,000 (-10.00%) in tests | 5 | 1 | 32 | 24 to 48 | 1.1 |
+| S6 | Dashboard | Month picker; earnings, spending, invested, P/L and net savings match hand calculation; empty state | 8 | 3 | 41 | 30 to 61 | 1.4 |
+| S7 | Privacy controls | Delete one slip; delete all data; delete account; admin access logged | 5 | 2 | 26 | 18 to 39 | 0.9 |
+| S8 | Hardening and local release candidate | Security, a11y and E2E suites green locally; local RC; runbook; production deploy waits for Owner "deploy" | 6 | 1 | 42 | 32 to 60 | 1.4 |
+| **MVP-local total** | | | **63** | **21** | **348** | **249 to 508** | **11.6** |
+| Deferred (E10) | Should/Could/post-MVP, not scheduled | | 7 | 4 | 78 | 59 to 104 | not in MVP |
+| Deploy group | Only on Owner "deploy"; AWS, SES, GitHub push, server, production | | 7 | 0 | 37 | 26 to 58 | not in MVP-local |
+
+Tasks per sprint (MVP-local): S0 = 10, S1 = 8, S2 = 7, S3 = 7, S4 = 7, S5 = 5, S6 = 8, S7 = 5, S8 = 6. MVP-local total = 63 tasks, sum of estimates = 348 h. Hours by role (MVP-local): developer 314 h, devops 20 h, tester 14 h (from script output; sums to 348 h). Totals recalculated by `docs/.pm/totals.py` on 2026-11-30 (re-run after any change to section 3).
+
+Progress baseline 2026-11-30: 0 of 63 MVP-local tasks Verified = 0%. Deploy group and deferred tasks are not counted.
+
+## 3. Tasks by sprint
+
+Columns: Est = focused hours (low to high). Design-dep: yes if the UI needs the approved prototype. Acceptance criteria cite the BA's Given/When/Then in `docs/01-requirements.md` (FR or US ID). Status is `Not started` for every task.
+
+### S0
+
+| ID | Title | Epic | Est h (range) | Depends on | Acceptance criteria (ref) | Design-dep | Role | Status |
+|---|---|---|---|---|---|---|---|---|
+| T-001 | Local git repo on main, .gitignore, README stub (GitHub repo and branch protection moved to T-070, Deploy) | E0 | 2 (1-3) | none | AQ-2 | no | devops | Done (self-reported) |
+| T-002 | Python 3.13 and Django 5.2 scaffold per architecture s.7; ruff and pytest-django configured | E0 | 4 (3-6) | T-001 | Arch s.3, s.7; NFR Platforms | no | developer | Not started |
+| T-003 | Settings split (base, dev, staging, prod); all secrets read from environment variables; .env.example with no real values | E0 | 4 (3-6) | T-002 | NFR Security (no secrets in code) | no | developer | Not started |
+| T-004 | Docker image and docker compose: app, PostgreSQL 17, mailpit | E0 | 6 (4-10) | T-002 | Arch s.8 Local | no | devops | Not started |
+| T-005 | gunicorn in container, health-check URL, placeholder home page | E0 | 3 (2-4) | T-004 | Arch s.3 Web server | no | developer | Not started |
+| T-006 | CI workflow file (GitHub Actions YAML): ruff, pytest with PostgreSQL service, pip-audit, secret scan, image build. Local only: the same commands are run locally; file is NOT pushed and the GitHub run is in T-070 (Deploy) | E0 | 6 (4-10) | T-004 | Arch s.8 CI; AQ-2 | no | devops | Not started |
+| T-009 | Email wiring, LOCAL ONLY: mailpit container in docker compose catches all mail; sender address set by environment variable. SES part moved to T-069 (Deploy) | E0 | 2 (1-3) | T-004 | FR-20 (reset by email, local catcher); AQ-4 | no | devops | Not started |
+| T-010 | Made-up test fixtures: bank CSV and XLSX, SIP, stock, wrong-type, oversized, unknown-column files, with hand-calculated expected totals | E0 | 8 (6-12) | T-002 | RQ-9; AQ-8; R-4; US-4 | no | tester | Not started |
+| T-011 | Apply approved design tokens to base template: CSS variables, base layout, skip link, landmarks | E0 | 6 (4-8) | T-005, Checkpoint B prototype (approved 2026-11-30; tester fix-round re-check pending) | NFR Accessibility; arch s.7 | yes | developer | Not started |
+| T-012 | Pull request template with Definition of Done checklist (tester-verified status) | E0 | 2 (1-3) | T-001 | CLAUDE.md Definition of Done | no | developer | Not started |
+
+### S1
+
+| ID | Title | Epic | Est h (range) | Depends on | Acceptance criteria (ref) | Design-dep | Role | Status |
+|---|---|---|---|---|---|---|---|---|
+| T-013 | Custom user model (email as login), password hashing, auth settings | E1 | 4 (3-6) | T-003 | FR-20; NFR Authentication | no | developer | Not started |
+| T-014 | Sign-up form and account creation with input validation | E1 | 6 (4-8) | T-013, T-011 | FR-20 (sign up with email and password) | yes | developer | Not started |
+| T-015 | Email verification on sign-up (single-use link, expiry) | E1 | 5 (3-7) | T-014, T-009 | Arch s.11 E1 "verify" (not in FR-20; see Open Questions 2) | yes | developer | Not started |
+| T-016 | Login and logout with generic error messages and login throttling | E1 | 6 (4-8) | T-013, T-011 | FR-20; NFR Authentication | yes | developer | Not started |
+| T-017 | Password reset by email (single-use token, expiry) | E1 | 6 (4-9) | T-016, T-009 | FR-20; AQ-4 | yes | developer | Not started |
+| T-018 | 30-minute inactivity timeout, server-side, with warning and re-login | E1 | 5 (3-7) | T-016 | FR-20; AQ-10 | yes | developer | Not started |
+| T-019 | Consent screen and privacy notice (states 14-day backup retention); consent recorded with time and version | E1 | 6 (4-8) | T-016, T-011 | FR-21; FR-18; AQ-6; US-1 (blocked until accepted) | yes | developer | Not started |
+| T-020 | Access guard: data pages need login and consent; tests that user A cannot read user B's records | E1 | 4 (3-6) | T-019 | FR-21; US-1; arch s.9 (user isolation) | no | developer | Not started |
+
+### S2
+
+| ID | Title | Epic | Est h (range) | Depends on | Acceptance criteria (ref) | Design-dep | Role | Status |
+|---|---|---|---|---|---|---|---|---|
+| T-021 | Profile model: name, age, monthly salary, annual CTC, onboarding_step; money as numeric(14,2) | E2 | 4 (3-6) | T-013 | FR-1; arch s.4 | no | developer | Not started |
+| T-022 | Validators: age whole number 18-100; salary and CTC positive INR; warning (not block) when CTC < 12 x monthly salary | E2 | 6 (4-8) | T-021 | FR-2; FR-3; US-1 (age 17, salary 0 or negative) | no | developer | Not started |
+| T-023 | Step 1 form UI: labels, inline errors, CTC warning, keyboard use | E2 | 6 (4-9) | T-022, T-011 | FR-1; FR-2; FR-3; US-1 | yes | developer | Not started |
+| T-024 | Under-18 submit saves nothing (no profile, file or draft); test asserts zero rows and zero files | E2 | 3 (2-4) | T-023 | FR-23; US-1 (age 17 saves nothing) | no | developer | Not started |
+| T-025 | Salary slip storage: PDF/JPG/PNG allow-list, 10 MB limit, content check (python-magic), stored outside public web path | E2 | 8 (6-12) | T-021 | FR-4; FR-24; NFR Security; US-1 (.exe or 25 MB rejected, nothing stored) | no | developer | Not started |
+| T-026 | Attach slip on step 1 and save: valid submit stores slip and moves to step 2 | E2 | 5 (3-7) | T-023, T-025 | US-1 (2 MB PDF saved, move to step 2) | yes | developer | Not started |
+| T-027 | Step 2 skip and resume: progress kept via onboarding_step | E2 | 4 (3-6) | T-026 | FR-5 | no | developer | Not started |
+
+### S3
+
+| ID | Title | Epic | Est h (range) | Depends on | Acceptance criteria (ref) | Design-dep | Role | Status |
+|---|---|---|---|---|---|---|---|---|
+| T-028 | Category model with default list (Food, Housing, Transport, Utilities, Shopping, Health, Entertainment, Other); default list is an assumption | E3 | 3 (2-4) | T-013 | FR-6 (category) | no | developer | Not started |
+| T-029 | Expense model and service: add, edit, delete, list; per-user; amount as Decimal | E3 | 8 (6-12) | T-028 | FR-6; US-3 | no | developer | Not started |
+| T-030 | Expense UI: add, edit, delete with confirmation, list; accessible forms | E3 | 8 (6-12) | T-029, T-011 | FR-6; US-3 (250 added, then deleted) | yes | developer | Not started |
+| T-031 | Logging filter: never log amounts, account numbers or file contents; test that logs are clean | E8 | 3 (2-4) | T-003 | NFR Privacy | no | developer | Not started |
+| T-032 | Upload safety: 10 MB and 20,000-row caps, content sniff, allow-list, reject with reason and store nothing | E4 | 6 (4-9) | T-025 | FR-4; FR-24; US-2; NFR Security | no | developer | Not started |
+| T-033 | Generic CSV and XLSX parser (csv, openpyxl, defusedxml); row and column error report; 1,000 rows under 10 s target | E4 | 10 (8-14) | T-032 | FR-7; FR-10; NFR Performance; NFR File formats | no | developer | Not started |
+| T-034 | Import staging and all-or-nothing commit; cancel; original file deleted after confirm | E4 | 8 (6-12) | T-033 | FR-22; US-2 (confirm or cancel; original deleted); NFR Reliability | no | developer | Not started |
+
+### S4
+
+| ID | Title | Epic | Est h (range) | Depends on | Acceptance criteria (ref) | Design-dep | Role | Status |
+|---|---|---|---|---|---|---|---|---|
+| T-035 | Column mapping screen: map date, amount, description, debit/credit to the template; unknown columns flagged | E4 | 8 (6-12) | T-033, T-011 | US-2 (unknown columns); FR-10; RQ-9 | yes | developer | Not started |
+| T-036 | Preview screen: parsed rows, failed rows with reasons, confirm or cancel, "enter manually" option | E4 | 8 (6-12) | T-034, T-035 | US-2 (preview, confirm or cancel); FR-7; FR-10 | yes | developer | Not started |
+| T-037 | Generic CSV template: documented columns, downloadable, help text | E4 | 3 (2-4) | T-033, T-011 | RQ-9; US-2 (CSV template offered) | yes | developer | Not started |
+| T-038 | PDF statement message: "PDF statements are not supported yet" with CSV template offer | E5 | 2 (1-3) | T-032, T-037 | US-2 (PDF bank statement); RQ-8 | yes | developer | Not started |
+| T-039 | Bank import commit: credits tagged income, debits spending, rows tagged transfer excluded from spending | E5 | 10 (8-14) | T-036 | FR-7; FR-12; Glossary (spending excludes transfers) | no | developer | Not started |
+| T-040 | Bank import integration tests: commit and rollback, no partial data, file deleted | E5 | 6 (4-8) | T-039 | NFR Reliability; FR-22; arch s.9 | no | developer | Not started |
+| T-041 | Account number masking: keep last 4 digits only; mask in UI | E5 | 3 (2-4) | T-039 | NFR Privacy | no | developer | Not started |
+
+### S5
+
+| ID | Title | Epic | Est h (range) | Depends on | Acceptance criteria (ref) | Design-dep | Role | Status |
+|---|---|---|---|---|---|---|---|---|
+| T-042 | SIP statement parser: fund name, units, invested amount, current value; template | E6 | 8 (6-12) | T-033 | FR-8; FR-10 | no | developer | Not started |
+| T-043 | Stock holdings parser: symbol, quantity, buy price, current value or price; template | E6 | 8 (6-12) | T-033 | FR-9; FR-10 | no | developer | Not started |
+| T-044 | SIP and stock import flow: mapping, preview, confirm (reuses E4 screens) | E6 | 8 (6-12) | T-042, T-043, T-036 | FR-8; FR-9; US-2 | yes | developer | Not started |
+| T-045 | Investment P/L per holding and total: current minus invested in INR and %; guard for zero invested | E6 | 4 (3-6) | T-042 | FR-15; US-4 (+1,500 / +15.00%; -1,000 / -10.00%) | no | developer | Not started |
+| T-046 | Parser unit tests with hand-calculated SIP and stock fixtures | E6 | 4 (3-6) | T-042, T-043, T-010 | Arch s.9 (unit); R-4 | no | developer | Not started |
+
+### S6
+
+| ID | Title | Epic | Est h (range) | Depends on | Acceptance criteria (ref) | Design-dep | Role | Status |
+|---|---|---|---|---|---|---|---|---|
+| T-047 | Dashboard calculation service: earnings, spending, net savings = earnings minus spending; investment purchases and transfers excluded | E7 | 8 (6-12) | T-029, T-039, T-021 | FR-12; FR-16; US-4 (matches hand calculation) | no | developer | Not started |
+| T-048 | Investment totals: total invested and current value; all-time view | E7 | 4 (3-6) | T-045 | FR-14; FR-25 (all-time investments) | no | developer | Not started |
+| T-049 | Month picker and period selection; spending total for the period | E7 | 5 (3-7) | T-047 | FR-25; FR-13 (total); RQ-11 | no | developer | Not started |
+| T-050 | Dashboard layout: earnings, spending, invested, current value, investment P/L and net savings as separate figures | E7 | 8 (6-12) | T-048, T-049, T-011 | FR-12 to FR-16; US-4 | yes | developer | Not started |
+| T-051 | P/L display: sign, INR and %, text "Profit" or "Loss", Indian number grouping, dd/mm/yyyy dates | E7 | 4 (3-6) | T-050 | FR-15; NFR Accessibility; NFR Locale; US-4 (loss not colour-only) | yes | developer | Not started |
+| T-052 | Empty state: guidance when no data, no zeros shown as facts, prompt to finish step 2 | E7 | 4 (3-6) | T-050, T-027 | FR-17; US-2 (skip shows empty state); US-4 | yes | developer | Not started |
+| T-053 | Dashboard performance: indexes on user and date; load under 2 s with 5,000 transactions | E7 | 4 (3-6) | T-047 | NFR Performance | no | developer | Not started |
+| T-054 | Dashboard maths tests with hand-calculated fixtures (both US-4 P/L cases, net savings) | E7 | 4 (3-6) | T-047, T-045, T-010 | US-4; R-4; arch s.9 (unit) | no | developer | Not started |
+
+### S7
+
+| ID | Title | Epic | Est h (range) | Depends on | Acceptance criteria (ref) | Design-dep | Role | Status |
+|---|---|---|---|---|---|---|---|---|
+| T-055 | Audit log for consent, deletion and admin events; no amounts recorded | E8 | 4 (3-6) | T-013 | FR-21 (consent recorded); FR-26 | no | developer | Not started |
+| T-056 | User deletes one salary slip | E8 | 3 (2-4) | T-025, T-023 | FR-22 (slip kept until user deletes it); RQ-12 | yes | developer | Not started |
+| T-057 | Delete all my data: profile, expenses, holdings, imports, slip files, staged uploads; confirm screen | E8 | 8 (6-12) | T-056, T-034, T-030 | FR-18; US-5 | yes | developer | Not started |
+| T-058 | Delete account: login stops, sessions end; test shows zero rows and zero files after deletion | E8 | 6 (4-9) | T-057, T-017 | US-5; FR-18; arch s.9 (integration) | no | developer | Not started |
+| T-059 | Admin access: admin area off by default; any admin view of user data is logged | E8 | 5 (3-8) | T-055, T-013 | FR-26; AQ-7 | no | developer | Not started |
+
+### S8
+
+| ID | Title | Epic | Est h (range) | Depends on | Acceptance criteria (ref) | Design-dep | Role | Status |
+|---|---|---|---|---|---|---|---|---|
+| T-060 | Security test suite: IDOR on all user objects, spoofed file type, zip-bomb XLSX, formula-injection fixtures; bandit and pip-audit clean | E9 | 10 (8-14) | T-032, T-034, T-058 | NFR Security; arch s.9 (security) | no | developer | Not started |
+| T-061 | Accessibility pass: axe via Playwright on all screens, keyboard-only pass, contrast, loss not colour-only | E9 | 8 (6-12) | T-050, T-051, T-057, T-036 | NFR Accessibility; US-4 | yes | developer | Not started |
+| T-062 | End-to-end Playwright suite: onboarding, upload-preview-confirm, dashboard, empty state, delete-all | E9 | 10 (8-14) | T-026, T-036, T-050, T-057 | US-1 to US-5; arch s.9 (E2E) | no | developer | Not started |
+| T-063 | Performance script: dashboard with 5,000 transactions and 1,000-row parse; results recorded | E9 | 4 (3-6) | T-053, T-033 | NFR Performance | no | developer | Not started |
+| T-066 | Runbook (docs/deploy/runbook.md): deploy, rollback to previous image, restore, backward-compatible migrations. Written from local docker compose; deploy and server restore steps stay "not verified" until Deploy group | E9 | 4 (3-6) | T-004 | Arch s.8 (rollback) | no | devops | Not started |
+| T-067 | Release candidate, LOCAL (docker compose): full regression run, docs/qa/release-signoff.md. Staging RC is in Deploy group | E9 | 6 (4-8) | T-060, T-061, T-062, T-063, T-066 | All MVP FR and US | no | tester | Not started |
+
+Moved to Deploy group (section below): T-064 (backups on server), T-065 (production environment), T-068 (production deploy).
+
+### Deferred (E10, not scheduled, not in MVP totals)
+
+| ID | Title | Epic | Est h (range) | Depends on | Acceptance criteria (ref) | Design-dep | Role | Status |
+|---|---|---|---|---|---|---|---|---|
+| T-101 | Duplicate upload detection | E10 | 10 (8-14) | T-034 | FR-11 (Should); US-2 (same file twice) | no | developer | Not started |
+| T-102 | Traceability click-through from each dashboard figure to source records | E10 | 10 (8-14) | T-047 | FR-19 (Should) | yes | developer | Not started |
+| T-103 | Spending category breakdown (could move to S6 if Owner agrees) | E10 | 8 (6-10) | T-047, T-028 | FR-13 breakdown (Should) | yes | developer | Not started |
+| T-104 | Editable categories | E10 | 6 (4-8) | T-028 | Should scope (editable categories) | yes | developer | Not started |
+| T-105 | PDF bank statement parsing; epic-sized, split into tasks when scheduled | E10 | 32 (24-40) | T-039 | FR-7 (PDF, post-MVP); R-2 | no | developer | Not started |
+| T-106 | Export own data to CSV | E10 | 4 (3-6) | T-047 | Could; arch s.11 E8 mention, no FR | no | developer | Not started |
+| T-107 | Trend charts with Chart.js | E10 | 8 (6-12) | T-047 | Could (charts) | yes | developer | Not started |
+
+T-105 (PDF statements) is epic-sized; split into tasks when it is scheduled.
+
+### Deploy (only on Owner's "deploy"; not scheduled, not in MVP-local totals)
+
+Nothing in this group starts, and no AWS, SES, GitHub or server account is requested, until the Owner has checked the local build and said "deploy". Each task then needs the Owner to provide the account or key (autopilot stop condition).
+
+| ID | Title | Epic | Est h (range) | Depends on | Acceptance criteria (ref) | Design-dep | Role | Status |
+|---|---|---|---|---|---|---|---|---|
+| T-069 | SES sender identity and sandbox in staging; request production access (SES part of old T-009) | DEP | 3 (2-5) | T-007, T-009 | FR-20 (email); AQ-4; RP-9 | no | devops | Not started |
+| T-070 | GitHub repo, branch protection on main, first push, CI run green on GitHub (rest of old T-001 and T-006) | DEP | 2 (1-3) | T-001, T-006 | AQ-2; Arch s.8 CI | no | devops | Not started |
+| T-007 | Staging VM in AWS Mumbai (ap-south-1): encrypted disk, Caddy TLS, basic-auth, fake data only | DEP | 10 (8-16) | T-004, T-070, Owner AWS account | Arch s.8 Staging; AQ-1; NFR Hosting | no | devops | Not started |
+| T-008 | CD: merge to main deploys to staging automatically, including migration step | DEP | 5 (3-8) | T-006, T-007 | Arch s.8 CD | no | devops | Not started |
+| T-064 | Daily encrypted backups, 14-day retention, restore test on staging | DEP | 6 (4-10) | T-007 | AQ-6; NFR Hosting; arch s.8 | no | devops | Not started |
+| T-065 | Production environment: separate VM, Caddy TLS, encrypted PostgreSQL, env-based secrets, backups | DEP | 8 (6-12) | T-064 | Arch s.8 Production; NFR Security | no | devops | Not started |
+| T-068 | Production deploy after tester sign-off, Owner "deploy" and Owner OK | DEP | 3 (2-4) | T-067, T-065, T-069 | Arch s.8; OQ 11 (lawyer check on DPDP, R-6) | no | devops | Not started |
+
+Deploy group total (not in MVP-local totals): 7 tasks, see section 2 note.
+
+## 4. Requirement and story coverage
+
+| Item | Covered by | Status in plan |
+|---|---|---|
+| FR-1, FR-2, FR-3 | T-021, T-022, T-023 | Scheduled S2 |
+| FR-4, FR-24 | T-025, T-032, T-026 | Scheduled S2, S3 |
+| FR-5 | T-027 | Scheduled S2 |
+| FR-6 | T-028, T-029, T-030 | Scheduled S3 |
+| FR-7, FR-10 | T-033, T-035, T-036, T-039 | Scheduled S3 to S4 |
+| FR-8, FR-9 | T-042, T-043, T-044 | Scheduled S5 |
+| FR-11 (Should) | T-101 | Deferred (OQ 5) |
+| FR-12, FR-16 | T-047, T-050 | Scheduled S6 |
+| FR-13 total (Must) | T-049 | Scheduled S6 |
+| FR-13 breakdown (Should) | T-103 | Deferred (OQ 4) |
+| FR-14, FR-25 | T-048, T-049, T-050 | Scheduled S6 |
+| FR-15 | T-045, T-051 | Scheduled S5, S6 |
+| FR-17 | T-052 | Scheduled S6 |
+| FR-18 | T-019, T-057, T-058 | Scheduled S1, S7 |
+| FR-19 (Should) | T-102 | Deferred (OQ 5) |
+| FR-20 | T-009, T-013, T-014, T-015, T-016, T-017, T-018 | Scheduled S0, S1 |
+| FR-21 | T-019, T-020, T-055 | Scheduled S1, S7 |
+| FR-22 | T-034, T-040, T-056, T-057 | Scheduled S3, S4, S7 |
+| FR-23 | T-024 | Scheduled S2 |
+| FR-26 | T-055, T-059 | Scheduled S7 |
+| US-1 | T-019 to T-026, T-062 | Covered |
+| US-2 | T-032 to T-038, T-044, T-052; dedupe Should via T-101 | Covered; dedupe deferred |
+| US-3 | T-029, T-030 | Covered |
+| US-4 | T-045, T-047, T-050, T-051, T-052, T-054 | Covered |
+| US-5 | T-057, T-058 | Covered |
+| NFR (security, privacy, a11y, performance, reliability, locale) | T-003, T-031, T-041, T-053, T-060, T-061, T-063, T-034, T-051 | Covered |
+| Arch s.8 environments and CI/CD, s.9 testing | Local: T-001 to T-006, T-009, T-062, T-063, T-066, T-067. Deploy group: T-007, T-008, T-064, T-065, T-068, T-069, T-070 | Local covered; deploy part not scheduled |
+
+## 5. Start now: Sprint 0 (local), in order
+
+Checkpoint C is approved, so Sprint 0 may start now. Order and dependencies (one developer, sequential where a dependency is listed):
+
+| Order | ID | Title (short) | Depends on | Ready now? |
+|---|---|---|---|---|
+| 1 | T-001 | Local git repo, .gitignore, README | none | Yes, first task |
+| 2 | T-002 | Django 5.2 scaffold, ruff, pytest-django | T-001 | After 1 |
+| 3 | T-003 | Settings split, env-var secrets, .env.example | T-002 | After 2 |
+| 4 | T-004 | Docker image and docker compose (app, PostgreSQL 17, mailpit) | T-002 | After 2 |
+| 5 | T-005 | gunicorn, health URL, placeholder page | T-004 | After 4 |
+| 6 | T-006 | CI workflow file, run commands locally (not pushed) | T-004 | After 4 |
+| 7 | T-009 | Mailpit email wiring, sender from env var (local) | T-004 | After 4 |
+| 8 | T-010 | Fixtures with hand-calculated totals (tester) | T-002 | After 2; can run beside 3 to 7 |
+| 9 | T-011 | Apply design tokens to base template | T-005, prototype approved | After 5 |
+| 10 | T-012 | PR template with Definition of Done | T-001 | After 1; can run anytime after 1 |
+
+Sprint 0 local total: 10 tasks (see section 2 for hours). Later tasks with no design and no Deploy dependency that may start after their listed dependency: T-013, T-021, T-022, T-025, T-028, T-029, T-031, T-032 to T-034, T-042, T-043, T-045, T-046, T-048, T-055, T-059. Tasks that need the Deploy group: none of these.
+
+
+**Design-dependent MVP tasks (21 tasks, 123 h):** T-011, T-014, T-015, T-016, T-017, T-018, T-019, T-023, T-026, T-030, T-035, T-036, T-037, T-038, T-044, T-050, T-051, T-052, T-056, T-057, T-061. These wait for the approved prototype and any change to it re-opens them.
+
+## 6. MVP line
+
+**In MVP (Must):** FR-1 to FR-10, FR-12 to FR-18, FR-20 to FR-26 as listed in section 4; US-1 to US-5; INR only; web; CSV/XLSX for bank, SIP and stock; PDF only for the salary slip (stored, not parsed).
+
+**Out of MVP:** FR-11 dedupe, FR-13 breakdown, FR-19 traceability, editable categories, PDF statement parsing, CSV export, charts, dark mode, live prices, bank linking, 2FA, native apps, multi-user (all in section 3 Deferred or outside this plan).
+
+## 7. Definition of Done
+
+1. Code committed to the local git repo on main after the tester's check (local CI commands green: ruff, tests, pip-audit, secret scan). A GitHub pull request and GitHub CI run only from the Deploy group (T-070).
+2. Tests written and passing, with the command and output recorded in the developer report.
+3. Tester has re-run the task and set `Verified (by tester)` with a file in `docs/qa/`.
+4. Docs updated where the task changes behaviour (runbook, decisions.md).
+5. Developer sets `Done (self-reported)` only. Developers never write Verified.
+
+## 8. Capacity note
+
+- MVP-local build estimate: 348 h (sum of point estimates, 63 tasks, script output). Range from the sums of low and high estimates: 249 h to 508 h. Deploy group (37 h, 26 to 58 h) is excluded.
+- Tester verification is not in the task estimates. Assumed at 25% of build hours (assumption AP-3): about 87 h.
+- At 30 productive hours per week (one developer, AP-1): point estimate 435 h incl. verification = about 14.5 weeks (build only 11.6 weeks).
+- Realistic range: about 9 weeks (low estimates, 35 h/week, 20% verification) to about 33 weeks (high estimates, 20 h/week, 30% verification). Calendar dates are not set (OQ 1).
+- The range is wide because the parsers (T-033, T-042, T-043) and the dashboard UI (T-050) are the least certain tasks, and the real statement formats are unknown (R-1, RQ-9). Re-estimate after Sprint 3.
+
+## 9. Risks
+
+| ID | Risk | Effect | Mitigation |
+|---|---|---|---|
+| RP-1 | Owner AWS or SES accounts arrive late | Only Deploy group (T-007, T-064, T-065, T-069) is blocked; local MVP is not | Accounts requested only at the Owner's "deploy"; mailpit covers local email |
+| RP-2 | Prototype changes after Checkpoint C | Re-opens 21 design-dependent tasks (123 h) | Freeze tokens and screens at approval; change request goes through CEO |
+| RP-3 | Real statement formats differ from the generic template (R-1, RQ-9) | Parser tasks T-033, T-042, T-043 move to the high estimate or beyond | Template first; mapping screen; manual fallback (FR-10); re-estimate after S3 |
+| RP-4 | openpyxl maintenance risk (last release June 2024) and XML attacks | Security fixes or parser swap | defusedxml; zip-bomb test in T-060; parser behind an interface |
+| RP-5 | Tester capacity is not in estimates | Verification queue slows every sprint | Tester verifies per task; smoke regression per sprint; full regression only in T-067 |
+| RP-6 | One developer is a single point of failure | Sprint 8 hardening slips first | Keep S8 scope fixed; move non-critical E2E to later if needed (Owner decision) |
+| RP-7 | Synchronous parsing times out on large files (arch s.10) | Upload errors at the 20,000-row limit | Row cap and size cap (T-032); performance script (T-063); job queue later |
+| RP-8 | Legal exposure: DPDP Act applicability not verified (R-6) | Public launch blocked until lawyer check | Owner arranges lawyer check before real users; not a dev task; no real data in staging |
+| RP-9 | SES sandbox limits and production access lead time unknown | Verification and reset emails fail for real users after deploy | Request production access in T-069 at the Owner's "deploy" (Deploy group) |
+| RP-10 | Users expect PDF statements and category breakdown (persona Rahul) | Scope pressure after first release | Deferred items T-103, T-105 with Owner decision (OQ 4, OQ 5) |
+
+## 10. Assumptions
+
+- AP-1 One developer at 30 productive hours per week (range 20 to 35). DevOps and tester work overlaps with development.
+- AP-2 Estimates are focused hours, including unit tests, not calendar time.
+- AP-3 Tester verification is about 25% of build hours (range 20% to 30%). This is an assumption, not measured.
+- AP-4 Each task fits one developer in one to two days; the largest is 14 h.
+- AP-5 Hosting in AWS ap-south-1 (Mumbai) per AQ-1. Costs are in architecture section 13 (about USD 15 to 20 per month, unverified) and are not in this plan.
+- AP-6 Requirements and architecture (Checkpoint A) do not change.
+- AP-7 The approved prototype contains the screens named in the design-dependent tasks. New screens would add tasks.
+- AP-8 The default expense categories (T-028) are acceptable.
+- AP-9 Sprints are planned as one-week goals; the Weeks column shows realistic durations.
+- AP-10 Email verification on sign-up (T-015) is included because architecture section 11 lists it for E1, although FR-20 does not mention it.
+
+## Open Questions
+
+Status: **RESOLVED by Owner 2026-11-30 ("go", all defaults).** Answers are in the table after the list. The designer's question (keep Imports as a sidebar item) is also resolved: yes.
+
+1. Target date for MVP? Default: none fixed; plan is about 16 weeks at 30 h/week (range about 9 to 37 weeks).
+2. Include email verification on sign-up (arch s.11, not in FR-20)? Default: yes (T-015, 5 h).
+3. Include login throttling (security default, not in FR-20)? Default: yes (part of T-016).
+4. Category breakdown on dashboard (FR-13, Should)? Default: defer to post-MVP (T-103, 8 h). Say yes to move it into S6.
+5. Dedupe on re-upload (FR-11), traceability click-through (FR-19), editable categories? Default: defer all three (T-101, T-102, T-104; 26 h).
+6. How are transfers between own accounts identified? Default: user tags a row as transfer in the preview; untagged debits count as spending.
+7. How is salary counted in the month picker? Default: take-home salary counted once per calendar month from the month of onboarding (A-3).
+8. Export own data to CSV (arch s.8 E8, no FR)? Default: defer (T-106).
+9. Default expense categories (T-028: Food, Housing, Transport, Utilities, Shopping, Health, Entertainment, Other)? Default: accept as listed.
+10. Accounts and spend: you create the AWS account and SES access (needed by T-007, T-009, T-064, T-065), and approve spend near the arch s.13 estimate. Default: yes; until then Sprint 0 runs locally.
+11. Real users: production deploy (T-068) only after tester sign-off, Owner OK and a lawyer check on DPDP (R-6)? Default: yes; staging keeps fake data only.
+12. Capacity: one developer at 30 productive h/week? Default: yes; tell me if you have more or fewer hours.
+13. If the prototype changes, do you accept the re-estimate of the design-dependent tasks? Default: yes, reported at the next checkpoint.
+
+### Resolved answers (Owner, 2026-11-30)
+
+| # | Question (short) | Answer applied | Resolved |
+|---|---|---|---|
+| 1 | Target MVP date | No fixed date; plan about 14.5 weeks at 30 h/week incl. verification | Yes (default) |
+| 2 | Email verification on sign-up | Yes, T-015 | Yes (default) |
+| 3 | Login throttling | Yes, part of T-016 | Yes (default) |
+| 4 | Category breakdown (FR-13 Should) | Deferred, T-103 | Yes (default) |
+| 5 | Dedupe, traceability, editable categories | Deferred, T-101, T-102, T-104 | Yes (default) |
+| 6 | Transfers between own accounts | User tags transfer in preview; untagged debits are spending | Yes (default) |
+| 7 | Salary in month picker | Take-home salary counted once per calendar month from onboarding month (A-3) | Yes (default) |
+| 8 | Export own data to CSV | Deferred, T-106 | Yes (default) |
+| 9 | Default expense categories | Accepted as listed (T-028) | Yes (default) |
+| 10 | AWS and SES accounts and spend | Not requested now. Needed only in Deploy group after Owner says "deploy" | Yes (default, re-scoped to Deploy group) |
+| 11 | Production deploy conditions | Tester sign-off, Owner OK, DPDP lawyer check (R-6); staging fake data only | Yes (default) |
+| 12 | Capacity 30 productive h/week | Yes | Yes (default) |
+| 13 | Accept re-estimate if prototype changes | Yes, reported at next checkpoint | Yes (default) |
+| D | Designer: keep Imports as a sidebar item | Yes | Yes (Owner) |
+
+## Not done / not verified
+
+- Design: prototype approved at Checkpoint B (2026-11-30). The tester fix-round re-check (labelled sidebar) is not recorded in this file; design-dependent tasks (21 MVP-local) are provisional until that check is in `docs/qa/`.
+- Estimates not checked with a developer or the tester; they are PM estimates with the ranges shown. Changes in this v1.0 edit: T-001 3 to 2 h, T-009 4 to 2 h (SES part moved to T-069, 3 h), T-066 and T-067 rescoped to local.
+- Deploy group (7 tasks, 37 h) not started. No AWS, SES, GitHub, server or production account requested. Starts only on Owner "deploy".
+- GitHub CI: T-006 workflow file is written and run locally only; nothing pushed; no GitHub CI run exists (T-070).
+- Restore, backup and deploy steps in the runbook (T-066) are not verified until the Deploy group runs.
+- AWS prices and the arch s.13 figures were not re-checked.
+- No legal research. DPDP applicability is unverified (carried from requirements; R-6).
+- Tester has not reviewed the v1.0 plan edits. No task is Verified (0 of 63 MVP-local).
