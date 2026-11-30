@@ -16,6 +16,9 @@ def html(client, db):
 
     user = User.objects.create_user("shell@example.com", "correct horse battery staple")
     record_consent(user)
+    from tests.unit.conftest_onboarding import complete_onboarding
+
+    complete_onboarding(user)
     client.force_login(user)
     response = client.get("/")
     assert response.status_code == 200

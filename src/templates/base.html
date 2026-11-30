@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
   <link rel="stylesheet" href="{% static 'css/base.css' %}">
   <link rel="stylesheet" href="{% static 'css/forms.css' %}">
+  <link rel="stylesheet" href="{% static 'css/onboarding.css' %}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -49,6 +50,7 @@
 </nav>{% endif %}
 {% if user.is_authenticated %}{% include "_session_warning.html" %}{% endif %}
 <script src="{% static 'js/shell.js' %}" defer></script>
+{% block scripts %}{% endblock %}
 {% if user.is_authenticated %}<script src="{% static 'js/session.js' %}" defer></script>{% endif %}
 </body>
 </html>

@@ -1,0 +1,9 @@
+{# Params: id, label, value, error, hint, prefix, inputmode, autocomplete #}
+<div class="field">
+  <label for="{{ id }}">{{ label }}</label>
+  {% if prefix %}<div class="affix"><span aria-hidden="true">{{ prefix }}</span>{% endif %}
+  <input class="input{% if inputmode %} num{% endif %}" id="{{ id }}" name="{{ id }}" type="text"{% if inputmode %} inputmode="{{ inputmode }}"{% endif %}{% if autocomplete %} autocomplete="{{ autocomplete }}"{% endif %} value="{{ value }}"{% if error %} aria-invalid="true"{% endif %} aria-describedby="{{ id }}-h{% if error %} {{ id }}-e{% endif %}">
+  {% if prefix %}</div>{% endif %}
+  {% if hint %}<div class="hint" id="{{ id }}-h">{{ hint }}</div>{% else %}<span id="{{ id }}-h"></span>{% endif %}
+  {% if error %}<div class="err" id="{{ id }}-e"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5v4M8 10.8v.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>{{ error }}</span></div>{% endif %}
+</div>

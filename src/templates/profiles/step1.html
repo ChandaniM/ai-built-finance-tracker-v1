@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static inr %}
+{% block title %}About you - Finance Tracker{% endblock %}
+{% block content %}
+<div class="narrow-card">
+<ol class="stepper" aria-label="Setup progress"><li aria-current="step"><span class="dot">1</span>Your details<span class="sr"> (current step)</span></li><li><span class="dot">2</span>Add your data</li></ol>
+<div class="page-head"><div><h1>About you</h1><p>Four details and your latest salary slip. This sets your income baseline.</p></div></div>
+{% if error_items %}
+<div class="callout err-c" role="alert" id="errsum" tabindex="-1"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.5l8 14H2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 8v4M10 14v.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><div><b>{{ error_items|length }} thing{{ error_items|length|pluralize }} to fix before you continue</b><ul style="margin:6px 0 0;padding-left:18px">{% for key, msg in error_items %}<li><a href="#{{ key }}" data-focus="{% if key == 'slip' %}slip{% else %}{{ key }}{% endif %}">{{ msg }}</a></li>{% endfor %}</ul></div></div>
+{% endif %}
+<form class="card" method="post" enctype="multipart/form-data" novalidate>
+  {% csrf_token %}
+  {% include "profiles/_input.html" with id="name" label="Full name" value=form.name error=errors.name autocomplete="name" %}
+  <div class="row2">{% include "profiles/_input.html" with id="age" label="Age" value=form.age error=errors.age inputmode="numeric" hint="Whole years. You must be 18 or older." %}<div></div></div>
+  <div class="row2">
+    {% include "profiles/_input.html" with id="salary" label="Monthly take-home salary" value=form.salary error=errors.salary inputmode="numeric" prefix="₹" hint="What reaches your bank account each month." %}
+    {% include "profiles/_input.html" with id="ctc" label="Annual CTC" value=form.ctc error=errors.ctc inputmode="numeric" prefix="₹" hint="Cost to company, per year, from your offer or slip." %}
+  </div>
+  <div class="callout warn" role="status" id="ctc-warning" style="margin-top:-8px"{% if not ctc_warning %} hidden{% endif %}><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.5l8 14H2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 8v4M10 14v.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><div><b>CTC looks low for this salary</b><span id="ctc-warning-text">{% if ctc_warning %}12 × your monthly salary is {{ twelve_salary|inr }}, but CTC is {{ ctc|inr }}. You can still continue; please check both numbers.{% endif %}</span></div></div>
+  <div class="field">
+    <label for="slip">Salary slip</label>
+    <div class="hint" id="slip-h" style="margin:-2px 0 8px">PDF, JPG or PNG, up to 10 MB. We store it for you; we do not read it. Type the figures above yourself.</div>
+    <div class="drop"><input type="file" id="slip" name="slip" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" aria-describedby="slip-h{% if errors.slip %} slip-e{% endif %}"{% if errors.slip %} aria-invalid="true"{% endif %}></div>
+    {% if errors.slip %}<div class="err" id="slip-e" role="alert"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5v4M8 10.8v.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>{{ errors.slip }}{% if errors.slip %} Nothing was stored. Choose the file again.{% endif %}</span></div>{% endif %}
+  </div>
+  <div class="btn-row" style="margin-top:8px"><button class="btn" type="submit">Save and continue</button><span class="saved">Progress is saved each step</span></div>
+</form>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/step1.js' %}" defer></script>{% endblock %}

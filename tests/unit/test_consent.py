@@ -71,7 +71,10 @@ def test_agreeing_records_time_and_version_and_unblocks(client, user):
     c = Consent.objects.for_user(user).get()
     assert c.notice_version == NOTICE_VERSION and c.given_at is not None
     assert c.withdrawn_at is None
-    assert client.get("/").status_code == 200
+    # no longer blocked by consent; with no profile yet, "/" resumes onboarding at step 1 (T-027)
+    r = client.get("/")
+    assert r.status_code == 302 and r.url == reverse("profiles:step1")
+    assert client.get(reverse("profiles:step1")).status_code == 200
 
 
 def test_agreeing_twice_does_not_add_a_second_record(client, user):

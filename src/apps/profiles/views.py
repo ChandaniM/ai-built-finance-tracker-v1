@@ -1,11 +1,20 @@
 from django.conf import settings
+from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
+from django.views.decorators.http import require_http_methods
 
-from .models import NOTICE_VERSION, current_consent, record_consent
+from apps.core.guards import consent_required
+
+from .models import NOTICE_VERSION, Profile, current_consent, get_profile, record_consent
+from .services import submit_step1
 
 CONSENT_ERROR = "Tick the box to agree before you continue. Without it we cannot store anything."
+CTC_NOTE = (
+    "Saved. Your annual CTC looks low for this monthly salary; "
+    "you can check both numbers again later."
+)
 
 
 @login_required
@@ -30,3 +39,55 @@ def consent(request: HttpRequest) -> HttpResponse:
 @login_required
 def declined(request: HttpRequest) -> HttpResponse:
     return render(request, "profiles/declined.html", {"flat": True})
+
+
+@consent_required
+@require_http_methods(["GET", "POST"])
+def step1(request: HttpRequest) -> HttpResponse:
+    """Onboarding step 1 (FR-1..4, FR-23)."""
+    if get_profile(request.user) is not None:
+        return redirect("profiles:step2")
+    if request.method == "GET":
+        return render(request, "profiles/step1.html", {"flat": True, "form": {}, "errors": {}})
+
+    result = submit_step1(request.user, request.POST, request.FILES)
+    if result.under_18:
+        # Nothing is echoed back or kept: no form values, no draft, no session data.
+        return render(request, "profiles/under18.html", {"flat": True})
+    if result.already_saved:
+        return redirect("profiles:step2")
+    if result.saved is not None:
+        if result.ctc_warning:
+            messages.warning(request, CTC_NOTE)
+        return redirect("profiles:step2")
+    context = {
+        "flat": True,
+        "form": {k: request.POST.get(k, "") for k in ("name", "age", "salary", "ctc")},
+        "errors": result.errors,
+        "error_items": list(result.errors.items()),
+        "ctc_warning": result.ctc_warning,
+        "twelve_salary": result.salary * 12 if result.salary is not None else None,
+        "ctc": result.ctc,
+    }
+    return render(request, "profiles/step1.html", context, status=400)
+
+
+@consent_required
+@require_http_methods(["GET", "POST"])
+def step2(request: HttpRequest) -> HttpResponse:
+    """Step 2 hub (FR-5): skip or finish. Progress lives in Profile.onboarding_step."""
+    profile = get_profile(request.user)
+    if profile is None:
+        return redirect("profiles:step1")
+    if request.method == "POST":
+        action = request.POST.get("action")
+        if action == "skip":
+            if profile.onboarding_step < Profile.STEP2_SKIPPED:
+                profile.onboarding_step = Profile.STEP2_SKIPPED
+                profile.save(update_fields=["onboarding_step"])
+            return redirect("/")
+        if action == "finish":
+            profile.onboarding_step = Profile.STEP2_DONE
+            profile.save(update_fields=["onboarding_step"])
+            return redirect("/")
+    return render(request, "profiles/step2.html", {"flat": True, "profile": profile})

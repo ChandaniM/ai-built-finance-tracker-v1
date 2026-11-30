@@ -8,6 +8,7 @@ from django.urls import URLPattern, URLResolver, get_resolver, reverse
 
 from apps.core.scoped import UnscopedQueryError, get_for_user_or_404
 from apps.profiles.models import Consent, record_consent
+from tests.unit.conftest_onboarding import complete_onboarding
 
 User = get_user_model()
 pytestmark = pytest.mark.django_db
@@ -59,6 +60,7 @@ def test_every_data_route_sends_signed_in_user_without_consent_to_consent_screen
 def test_signed_in_user_with_consent_reaches_data_page():
     u = User.objects.create_user("ok@example.com", PW)
     record_consent(u)
+    complete_onboarding(u)
     c = Client()
     c.force_login(u)
     assert c.get("/").status_code == 200

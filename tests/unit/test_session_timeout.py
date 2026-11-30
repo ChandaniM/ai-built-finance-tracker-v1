@@ -7,6 +7,7 @@ from django.urls import reverse
 
 from apps.accounts import middleware
 from apps.profiles.models import record_consent
+from tests.unit.conftest_onboarding import complete_onboarding
 
 User = get_user_model()
 pytestmark = pytest.mark.django_db
@@ -25,6 +26,7 @@ def clock(monkeypatch):
 def client(clock):
     u = User.objects.create_user("asha@example.com", "correct horse battery staple")
     record_consent(u)
+    complete_onboarding(u)  # "/" redirects to onboarding until a profile exists (T-027)
     c = Client()
     c.force_login(u)
     assert c.get("/").status_code == 200  # first request stamps last_activity

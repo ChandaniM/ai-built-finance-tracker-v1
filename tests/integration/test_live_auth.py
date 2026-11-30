@@ -142,7 +142,9 @@ def test_live_consent_gate_then_data_page_and_timeout_status():
     status, html, _ = form_post(op, jar, APP + "/consent/", {})
     assert status == 400 and "Tick the box" in html
     assert form_post(op, jar, APP + "/consent/", {"consent": "on"})[0] == 302
-    status, html, _ = call(op, APP + "/")
+    # consented but no profile yet: "/" resumes onboarding (T-027); that page carries the dialog
+    assert call(op, APP + "/")[0] == 302
+    status, html, _ = call(op, APP + "/onboarding/step-1/")
     assert status == 200 and "session-dialog" in html
     status, body, _ = call(op, APP + "/accounts/session/status/")
     assert status == 200 and 1700 < json.loads(body)["seconds_left"] <= 1800

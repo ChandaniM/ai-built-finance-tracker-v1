@@ -6,4 +6,6 @@ app_name = "profiles"
 urlpatterns = [
     path("consent/", views.consent, name="consent"),
     path("consent/declined/", views.declined, name="declined"),
+    path("onboarding/step-1/", views.step1, name="step1"),
+    path("onboarding/step-2/", views.step2, name="step2"),
 ]

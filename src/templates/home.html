@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block title %}Finance Tracker{% endblock %}
 {% block content %}
+{% if skipped_step2 %}<div class="callout info" role="status"><div><b>You skipped step 2</b>Your progress is saved. Add your files whenever you are ready.</div><a class="btn secondary sm" href="{% url 'profiles:step2' %}">Finish setup</a></div>{% endif %}
 <h1>Finance Tracker</h1>
 <p class="muted">Placeholder page. The real app arrives in later tasks.</p>
 {% endblock %}
