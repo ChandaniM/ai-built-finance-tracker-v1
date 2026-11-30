@@ -1,6 +1,6 @@
 # Plan: Finance Tracker
 
-Status: **v1.0 APPROVED by Owner 2026-11-30 (local-only build)**. Checkpoint C approved with defaults for all Open Questions (resolved table below). Local-only: no AWS, SES, GitHub push, server or deploy work until the Owner says "deploy" (group "Deploy" in section 3). No task is set to Verified. All statuses are `Not started`.
+Status: **v1.0 APPROVED by Owner 2026-11-30 (local-only build)**. Checkpoint C approved with defaults for all Open Questions (resolved table below). Local-only: no AWS, SES, GitHub push, server or deploy work until the Owner says "deploy" (group "Deploy" in section 3). Status as of 2026-11-30 (calculated by `docs/.pm/totals.py`): 17 of 66 MVP-local tasks Verified (25.8%). Live status is in the latest `docs/reports/` manager report.
 
 Sources: `docs/01-requirements.md` (MVP scope, FR-1 to FR-26, US-1 to US-5, Resolved Questions), `docs/02-architecture.md` (sections 3, 8, 9, 11). Design inputs (`docs/03-design/`): prototype approved 2026-11-30; tasks marked Design-dependent are unblocked, provisional until the tester fix-round re-check is in `docs/qa/`. Hours are focused developer hours, one developer per task, max 14 h per task (about 2 days).
 
@@ -39,18 +39,18 @@ Default sprint length is one week (CLAUDE.md). The estimates per sprint are larg
 | S5 | SIP and stock import, P/L maths | Import SIP and stock files; P/L shows +1,500 (+15.00%) and -1,000 (-10.00%) in tests | 5 | 1 | 32 | 24 to 48 | 1.1 |
 | S6 | Dashboard | Month picker; earnings, spending, invested, P/L and net savings match hand calculation; empty state | 8 | 3 | 41 | 30 to 61 | 1.4 |
 | S7 | Privacy controls | Delete one slip; delete all data; delete account; admin access logged | 5 | 2 | 26 | 18 to 39 | 0.9 |
-| S8 | Hardening and local release candidate | Security, a11y and E2E suites green locally; local RC; runbook; production deploy waits for Owner "deploy" | 6 | 1 | 42 | 32 to 60 | 1.4 |
-| **MVP-local total** | | | **63** | **21** | **348** | **249 to 508** | **11.6** |
+| S8 | Hardening and local release candidate | Security, a11y and E2E suites green locally; local RC; runbook; production deploy waits for Owner "deploy" | 9 | 1 | 53 | 39 to 77 | 1.8 |
+| **MVP-local total** | | | **66** | **21** | **359** | **256 to 525** | **12.0** |
 | Deferred (E10) | Should/Could/post-MVP, not scheduled | | 7 | 4 | 78 | 59 to 104 | not in MVP |
 | Deploy group | Only on Owner "deploy"; AWS, SES, GitHub push, server, production | | 7 | 0 | 37 | 26 to 58 | not in MVP-local |
 
-Tasks per sprint (MVP-local): S0 = 10, S1 = 8, S2 = 7, S3 = 7, S4 = 7, S5 = 5, S6 = 8, S7 = 5, S8 = 6. MVP-local total = 63 tasks, sum of estimates = 348 h. Hours by role (MVP-local): developer 314 h, devops 20 h, tester 14 h (from script output; sums to 348 h). Totals recalculated by `docs/.pm/totals.py` on 2026-11-30 (re-run after any change to section 3).
+Tasks per sprint (MVP-local): S0 = 10, S1 = 8, S2 = 7, S3 = 7, S4 = 7, S5 = 5, S6 = 8, S7 = 5, S8 = 9. MVP-local total = 66 tasks, sum of estimates = 359 h. Hours by role (MVP-local): developer 325 h, devops 20 h, tester 14 h (from script output; sums to 359 h). Totals recalculated by `docs/.pm/totals.py` on 2026-11-30 (re-run after any change to section 3).
 
-Progress baseline 2026-11-30: 0 of 63 MVP-local tasks Verified = 0%. Deploy group and deferred tasks are not counted.
+Progress 2026-11-30 (calculated by `docs/.pm/totals.py`): 17 of 66 MVP-local tasks Verified = 25.8%. Deploy group and deferred tasks are not counted.
 
 ## 3. Tasks by sprint
 
-Columns: Est = focused hours (low to high). Design-dep: yes if the UI needs the approved prototype. Acceptance criteria cite the BA's Given/When/Then in `docs/01-requirements.md` (FR or US ID). Status is `Not started` for every task.
+Columns: Est = focused hours (low to high). Design-dep: yes if the UI needs the approved prototype. Acceptance criteria cite the BA's Given/When/Then in `docs/01-requirements.md` (FR or US ID). Status shows the state at the last calculation (see section 2 and the latest manager report).
 
 ### S0
 
@@ -159,6 +159,9 @@ Columns: Est = focused hours (low to high). Design-dep: yes if the UI needs the 
 | T-063 | Performance script: dashboard with 5,000 transactions and 1,000-row parse; results recorded | E9 | 4 (3-6) | T-053, T-033 | NFR Performance | no | developer | Not started |
 | T-066 | Runbook (docs/deploy/runbook.md): deploy, rollback to previous image, restore, backward-compatible migrations. Written from local docker compose; deploy and server restore steps stay "not verified" until Deploy group | E9 | 4 (3-6) | T-004 | Arch s.8 (rollback) | no | devops | Not started |
 | T-067 | Release candidate, LOCAL (docker compose): full regression run, docs/qa/release-signoff.md. Staging RC is in Deploy group | E9 | 6 (4-8) | T-060, T-061, T-062, T-063, T-066 | All MVP FR and US | no | tester | Not started |
+| T-108 | Sign-up neutral response (finding S1-1, docs/qa/test-report-sprint1.md): sign-up for a registered email shows the same "check your email" response as a new one, with no "already exists" text; sign-up rate limit per IP | E1 | 4 (3-6) | T-014, T-015 | S1-1: Given a registered email, When signing up, Then the response matches a new sign-up. Given many sign-ups from one IP, Then they are refused (limit set by developer; default proposal 5 per hour); FR-20; Owner default (decisions.md) | no | developer | Not started |
+| T-109 | Per-IP login limit across emails (finding S1-2): stops password spraying | E1 | 3 (2-5) | T-016 | S1-2: Given one IP trying one password on many emails, When failures from that IP pass the limit, Then further attempts from that IP are throttled. Client IP read through a trusted-proxy setting only; FR-20; NFR Authentication; Owner default (decisions.md) | no | developer | Not started |
+| T-110 | Strict Content-Security-Policy header (finding CSP, arch s.6): no inline scripts; inline JS moved to static files | E9 | 4 (2-6) | T-005, T-011 | CSP: Given any page, When loaded, Then the response has a strict CSP (no unsafe-inline scripts) and the page works; test asserts the header on login and data pages; arch s.6 (XSS row); Owner default (decisions.md) | no | developer | Not started |
 
 Moved to Deploy group (section below): T-064 (backups on server), T-065 (production environment), T-068 (production deploy).
 
@@ -342,4 +345,4 @@ Status: **RESOLVED by Owner 2026-11-30 ("go", all defaults).** Answers are in th
 - Restore, backup and deploy steps in the runbook (T-066) are not verified until the Deploy group runs.
 - AWS prices and the arch s.13 figures were not re-checked.
 - No legal research. DPDP applicability is unverified (carried from requirements; R-6).
-- Tester has not reviewed the v1.0 plan edits. No task is Verified (0 of 63 MVP-local).
+- Tester has not reviewed the v1.0 plan edits. Calculated 2026-11-30: 17 of 66 MVP-local tasks Verified (25.8%). Added 2026-11-30: T-108 to T-110 (Sprint 8, from Sprint 1 review findings S1-1, S1-2 and CSP).
