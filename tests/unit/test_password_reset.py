@@ -45,6 +45,13 @@ def path_of(link):
     return "/" + link.split("/", 3)[3]
 
 
+def open_link(client, url):
+    """Open the emailed link like a browser: GET, follow the redirect to the token-free URL."""
+    r = client.get(url)
+    assert r.status_code == 302 and r.url == "/accounts/reset/set-password/"
+    return r.url
+
+
 def test_reset_page_renders_and_login_links_to_it():
     c = Client()
     html = c.get(reverse("accounts:reset")).content.decode()
@@ -92,7 +99,7 @@ def test_resend_within_60s_is_silently_skipped_but_response_unchanged(client, us
 
 def test_full_reset_flow_sets_new_password_and_old_one_fails(client, user):
     ask(client, "asha@example.com")
-    url = path_of(reset_link())
+    url = open_link(client, path_of(reset_link()))
     assert client.get(url).status_code == 200
     r = post(client, url, {"password": NEW})
     assert r.status_code == 302 and r.url == reverse("accounts:login")
@@ -103,11 +110,13 @@ def test_full_reset_flow_sets_new_password_and_old_one_fails(client, user):
 
 def test_token_is_single_use(client, user):
     ask(client, "asha@example.com")
-    url = path_of(reset_link())
+    link = path_of(reset_link())
+    url = open_link(client, link)
     assert post(client, url, {"password": NEW}).status_code == 302
-    assert client.get(url).status_code == 410
-    again = post(Client(enforce_csrf_checks=True), url, {"password": "another long phrase here"})
-    assert again.status_code == 410
+    assert client.get(url).status_code == 410  # session token cleared
+    assert client.get(link).status_code == 410  # token spent
+    other = Client(enforce_csrf_checks=True)
+    assert post(other, url, {"password": "another long phrase here"}).status_code == 410
     user.refresh_from_db()
     assert user.check_password(NEW)
 
@@ -115,9 +124,10 @@ def test_token_is_single_use(client, user):
 def test_expired_token_refused(client, user):
     ask(client, "asha@example.com")
     url = path_of(reset_link())
+    open_link(client, url)  # opened while live, then it expires before the form is submitted
     PasswordResetToken.objects.update(expires_at=timezone.now() - timedelta(seconds=1))
     assert client.get(url).status_code == 410
-    assert post(client, url, {"password": NEW}).status_code == 410
+    assert post(client, "/accounts/reset/set-password/", {"password": NEW}).status_code == 410
     user.refresh_from_db()
     assert user.check_password(PW)
 
@@ -145,12 +155,12 @@ def test_new_token_invalidates_older_one(client, user):
     PasswordResetToken.objects.update(created_at=timezone.now() - timedelta(minutes=5))
     ask(Client(enforce_csrf_checks=True), "asha@example.com")
     assert client.get(old).status_code == 410
-    assert client.get(path_of(reset_link())).status_code == 200
+    assert client.get(path_of(reset_link())).status_code == 302  # live: on to the token-free page
 
 
 def test_weak_password_rejected_and_token_still_usable(client, user):
     ask(client, "asha@example.com")
-    url = path_of(reset_link())
+    url = open_link(client, path_of(reset_link()))
     r = post(client, url, {"password": "short"})
     assert r.status_code == 400 and "at least 12 characters" in r.content.decode()
     assert post(client, url, {"password": NEW}).status_code == 302
@@ -161,10 +171,25 @@ def test_reset_ends_other_sessions(client, user):
     other.force_login(user)
     assert "_auth_user_id" in other.session
     ask(client, "asha@example.com")
-    post(client, path_of(reset_link()), {"password": NEW})
+    url = open_link(client, path_of(reset_link()))
+    post(client, url, {"password": NEW})
     assert other.get("/").status_code == 302  # no longer authenticated; sent to sign-in
     assert "/accounts/login/" in other.get("/").url
 
 
 def test_reset_csrf_enforced(client, user):
     assert client.post(reverse("accounts:reset"), {"email": "asha@example.com"}).status_code == 403
+
+
+def test_token_appears_in_path_only_once_then_page_is_token_free(client, user):
+    ask(client, "asha@example.com")
+    link = path_of(reset_link())
+    token = link.rstrip("/").rsplit("/", 1)[1]
+    r = client.get(link)
+    assert r.status_code == 302 and token not in r.url
+    page = client.get(r.url)
+    assert page.status_code == 200 and token not in page.content.decode()
+
+
+def test_set_password_url_without_a_session_token_is_refused(client):
+    assert client.get("/accounts/reset/set-password/").status_code == 410

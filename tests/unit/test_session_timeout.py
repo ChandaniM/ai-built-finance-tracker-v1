@@ -121,3 +121,19 @@ def test_warning_dialog_in_page_with_server_config(client):
 
 def test_no_warning_dialog_for_anonymous():
     assert "session-dialog" not in Client().get(reverse("accounts:login")).content.decode()
+
+
+def test_boundary_1799_seconds_idle_still_signed_in(client, clock):
+    clock["now"] += 1799
+    assert client.get("/").status_code == 200
+
+
+def test_boundary_1799_point_01_seconds_idle_still_signed_in(client, clock):
+    clock["now"] += 1799.01  # S1-6: int() truncation used to sign this out
+    assert client.get("/").status_code == 200
+
+
+def test_boundary_1800_seconds_idle_signed_out(client, clock):
+    clock["now"] += 1800
+    r = client.get("/")
+    assert r.status_code == 302 and r.url == reverse("accounts:expired")

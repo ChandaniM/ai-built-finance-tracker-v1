@@ -8,6 +8,7 @@ warning dialog polling cannot keep a session alive.
 
 from __future__ import annotations
 
+import math
 import time
 from collections.abc import Callable
 
@@ -30,7 +31,9 @@ def seconds_left(request: HttpRequest) -> int | None:
     last = request.session.get(SESSION_KEY)
     if last is None:
         return None
-    return int(settings.SESSION_IDLE_TIMEOUT_SECONDS - (now() - last))
+    # ceil, not int(): int() truncates toward zero, so 0.99 s left read as 0 and signed the user
+    # out up to 1 s early (S1-6). Signed out only when idle time is >= the full limit.
+    return math.ceil(settings.SESSION_IDLE_TIMEOUT_SECONDS - (now() - last))
 
 
 class IdleTimeoutMiddleware:

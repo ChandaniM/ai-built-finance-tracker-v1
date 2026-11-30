@@ -175,3 +175,22 @@ PASSWORD_RESET_RESEND_SECONDS = 60
 
 # Disclosed in the privacy notice (AQ-6, arch s.6). Change the notice version if this changes.
 BACKUP_RETENTION_DAYS = 14
+
+# --- Logging (T-017, arch s.6): token paths are redacted before any handler writes them ---
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "filters": {"redact_tokens": {"()": "apps.core.logfilters.RedactTokensFilter"}},
+    "handlers": {
+        "console": {
+            "class": "logging.StreamHandler",
+            "filters": ["redact_tokens"],
+        },
+    },
+    # Handler-level filter covers django.request, django.server and anything else that propagates.
+    "root": {"handlers": ["console"], "level": "WARNING"},
+    "loggers": {
+        "django": {"handlers": [], "level": "INFO", "propagate": True},
+        "django.server": {"handlers": ["console"], "level": "INFO", "propagate": False},
+    },
+}

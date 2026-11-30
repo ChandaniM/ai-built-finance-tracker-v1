@@ -112,18 +112,37 @@ def reset_request(request: HttpRequest) -> HttpResponse:
     )
 
 
+RESET_SESSION_KEY = "password_reset_token"
+RESET_SET_PASSWORD = "set-password"  # noqa: S105  token-free URL segment (same idea as Django's own views)
+
+
 def reset_confirm(request: HttpRequest, token: str) -> HttpResponse:
-    live = PasswordResetToken.lookup(token)
-    if live is None:
+    """Emailed link. The token is in the request path exactly once: a live token is moved into
+    the session and the browser is redirected to a token-free URL (arch s.6: no secrets in logs)."""
+    if token == RESET_SET_PASSWORD:
+        raw = request.session.get(RESET_SESSION_KEY)
+        live = PasswordResetToken.lookup(raw) if raw else None
+        if live is None:
+            request.session.pop(RESET_SESSION_KEY, None)
+            return render(request, "accounts/reset_invalid.html", RESET_CTX, status=410)
+        return _reset_form(request, raw, live)
+    if PasswordResetToken.lookup(token) is None:
         return render(request, "accounts/reset_invalid.html", RESET_CTX, status=410)
+    request.session[RESET_SESSION_KEY] = token
+    return redirect("accounts:reset_confirm", token=RESET_SET_PASSWORD)
+
+
+def _reset_form(request: HttpRequest, raw: str, live) -> HttpResponse:
     form = ResetConfirmForm(request.POST or None, user=live.user)
     if request.method == "POST" and form.is_valid():
         with transaction.atomic():
-            user = PasswordResetToken.consume(token)  # single use: a second request loses here
+            user = PasswordResetToken.consume(raw)  # single use: a second request loses here
             if user is None:
+                request.session.pop(RESET_SESSION_KEY, None)
                 return render(request, "accounts/reset_invalid.html", RESET_CTX, status=410)
             user.set_password(form.cleaned_data["password"])
             user.save(update_fields=["password"])  # also ends every other session (auth hash)
+        request.session.pop(RESET_SESSION_KEY, None)
         messages.success(request, "Password changed. Sign in with your new password.")
         return redirect("accounts:login")
     return render(
