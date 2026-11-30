@@ -1,0 +1,8 @@
+{# Inactivity warning (T-018). The server is the authority; this only shows the countdown. #}
+<dialog id="session-dialog" class="session-dialog" aria-labelledby="session-h"
+  data-status-url="{% url 'accounts:session_status' %}" data-keepalive-url="{% url 'accounts:session_keepalive' %}"
+  data-expired-url="{% url 'accounts:expired' %}" data-warn-seconds="{{ session_warn_seconds }}">
+  <h2 id="session-h">Still there?</h2>
+  <p>For your safety we sign you out after 30 minutes of no activity. You will be signed out in <b id="session-left">5:00</b>.</p>
+  <div class="btn-row"><button type="button" class="btn" id="session-stay">Stay signed in</button></div>
+</dialog>
