@@ -41,3 +41,45 @@ class Category(models.Model):
 
     def __str__(self) -> str:
         return self.name
+
+
+class Transaction(models.Model):
+    """Arch s.4 TRANSACTION. T-029 only writes manual expenses (type expense, direction out,
+    source manual). Import fields (account_last4, dedupe_hash) are kept for Track B; the
+    import_batch link is NOT here: ImportBatch is Track B's model (see dev-A report)."""
+
+    DIRECTION_CHOICES = [("in", "in"), ("out", "out")]
+    TYPE_CHOICES = [
+        ("expense", "expense"),
+        ("income", "income"),
+        ("transfer", "transfer"),
+        ("investment", "investment"),
+    ]
+    SOURCE_CHOICES = [("manual", "manual"), ("import", "import")]
+
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
+    category = models.ForeignKey(
+        Category, null=True, blank=True, on_delete=models.PROTECT, related_name="+"
+    )
+    txn_date = models.DateField()
+    amount = models.DecimalField(max_digits=14, decimal_places=2)  # always positive
+    direction = models.CharField(max_length=3, choices=DIRECTION_CHOICES, default="out")
+    type = models.CharField(max_length=10, choices=TYPE_CHOICES, default="expense")
+    note = models.CharField(max_length=200, blank=True)
+    account_last4 = models.CharField(max_length=4, blank=True)
+    dedupe_hash = models.CharField(max_length=64, blank=True)
+    source = models.CharField(max_length=6, choices=SOURCE_CHOICES, default="manual")
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    objects = ScopedManager()
+
+    class Meta:
+        ordering = ["-txn_date", "-created_at"]
+        constraints = [
+            models.CheckConstraint(condition=models.Q(amount__gt=0), name="txn_amount_positive"),
+        ]
+        indexes = [models.Index(fields=["user", "txn_date"], name="txn_user_date_idx")]
+
+    def __str__(self) -> str:
+        return f"transaction#{self.pk}"  # never amount or note: they must not reach logs
