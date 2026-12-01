@@ -12,6 +12,8 @@ from pathlib import Path
 
 PLAN = Path(__file__).resolve().parent.parent / "04-plan.md"
 VERIFIED = "Verified (by tester)"
+# Fixed status words only (CLAUDE.md). Annotations go in the manager report, not the cell.
+STATUSES = {"Not started", "In progress", "Blocked", "Done (self-reported)", VERIFIED}
 EST_RE = re.compile(r"^\s*(\d+)\s*\((\d+)\s*-\s*(\d+)\)\s*$")
 
 
@@ -44,6 +46,8 @@ def parse(path):
         if len(cells) != 9:
             sys.exit(f"Bad row ({len(cells)} cells): {line}")
         tid, title, epic, est, deps, ac, design, role, status = cells
+        if status not in STATUSES:
+            sys.exit(f"Non-standard status for {tid}: {status!r} (fixed status words only)")
         m = EST_RE.match(est)
         if not m:
             sys.exit(f"Bad estimate for {tid}: {est}")
