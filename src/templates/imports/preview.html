@@ -21,6 +21,13 @@
     <div><dt>Money out (debits)</dt><dd class="num">{{ total_out|inr }}</dd></div>
     <div><dt>Money in (credits)</dt><dd class="num">{{ total_in|inr }}</dd></div>
   </dl>
+  <h3 class="small">How it will be counted</h3>
+  <dl class="counts" id="tag-totals">
+    <div><dt>Spending</dt><dd class="num">{{ spending|inr }}</dd></div>
+    <div><dt>Income</dt><dd class="num">{{ income|inr }}</dd></div>
+    <div><dt>Transfers (not counted)</dt><dd class="num">{{ transfer_total|inr }}</dd></div>
+    <div><dt>Investments (not counted as spending)</dt><dd class="num">{{ investment_total|inr }}</dd></div>
+  </dl>
   <p class="muted small">Account numbers in descriptions show only their last 4 digits. <a href="{% url 'imports:mapping' batch.id %}">Change column matches</a></p>
 </section>
 
@@ -39,10 +46,14 @@
     {% endif %}
   </div>
   {% if show != "problems" %}
+  <p class="muted small" id="tag-help">Moving money between your own accounts, or buying an investment (for example a SIP)? Choose that for the row so it is not counted as spending, then press "Save tags" before you go to another page.</p>
+  <form method="post" action="{% url 'imports:preview_tags' batch.id %}" id="tag-form">
+  {% csrf_token %}
+  <input type="hidden" name="page" value="{{ page_obj.number }}">
   <div class="scroll">
     <table class="tbl stack-m">
       <caption class="sr">Rows ready to import, page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</caption>
-      <thead><tr><th scope="col">Row</th><th scope="col">Date</th><th scope="col">Description</th><th scope="col">Direction</th><th scope="col" class="r">Amount</th></tr></thead>
+      <thead><tr><th scope="col">Row</th><th scope="col">Date</th><th scope="col">Description</th><th scope="col">Direction</th><th scope="col" class="r">Amount</th><th scope="col">What is this?</th></tr></thead>
       <tbody>
       {% for r in rows %}
         <tr>
@@ -51,11 +62,19 @@
           <td class="nm" data-label="Description">{{ r.description }}</td>
           <td data-label="Direction">{% if r.direction == "out" %}<span class="dir out"><span aria-hidden="true">&#8595;</span> Debit (money out)</span>{% else %}<span class="dir in"><span aria-hidden="true">&#8593;</span> Credit (money in)</span>{% endif %}</td>
           <td class="num r" data-label="Amount">{{ r.amount|inr }}</td>
+          <td data-label="What is this?">
+            <label class="sr" for="{{ r.field }}">What is row {{ r.row }}, {{ r.description }}, {{ r.amount|inr }}?</label>
+            <select class="sel" id="{{ r.field }}" name="{{ r.field }}" aria-describedby="tag-help">
+              {% for value, label in tag_choices %}<option value="{{ value }}"{% if value == r.tag %} selected{% endif %}>{{ label }}</option>{% endfor %}
+            </select>
+          </td>
         </tr>
       {% endfor %}
       </tbody>
     </table>
   </div>
+  <div class="btn-row"><button class="btn secondary" type="submit">Save tags</button></div>
+  </form>
   {% if page_obj.paginator.num_pages > 1 %}
   <nav class="pager" aria-label="Pages of rows">
     {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Previous</a>{% endif %}

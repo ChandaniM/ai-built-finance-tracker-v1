@@ -3,10 +3,9 @@
 upload -> mapping page -> save mapping -> preview -> (acknowledge) -> confirm -> ledger.
 Totals are compared with the hand calculation in tests/fixtures/README.md.
 
-Honest limit: the app has no screen yet that tags a row as "transfer" or "investment" (the tag
-contract is in apps/imports/tags.py). README spending (31,400.50) excludes the transfer (row 5)
-and the SIP (row 6), so the test writes those two tags onto the staged batch between preview and
-confirm, standing in for the missing tag UI. Without tags spending is 46,400.50 (asserted too).
+README spending (31,400.50) excludes the transfer (row 5) and the SIP (row 6). The test tags those
+two rows through the preview's tag form (POST imports:preview_tags), as a user would. Without
+tags spending is 46,400.50 (asserted too).
 """
 
 from decimal import Decimal
@@ -77,12 +76,13 @@ def test_clean_statement_end_to_end_matches_readme_totals():
     key = batch.storage_key
     assert file_path(key).exists()
 
-    for r in batch.rows:  # stand-in for the missing tag screen (see module docstring)
-        if r["row"] == 5:
-            r["tag"] = tags.TRANSFER
-        if r["row"] == 6:
-            r["tag"] = tags.INVESTMENT
-    batch.save(update_fields=["rows"])
+    assert "₹46,400.50" in html and 'name="tag_5"' in html  # spending before tagging
+    r = client.post(  # the real tag form: row 5 is a transfer, row 6 the SIP
+        reverse("imports:preview_tags", args=[batch.pk]),
+        {"tag_5": tags.TRANSFER, "tag_6": tags.INVESTMENT},
+    )
+    assert r.status_code == 302 and r.url == reverse("imports:preview", args=[batch.pk])
+    assert "₹31,400.50" in client.get(r.url).content.decode()  # preview totals follow the tags
 
     r = client.post(reverse("imports:bank_confirm", args=[batch.pk]), follow=True)
     assert "Imported 10 rows." in r.content.decode()

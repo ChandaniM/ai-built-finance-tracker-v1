@@ -8,7 +8,8 @@ The confirm form posts to `imports:bank_confirm` (Track B, T-039).
 from django.contrib import messages
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
-from django.views.decorators.http import require_GET
+from django.urls import reverse
+from django.views.decorators.http import require_GET, require_POST
 
 from apps.core.guards import consent_required
 
@@ -28,3 +29,28 @@ def preview(request: HttpRequest, batch_id) -> HttpResponse:
         return redirect("imports:index")
     ctx = p.build(batch, request.GET.get("show", p.SHOW_ALL), request.GET.get("page", 1))
     return render(request, "imports/preview.html", ctx)
+
+
+@consent_required
+@require_POST
+def save_tags(request: HttpRequest, batch_id) -> HttpResponse:
+    """Save the per-row tags (works without JS: a plain form post, then back to the preview).
+    Changes only the staged rows; the ledger is untouched until confirm."""
+    try:
+        batch = ImportBatch.objects.for_user(request.user).get(pk=batch_id)
+    except (ImportBatch.DoesNotExist, ValueError) as exc:
+        raise Http404 from exc
+    if batch.status != ImportBatch.PREVIEWED:
+        messages.warning(request, "This import was already finished.")
+        return redirect("imports:index")
+    back = reverse("imports:preview", args=[batch.pk])
+    page = request.POST.get("page", "")
+    if page.isdigit():
+        back += f"?page={page}"
+    try:
+        p.apply_tags(batch, request.POST)
+    except p.BadTagChoice:
+        messages.error(request, "That tag is not one of the choices. Nothing was changed.")
+        return redirect(back)
+    messages.success(request, "Tags saved. The totals below are updated.")
+    return redirect(back)

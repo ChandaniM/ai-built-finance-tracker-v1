@@ -17,7 +17,7 @@ from decimal import Decimal
 
 from django.core.paginator import Paginator
 
-from . import mapping
+from . import mapping, tags
 from .masking import mask_account_numbers
 from .models import ImportBatch
 
@@ -33,6 +33,49 @@ class PreviewRow:
     description: str  # account numbers masked
     direction: str  # "out" | "in"
     amount: Decimal
+    tag: str = ""  # "" (spending/income) | tags.TRANSFER | tags.INVESTMENT
+    field: str = ""  # name of this row's tag control in the form
+
+
+TAG_PREFIX = "tag_"
+TAG_CHOICES = (
+    ("", "Spending/Income"),
+    (tags.TRANSFER, "Transfer between my accounts"),
+    (tags.INVESTMENT, "Investment purchase"),
+)
+
+
+class BadTagChoice(ValueError):
+    """The form posted a tag value this screen does not offer."""
+
+
+def apply_tags(batch: ImportBatch, posted) -> int:
+    """Save the posted per-row tags (`tag_<row>` fields) into the staged rows. Only rows whose
+    field is present are touched, so a paged form never clears rows on other pages. Returns how
+    many rows changed. Raises BadTagChoice (nothing saved) on an unknown value."""
+    allowed = {value for value, _ in TAG_CHOICES}
+    changes: dict[int, str] = {}
+    for key in posted:
+        if not key.startswith(TAG_PREFIX):
+            continue
+        value = posted.get(key, "")
+        if value not in allowed:
+            raise BadTagChoice
+        try:
+            changes[int(key[len(TAG_PREFIX) :])] = value
+        except ValueError as exc:
+            raise BadTagChoice from exc
+    changed = 0
+    for raw in batch.rows:
+        if raw["row"] in changes and (raw.get("tag") or "") != changes[raw["row"]]:
+            if changes[raw["row"]]:
+                raw["tag"] = changes[raw["row"]]
+            else:
+                raw.pop("tag", None)
+            changed += 1
+    if changed:
+        batch.save(update_fields=["rows"])
+    return changed
 
 
 def skipped_rows(batch: ImportBatch) -> int:
@@ -69,6 +112,8 @@ def _to_row(raw: dict) -> PreviewRow:
         description=mask_account_numbers(raw.get("description", "")),
         direction=raw["direction"],
         amount=Decimal(raw["amount"]),
+        tag=raw.get("tag") or "",
+        field=f"{TAG_PREFIX}{raw['row']}",
     )
 
 
@@ -83,7 +128,27 @@ def build(batch: ImportBatch, show: str = SHOW_ALL, page: int | str = 1) -> dict
         (Decimal(r["amount"]) for r in batch.rows if r["direction"] == "out"), Decimal()
     )
     total_in = sum((Decimal(r["amount"]) for r in batch.rows if r["direction"] == "in"), Decimal())
+    # What the ledger will count (same rule as tags.ledger_type): untagged debits are spending,
+    # untagged credits are income; tagged rows are neither.
+    spending = sum(
+        (Decimal(r["amount"]) for r in batch.rows if r["direction"] == "out" and not r.get("tag")),
+        Decimal(),
+    )
+    income = sum(
+        (Decimal(r["amount"]) for r in batch.rows if r["direction"] == "in" and not r.get("tag")),
+        Decimal(),
+    )
+    set_aside = {
+        t: sum((Decimal(r["amount"]) for r in batch.rows if r.get("tag") == t), Decimal())
+        for t in tags.VALID_TAGS
+    }
     return {
+        "tag_choices": TAG_CHOICES,
+        "spending": spending,
+        "income": income,
+        "transfer_total": set_aside[tags.TRANSFER],
+        "investment_total": set_aside[tags.INVESTMENT],
+        "tagged_count": sum(1 for r in batch.rows if r.get("tag")),
         "active": "imports",
         "batch": batch,
         "show": show,

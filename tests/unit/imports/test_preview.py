@@ -137,6 +137,85 @@ def test_preview_saves_nothing_and_is_get_only():
     assert Transaction.objects.unscoped().count() == 0
 
 
+def tag_url(batch):
+    return reverse("imports:preview_tags", args=[batch.pk])
+
+
+def test_each_row_has_a_labelled_tag_select_with_three_options():
+    client, _ = make_client()
+    batch, url = staged(client)
+    html = client.get(url).content.decode()
+    assert html.count("<select") == batch.row_count
+    assert 'for="tag_5"' in html and 'id="tag_5"' in html and 'name="tag_5"' in html
+    for label in ("Spending/Income", "Transfer between my accounts", "Investment purchase"):
+        assert label in html
+    assert 'method="post"' in html and tag_url(batch) in html and "Save tags" in html  # no JS
+    form = html[html.index('id="tag-form"') : html.index("</form>", html.index('id="tag-form"'))]
+    assert "<script" not in form and "onchange" not in form  # plain form post, no JS needed
+
+
+def test_posting_tags_saves_them_and_updates_totals():
+    client, _ = make_client()
+    batch, url = staged(client)
+    assert "₹46,400.50" in client.get(url).content.decode()  # spending before tags
+    r = client.post(tag_url(batch), {"tag_5": "transfer", "tag_6": "investment", "tag_1": ""})
+    assert r.status_code == 302 and r.url == url
+    batch.refresh_from_db()
+    tagged = {x["row"]: x.get("tag") for x in batch.rows if x.get("tag")}
+    assert tagged == {5: "transfer", 6: "investment"}
+    html = client.get(url).content.decode()
+    assert "₹31,400.50" in html and "₹10,000" in html and "₹5,000" in html
+    assert '<option value="transfer" selected>' in html
+    assert batch.status == ImportBatch.PREVIEWED and Transaction.objects.unscoped().count() == 0
+
+
+def test_untagging_removes_the_key_and_other_rows_are_kept():
+    client, _ = make_client()
+    batch, _ = staged(client)
+    client.post(tag_url(batch), {"tag_5": "transfer", "tag_6": "investment"})
+    client.post(tag_url(batch), {"tag_5": ""})  # only row 5 posted: row 6 keeps its tag
+    batch.refresh_from_db()
+    rows = {x["row"]: x for x in batch.rows}
+    assert "tag" not in rows[5] and rows[6]["tag"] == "investment"
+
+
+def test_bad_tag_value_changes_nothing():
+    client, _ = make_client()
+    batch, url = staged(client)
+    r = client.post(tag_url(batch), {"tag_5": "transfer", "tag_6": "bogus"})
+    assert r.status_code == 302
+    batch.refresh_from_db()
+    assert not any(x.get("tag") for x in batch.rows)
+    assert client.post(tag_url(batch), {"tag_x": "transfer"}).status_code == 302
+    batch.refresh_from_db()
+    assert not any(x.get("tag") for x in batch.rows)
+
+
+def test_tag_post_is_post_only_scoped_and_login_required():
+    client, _ = make_client()
+    batch, _ = staged(client)
+    assert client.get(tag_url(batch)).status_code == 405
+    intruder, _ = make_client("intruder2@example.com")
+    assert intruder.post(tag_url(batch), {"tag_5": "transfer"}).status_code == 404
+    assert Client().post(tag_url(batch), {"tag_5": "transfer"}).status_code == 302
+    batch.refresh_from_db()
+    assert not any(x.get("tag") for x in batch.rows)
+    client.post(reverse("imports:cancel", args=[batch.pk]))
+    r = client.post(tag_url(batch), {"tag_5": "transfer"})
+    assert r.status_code == 302 and r.url == reverse("imports:index")
+
+
+def test_tag_post_keeps_page_and_does_not_touch_other_pages():
+    client, _ = make_client()
+    lines = ["Date,Description,Debit,Credit"]
+    lines += [f"01/10/2026,ROW {i},{i + 1}.00," for i in range(120)]
+    batch, url = staged(client, "many.csv", "\n".join(lines).encode())
+    r = client.post(tag_url(batch), {"page": "2", "tag_60": "investment"})
+    assert r.url == url + "?page=2"
+    batch.refresh_from_db()
+    assert [x["row"] for x in batch.rows if x.get("tag")] == [60]
+
+
 def test_scoping_login_and_finished_batch():
     client, _ = make_client()
     batch, url = staged(client)
