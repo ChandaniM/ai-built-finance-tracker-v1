@@ -1,15 +1,24 @@
-"""PDF statement message. OWNER: Track B (T-038). Seam stub from T-116: returns 501.
+"""PDF statement message page (T-038). OWNER: Track B.
 
-Track B: when the page works, set READY = True; the upload view then sends rejected .pdf
-uploads here (no edit to views.py needed)."""
+The upload view (views.py, frozen) redirects a rejected .pdf upload here once READY is True.
+Nothing is stored for a PDF: safety checks reject it before staging."""
 
 from django.http import HttpRequest, HttpResponse
+from django.shortcuts import render
+from django.views.decorators.http import require_GET
 
 from apps.core.guards import consent_required
 
-READY = False  # STUB (T-116). Track B sets True when T-038 works.
+from . import pdf_message as text
+
+READY = True  # T-038 built: rejected .pdf uploads are sent to this page
 
 
 @consent_required
-def pdf_message(request: HttpRequest) -> HttpResponse:
-    return HttpResponse("The PDF message page is not built yet (T-038).", status=501)
+@require_GET
+def pdf_message(request: HttpRequest) -> HttpResponse:  # name fixed by the frozen urls.py
+    return render(
+        request,
+        "imports/pdf_message.html",
+        {"active": "imports", "title": text.TITLE, "message": text.MESSAGE},
+    )
