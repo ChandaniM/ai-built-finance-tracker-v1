@@ -139,10 +139,13 @@ def delete_expense(expense: Transaction) -> None:
 
 
 def list_expenses(user: Any, year: int, month: int) -> QuerySet[Transaction]:
-    """Manual expenses of one month, newest first."""
+    """ALL spending of one month (manual and imported), newest first.
+
+    Same rule as the dashboard: type "expense", any source. Income is not listed here.
+    """
     return (
         Transaction.objects.for_user(user)
-        .filter(source="manual", type="expense", txn_date__year=year, txn_date__month=month)
+        .filter(type="expense", txn_date__year=year, txn_date__month=month)
         .select_related("category")
     )
 

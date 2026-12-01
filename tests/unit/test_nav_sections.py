@@ -35,10 +35,11 @@ def test_every_sidebar_and_tabbar_link_resolves_to_200_and_none_is_hash(client, 
         assert client.get(href).status_code == 200, href
 
 
-PLACEHOLDER = ("investments",)
+PLACEHOLDER: tuple[str, ...] = ()  # none left: Investments became a real page (Sprint 6, Dev C)
 REAL = {
+    "investments": ["No investments yet", "Import a SIP file"],  # empty-state holdings page
     "account": ["Your details", "Delete all my data", "Read the privacy notice"],  # Sprint 7 page
-    "expenses": ['class="monthnav"', "Cash and manual spending you entered"],  # expense list
+    "expenses": ['class="monthnav"', "All your spending for the month"],  # expense list
     "imports": ['type="file"', 'name="statement"', "Check file"],  # upload page
 }
 

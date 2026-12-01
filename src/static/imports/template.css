@@ -1,0 +1,10 @@
+/* T-037: template page. No sideways scroll at 390 px: the columns table stacks into labelled blocks. */
+.tpl-table{width:100%;border-collapse:collapse}
+.tpl-table th,.tpl-table td{text-align:left;padding:6px;overflow-wrap:anywhere}
+@media (max-width:640px){
+  .tpl-table,.tpl-table tbody,.tpl-table tr,.tpl-table th,.tpl-table td{display:block;width:100%}
+  .tpl-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .tpl-table tr{padding:10px 0;border-top:1px solid var(--c-line)}
+  .tpl-table td::before{content:attr(data-label) ": ";font-weight:700}
+  .tpl-table th,.tpl-table td{padding:2px 0}
+}

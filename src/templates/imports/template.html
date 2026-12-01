@@ -1,16 +1,18 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}Bank statement template - Finance Tracker{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'imports/template.css' %}">{% endblock %}
 {% block content %}
 <div class="page-head"><div><h1>Bank statement template</h1><p>If your bank's file does not import cleanly, copy your rows into this simple layout and upload it.</p></div></div>
 
 <section class="card" aria-labelledby="cols-h">
   <h2 id="cols-h">Columns</h2>
-  <table style="width:100%;border-collapse:collapse">
+  <table class="tpl-table">
     <caption class="sr">Columns in the bank statement template</caption>
-    <thead><tr><th scope="col" style="text-align:left;padding:6px">Column</th><th scope="col" style="text-align:left;padding:6px">Required</th><th scope="col" style="text-align:left;padding:6px">What to put there</th><th scope="col" style="text-align:left;padding:6px">Example</th></tr></thead>
+    <thead><tr><th scope="col">Column</th><th scope="col">Required</th><th scope="col">What to put there</th><th scope="col">Example</th></tr></thead>
     <tbody>
     {% for name, required, help, example in columns %}
-      <tr><th scope="row" style="text-align:left;padding:6px">{{ name }}</th><td style="padding:6px">{% if required %}Yes{% else %}One of Debit or Credit{% endif %}</td><td style="padding:6px">{{ help }}</td><td style="padding:6px" class="num">{{ example }}</td></tr>
+      <tr><th scope="row">{{ name }}</th><td data-label="Required">{% if required %}Yes{% else %}One of Debit or Credit{% endif %}</td><td data-label="What to put there">{{ help }}</td><td data-label="Example" class="num">{{ example }}</td></tr>
     {% endfor %}
     </tbody>
   </table>

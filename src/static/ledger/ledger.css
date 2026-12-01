@@ -10,6 +10,7 @@
 .exp-actions{display:flex;gap:4px}
 .btn.ghost.danger-t{color:var(--c-loss)}
 .exp-grid>*{min-width:0}
+.exp-tag{display:inline-block;padding:0 8px;border:1px solid var(--c-line-strong);border-radius:999px;font-size:12px;font-weight:700;color:var(--c-muted)}
 .exp-empty{margin:24px 0 8px;color:var(--c-muted)}
 .monthnav{display:flex;align-items:center;gap:8px;border:1px solid var(--c-line-strong);border-radius:var(--r-ctl);padding:4px;background:var(--c-surface)}
 .monthnav-label{min-width:9em;text-align:center;font-weight:700}

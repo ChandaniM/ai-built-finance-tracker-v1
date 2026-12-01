@@ -3,21 +3,21 @@
 {% block title %}Expenses - Finance Tracker{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% static 'ledger/ledger.css' %}">{% endblock %}
 {% block content %}
-<div class="page-head"><div><h1>Expenses</h1><p>Cash and manual spending you entered. Bank transactions are added by upload.</p></div>
+<div class="page-head"><div><h1>Expenses</h1><p>All your spending for the month: entries you typed and rows from bank uploads.</p></div>
   <nav class="monthnav" aria-label="Choose month"><a class="btn secondary sm" href="?month={{ prev_key }}" aria-label="Previous month"><span aria-hidden="true">&lsaquo;</span></a><span class="monthnav-label" aria-live="polite">{{ month_label }}</span>{% if next_key %}<a class="btn secondary sm" href="?month={{ next_key }}" aria-label="Next month"><span aria-hidden="true">&rsaquo;</span></a>{% else %}<span class="btn secondary sm" aria-disabled="true" aria-label="Next month (this is the latest month)"><span aria-hidden="true">&rsaquo;</span></span>{% endif %}</nav>
 </div>
 {% include "ledger/_errors.html" %}
 <div class="exp-grid">
   <section class="card" aria-labelledby="list-h">
     <div class="exp-head"><h2 id="list-h">{{ month_label }}</h2><span class="num exp-total"><span class="sr">Total </span>{{ total|inr }}<span aria-hidden="true"> total</span></span></div>
-    <p class="muted small">Manual entries only. Spending on the dashboard also includes bank imports.</p>
+    <p class="muted small">Includes bank imports, marked Imported. Income is not listed here. Only manual entries can be edited or deleted.</p>
     {% if expenses %}
     <ul class="exp-list">
       {% for e in expenses %}
       <li class="exp-row">
-        <div class="exp-main"><div class="exp-note">{% if e.note %}{{ e.note }}{% else %}{{ e.category.name|default:"Expense" }}{% endif %}</div><div class="muted small">{{ e.txn_date|date:"d/m/Y" }}{% if e.category %} &middot; {{ e.category.name }}{% endif %}</div></div>
+        <div class="exp-main"><div class="exp-note">{% if e.note %}{{ e.note }}{% else %}{{ e.category.name|default:"Expense" }}{% endif %}</div><div class="muted small">{{ e.txn_date|date:"d/m/Y" }}{% if e.category %} &middot; {{ e.category.name }}{% endif %}{% if e.source != "manual" %} &middot; <span class="exp-tag">Imported</span>{% endif %}</div></div>
         <div class="num exp-amt">{{ e.amount|inr }}</div>
-        <div class="exp-actions"><a class="btn ghost sm" href="{% url 'ledger:edit' e.pk %}">Edit<span class="sr"> expense of {{ e.amount|inr }} on {{ e.txn_date|date:"d/m/Y" }}</span></a><a class="btn ghost sm danger-t" href="{% url 'ledger:delete' e.pk %}">Delete<span class="sr"> expense of {{ e.amount|inr }} on {{ e.txn_date|date:"d/m/Y" }}</span></a></div>
+        {% if e.source == "manual" %}<div class="exp-actions"><a class="btn ghost sm" href="{% url 'ledger:edit' e.pk %}">Edit<span class="sr"> expense of {{ e.amount|inr }} on {{ e.txn_date|date:"d/m/Y" }}</span></a><a class="btn ghost sm danger-t" href="{% url 'ledger:delete' e.pk %}">Delete<span class="sr"> expense of {{ e.amount|inr }} on {{ e.txn_date|date:"d/m/Y" }}</span></a></div>{% endif %}
       </li>
       {% endfor %}
     </ul>
