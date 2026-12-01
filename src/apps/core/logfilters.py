@@ -20,6 +20,16 @@ def redact(text: str) -> str:
     return _TOKEN_PATH.sub(r"\1***", text)
 
 
+class RedactSensitiveFilter(logging.Filter):
+    """PLACEHOLDER (T-115 seam): passes every record through unchanged.
+
+    T-031 replaces the body so amounts, account numbers and file contents are never logged.
+    """
+
+    def filter(self, record: logging.LogRecord) -> bool:
+        return True
+
+
 class RedactTokensFilter(logging.Filter):
     def filter(self, record: logging.LogRecord) -> bool:
         message = record.getMessage()

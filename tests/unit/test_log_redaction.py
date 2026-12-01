@@ -32,7 +32,10 @@ def captured():
 def test_settings_attach_the_filter_to_the_console_handler():
     from django.conf import settings
 
-    assert settings.LOGGING["handlers"]["console"]["filters"] == ["redact_tokens"]
+    assert settings.LOGGING["handlers"]["console"]["filters"] == [
+        "redact_tokens",
+        "redact_sensitive",  # T-115 hook point, filled by T-031
+    ]
     assert settings.LOGGING["root"]["handlers"] == ["console"]
 
 

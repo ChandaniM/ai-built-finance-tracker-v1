@@ -42,6 +42,8 @@ INSTALLED_APPS = [
     "apps.accounts",
     "apps.profiles",
     "apps.documents",
+    "apps.ledger",  # Track A (T-115 seam)
+    "apps.imports",  # Track B (T-115 seam)
 ]
 
 MIDDLEWARE = [
@@ -183,15 +185,26 @@ PASSWORD_RESET_RESEND_SECONDS = 60
 # Disclosed in the privacy notice (AQ-6, arch s.6). Change the notice version if this changes.
 BACKUP_RETENTION_DAYS = 14
 
+# --- Import limits (T-115 seam; used by Track B, T-032 onward) ---
+IMPORTS = {
+    "MAX_FILE_BYTES": 10 * 1024 * 1024,  # FR-24: 10 MB
+    "MAX_ROWS": 20_000,  # FR-24: 20,000 rows
+}
+
 # --- Logging (T-017, arch s.6): token paths are redacted before any handler writes them ---
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
-    "filters": {"redact_tokens": {"()": "apps.core.logfilters.RedactTokensFilter"}},
+    "filters": {
+        "redact_tokens": {"()": "apps.core.logfilters.RedactTokensFilter"},
+        # HOOK POINT for T-031. PLACEHOLDER: the class passes every record through unchanged until
+        # T-031 fills it in (edit only apps/core/logfilters.py; this block stays frozen).
+        "redact_sensitive": {"()": "apps.core.logfilters.RedactSensitiveFilter"},
+    },
     "handlers": {
         "console": {
             "class": "logging.StreamHandler",
-            "filters": ["redact_tokens"],
+            "filters": ["redact_tokens", "redact_sensitive"],
         },
     },
     # Handler-level filter covers django.request, django.server and anything else that propagates.

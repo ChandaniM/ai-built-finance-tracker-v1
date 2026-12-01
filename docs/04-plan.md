@@ -112,6 +112,9 @@ Columns: Est = focused hours (low to high). Design-dep: yes if the UI needs the 
 | T-032 | Upload safety: 10 MB and 20,000-row caps, content sniff, allow-list, reject with reason and store nothing | E4 | 6 (4-9) | T-025 | FR-4; FR-24; US-2; NFR Security | no | developer | Not started |
 | T-033 | Generic CSV and XLSX parser (csv, openpyxl, defusedxml); row and column error report; 1,000 rows under 10 s target | E4 | 10 (8-14) | T-032 | FR-7; FR-10; NFR Performance; NFR File formats | no | developer | Not started |
 | T-034 | Import staging and all-or-nothing commit; cancel; original file deleted after confirm | E4 | 8 (6-12) | T-033 | FR-22; US-2 (confirm or cancel; original deleted); NFR Reliability | no | developer | Not started |
+| T-115 | Seam: shared wiring for ledger and imports apps (apps, INSTALLED_APPS, urls, nav links, IMPORTS limits, LOGGING hook) | E3, E4 | 2 (1-3) | none | Plan v1.2 (Owner 2026-12-01) | no | developer | Done (self-reported) |
+
+**Shared, frozen during Sprint 3 (after T-115; no track edits these, report to the CEO if a change is needed):** `src/config/settings/base.py` (INSTALLED_APPS, IMPORTS, LOGGING), `src/config/urls.py`, `src/apps/core/urls.py`, `src/apps/core/views.py`, `src/templates/base.html`, `src/templates/coming_soon.html`, `tests/unit/test_seam.py`, `tests/unit/test_nav_sections.py`, `docs/decisions.md`, `docs/04-plan.md`. Exception: T-031 edits only the body of `RedactSensitiveFilter` in `src/apps/core/logfilters.py` (and its own test). Track A owns `src/apps/ledger/`, `src/templates/ledger/`, `src/static/ledger/`, `tests/unit/ledger/`. Track B owns `src/apps/imports/`, `src/templates/imports/`, `src/static/imports/`, `tests/unit/imports/`.
 
 ### S4
 
