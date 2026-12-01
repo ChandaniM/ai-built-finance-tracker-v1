@@ -72,6 +72,11 @@ class Transaction(models.Model):
     account_last4 = models.CharField(max_length=4, blank=True)
     dedupe_hash = models.CharField(max_length=64, blank=True)
     source = models.CharField(max_length=6, choices=SOURCE_CHOICES, default="manual")
+    # T-039: the import that wrote this row (null for manual rows). SET_NULL keeps ledger rows
+    # if a batch record is ever removed; deleting the user still cascades to both.
+    import_batch = models.ForeignKey(
+        "imports.ImportBatch", null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     objects = ScopedManager()

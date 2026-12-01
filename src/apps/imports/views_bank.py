@@ -1,14 +1,52 @@
-"""Bank import confirm. OWNER: Track B (T-039). Seam stub from T-116: returns 501.
+"""Bank import confirm (T-039). OWNER: Track B.
 
-Track B: the commit logic lives in bank_commit.py; this view calls it."""
+POST only. Commit logic lives in bank_commit.py and runs inside services.confirm_batch's single
+transaction. Owner rule (2026-12-01): a batch that has problem rows is confirmed only when the
+user ticks the acknowledgement ("acknowledge_skip") that those rows will be skipped. The choice
+UI is in the preview (Track A, T-036); the rule is enforced here on the server."""
 
-from django.http import HttpRequest, HttpResponse
+from django.contrib import messages
+from django.http import Http404, HttpRequest, HttpResponse
+from django.shortcuts import redirect
 from django.views.decorators.http import require_POST
 
 from apps.core.guards import consent_required
+
+from .models import ImportBatch
+from .services import BatchStateError, confirm_batch
+
+ACK_FIELD = "acknowledge_skip"
 
 
 @consent_required
 @require_POST
 def bank_confirm(request: HttpRequest, batch_id) -> HttpResponse:
-    return HttpResponse("Bank import confirm is not built yet (T-039).", status=501)
+    try:
+        batch = ImportBatch.objects.for_user(request.user).get(pk=batch_id)
+    except (ImportBatch.DoesNotExist, ValueError, TypeError) as exc:
+        raise Http404 from exc
+    if (
+        batch.status == ImportBatch.PREVIEWED
+        and batch.error_count
+        and not request.POST.get(ACK_FIELD)
+    ):
+        messages.warning(
+            request,
+            f"{batch.error_count} problem{'s' if batch.error_count != 1 else ''} found. "
+            "Tick the box to import the good rows and skip the rest, "
+            "or fix the file and upload it again. Nothing was imported.",
+        )
+        return redirect("imports:index")
+    try:
+        done = confirm_batch(request.user, batch_id)
+    except ImportBatch.DoesNotExist as exc:
+        raise Http404 from exc
+    except BatchStateError as exc:
+        messages.warning(request, str(exc))
+        return redirect("imports:index")
+    skipped = done.error_count
+    text = f"Imported {done.row_count} row{'s' if done.row_count != 1 else ''}."
+    if skipped:
+        text += f" Skipped {skipped} problem{'s' if skipped != 1 else ''}."
+    messages.success(request, text + " The original file has been deleted.")
+    return redirect("imports:index")
