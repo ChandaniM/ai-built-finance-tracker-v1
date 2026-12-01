@@ -27,7 +27,7 @@ def _context(request: HttpRequest, **extra) -> dict:
         "batch": pending,
         "recent": recent,
         "max_mb": settings.IMPORTS["MAX_FILE_BYTES"] // (1024 * 1024),
-        "max_rows": settings.IMPORTS["MAX_ROWS"],
+        "max_rows": f"{settings.IMPORTS['MAX_ROWS']:,}",  # "20,000", same as the error text
         "errors_cap": MAX_ERRORS_KEPT,
         **extra,
     }

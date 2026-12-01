@@ -62,10 +62,13 @@ def check_upload(upload) -> CheckedUpload:
     if upload.size == 0:
         raise UploadRejected("That file is empty. Choose a statement with at least one row.")
     if upload.size > limit:
-        raise UploadRejected(
-            f"That file is {upload.size / (1024 * 1024):.1f} MB. The limit is "
-            f"{limit // (1024 * 1024)} MB."
+        size_mb = upload.size / (1024 * 1024)
+        limit_mb = limit // (1024 * 1024)
+        # Never show "10.0 MB" against a "10 MB" limit: that reads as equal, not over.
+        how_big = (
+            f"{size_mb:.1f} MB" if round(size_mb, 1) > limit_mb else f"just over {limit_mb} MB"
         )
+        raise UploadRejected(f"That file is {how_big}. The limit is {limit_mb} MB.")
     upload.seek(0)
     data = upload.read(limit + 1)  # never read more than the cap, whatever size was declared
     upload.seek(0)

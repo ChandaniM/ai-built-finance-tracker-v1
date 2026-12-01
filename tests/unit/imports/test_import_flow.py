@@ -54,6 +54,7 @@ def test_page_shows_upload_form():
     client, _ = make_client()
     html = client.get(reverse("imports:index")).content.decode()
     assert 'name="statement"' in html and "<h1>Imports</h1>" in html
+    assert "20,000 rows" in html  # B-2: same grouping as the error text
 
 
 def test_good_csv_is_staged_and_original_kept_until_confirm(media):
@@ -185,6 +186,7 @@ def test_cancel_deletes_file_and_staged_rows(media):
     client.post(reverse("imports:cancel", args=[batch.id]))
     batch.refresh_from_db()
     assert batch.status == "cancelled" and batch.rows == [] and batch.storage_key == ""
+    assert (batch.row_count, batch.error_count) == (0, 0)  # B-3: no stale counts
     assert stored_files(media) == []
     with pytest.raises(BatchStateError):
         cancel_batch(user, batch.id)

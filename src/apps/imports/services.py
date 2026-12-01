@@ -99,7 +99,18 @@ def cancel_batch(user, batch_id) -> ImportBatch:
         batch.storage_key = ""
         batch.rows = []
         batch.row_errors = []
-        batch.save(update_fields=["status", "storage_key", "rows", "row_errors"])
+        batch.row_count = 0  # staged rows are gone, so the counts must not claim otherwise
+        batch.error_count = 0
+        batch.save(
+            update_fields=[
+                "status",
+                "storage_key",
+                "rows",
+                "row_errors",
+                "row_count",
+                "error_count",
+            ]
+        )
     _remove_file(batch.pk, key)
     return batch
 

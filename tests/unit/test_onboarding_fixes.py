@@ -43,7 +43,7 @@ def test_drop_zone_is_labelled_and_keyboard_reachable(client):
     inp = re.search(r'<input class="native" type="file"[^>]*>', html).group(0)
     assert 'id="slip"' in inp and 'name="slip"' in inp
     assert 'aria-describedby="slip-h"' in inp
-    assert "tabindex=\"-1\"" not in inp  # stays in the tab order
+    assert 'tabindex="-1"' not in inp  # stays in the tab order
     assert '<label for="slip">Salary slip</label>' in html
     assert 'id="slip-chip"' in html and 'id="slip-remove"' in html  # name, size, remove
     assert 'id="slip-ce" role="alert" hidden' in html  # client-side hint region
@@ -79,7 +79,7 @@ def test_slip_js_serves_hints_only_and_server_checks_unchanged(client, media):
 
 
 def test_slip_js_is_served_and_referenced(client):
-    assert 'js/slip.js' in step1_html(client)
+    assert "js/slip.js" in step1_html(client)
     assert finders.find("js/slip.js")
 
 

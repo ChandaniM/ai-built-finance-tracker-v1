@@ -88,8 +88,9 @@ def test_empty_file_rejected():
 def test_oversized_10mb_plus_1_rejected_on_size():
     path = GENERATED / "oversized_10mb_plus_1.csv"
     assert path.stat().st_size == 10 * 1024 * 1024 + 1
-    with pytest.raises(UploadRejected, match="limit is 10 MB"):
+    with pytest.raises(UploadRejected, match="limit is 10 MB") as exc:
         check_upload(up(path))
+    assert "just over 10 MB" in str(exc.value) and "10.0 MB" not in str(exc.value)  # B-1
 
 
 def test_exactly_at_size_cap_is_accepted():
