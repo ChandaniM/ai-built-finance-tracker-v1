@@ -1,6 +1,6 @@
 # Plan: Finance Tracker
 
-Status: **v1.0 APPROVED by Owner 2026-11-30 (local-only build); v1.1 reorder approved by Owner 2026-11-30** (dashboard earnings and spending in S5 before SIP and stock import in S6; see section 2 rationale). Checkpoint C approved with defaults for all Open Questions (resolved table below). Local-only: no AWS, SES, GitHub push, server or deploy work until the Owner says "deploy" (group "Deploy" in section 3). Status as of 2026-11-30 (calculated by `docs/.pm/totals.py`): 22 of 70 MVP-local tasks Verified (31.4%). Live status is in the latest `docs/reports/` manager report.
+Status: **v1.0 APPROVED by Owner 2026-11-30 (local-only build); v1.1 reorder approved by Owner 2026-11-30** (dashboard earnings and spending in S5 before SIP and stock import in S6; see section 2 rationale). Checkpoint C approved with defaults for all Open Questions (resolved table below). Local-only: no AWS, SES, GitHub push, server or deploy work until the Owner says "deploy" (group "Deploy" in section 3). Status as of 2026-12-01 (calculated by `docs/.pm/totals.py`): 24 of 70 MVP-local tasks Verified (34.3%). Sprint 0: 9 of 10 (T-010 Done (self-reported), tester verification pending). Sprint 1: 8 of 8. Sprint 2: 7 of 7 (T-023 and T-026 Verified in round 2, 2026-12-01). Live status is in the latest `docs/reports/` manager report.
 
 Sources: `docs/01-requirements.md` (MVP scope, FR-1 to FR-26, US-1 to US-5, Resolved Questions), `docs/02-architecture.md` (sections 3, 8, 9, 11). Design inputs (`docs/03-design/`): prototype approved 2026-11-30; tasks marked Design-dependent are unblocked, provisional until the tester fix-round re-check is in `docs/qa/`. Hours are focused developer hours, one developer per task, max 14 h per task (about 2 days).
 
@@ -46,7 +46,7 @@ Default sprint length is one week (CLAUDE.md). The estimates per sprint are larg
 
 Tasks per sprint (MVP-local): S0 = 10, S1 = 8, S2 = 7, S3 = 7, S4 = 7, S5 = 6, S6 = 11, S7 = 5, S8 = 9. MVP-local total = 70 tasks, sum of estimates = 366 h. Hours by role (MVP-local): developer 340 h, devops 12 h, tester 14 h (sums to 366 h). Totals recalculated by `docs/.pm/totals.py` on 2026-11-30 (re-run after any change to section 3). The earlier 359 h and 348 h figures were from before the T-108 to T-110 additions and the reorder; they are superseded.
 
-Progress 2026-11-30 (calculated by `docs/.pm/totals.py`): 22 of 70 MVP-local tasks Verified = 31.4%. Deploy group and deferred tasks are not counted.
+Progress 2026-12-01 (calculated by `docs/.pm/totals.py`): 24 of 70 MVP-local tasks Verified = 34.3%. Deploy group and deferred tasks are not counted. Sprint 2: 7 of 7 = 100%. Sprint 3 (not started): 0 of 7.
 
 ### Reorder rationale (Owner, 2026-11-30; logged in docs/decisions.md)
 
