@@ -42,8 +42,10 @@ INSTALLED_APPS = [
     "apps.accounts",
     "apps.profiles",
     "apps.documents",
+    "apps.privacy",  # Sprint 7 privacy (Dev D)
     "apps.ledger",  # Track A (T-115 seam)
     "apps.imports",  # Track B (T-115 seam)
+    "apps.dashboard",  # Sprint 5 dashboard (Dev C)
 ]
 
 MIDDLEWARE = [
