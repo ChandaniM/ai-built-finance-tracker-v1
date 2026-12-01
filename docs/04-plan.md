@@ -150,11 +150,11 @@ Columns: Est = focused hours (low to high). Design-dep: yes if the UI needs the 
 
 | ID | Title | Epic | Est h (range) | Depends on | Acceptance criteria (ref) | Design-dep | Role | Status |
 |---|---|---|---|---|---|---|---|---|
-| T-042 | SIP statement parser: fund name, units, invested amount, current value; template | E6 | 8 (6-12) | T-033 | FR-8; FR-10 | no | developer | Not started |
-| T-043 | Stock holdings parser: symbol, quantity, buy price, current value or price; template | E6 | 8 (6-12) | T-033 | FR-9; FR-10 | no | developer | Not started |
+| T-042 | SIP statement parser: fund name, units, invested amount, current value; template | E6 | 8 (6-12) | T-033 | FR-8; FR-10 | no | developer | Done (self-reported) |
+| T-043 | Stock holdings parser: symbol, quantity, buy price, current value or price; template | E6 | 8 (6-12) | T-033 | FR-9; FR-10 | no | developer | Done (self-reported) |
 | T-044 | SIP and stock import flow: mapping, preview, confirm (reuses E4 screens) | E6 | 8 (6-12) | T-042, T-043, T-036 | FR-8; FR-9; US-2 | yes | developer | Not started |
-| T-045 | Investment P/L per holding and total: current minus invested in INR and %; guard for zero invested | E6 | 4 (3-6) | T-042 | FR-15; US-4 (+1,500 / +15.00%; -1,000 / -10.00%) | no | developer | Not started |
-| T-046 | Parser unit tests with hand-calculated SIP and stock fixtures | E6 | 4 (3-6) | T-042, T-043, T-010 | Arch s.9 (unit); R-4 | no | developer | Not started |
+| T-045 | Investment P/L per holding and total: current minus invested in INR and %; guard for zero invested | E6 | 4 (3-6) | T-042 | FR-15; US-4 (+1,500 / +15.00%; -1,000 / -10.00%) | no | developer | Done (self-reported) |
+| T-046 | Parser unit tests with hand-calculated SIP and stock fixtures | E6 | 4 (3-6) | T-042, T-043, T-010 | Arch s.9 (unit); R-4 | no | developer | Done (self-reported) |
 | T-048 | Investment totals: total invested and current value; all-time view | E7 | 4 (3-6) | T-045 | FR-14; FR-25 (all-time investments) | no | developer | Not started |
 | T-111 | Investments figures on the dashboard: total invested, current value and investment P/L as separate figures in the layout (moved from T-050; new ID for the split) | E7 | 3 (2-5) | T-048, T-050, T-011 | FR-14; FR-15; FR-25 (all-time); US-4 | yes | developer | Not started |
 | T-051 | P/L display: sign, INR and %, text "Profit" or "Loss", Indian number grouping, dd/mm/yyyy dates | E7 | 4 (3-6) | T-111 | FR-15; NFR Accessibility; NFR Locale; US-4 (loss not colour-only) | yes | developer | Not started |
