@@ -1,0 +1,31 @@
+/* Import mapping and preview screens (T-035, T-036). Uses tokens from tokens.css. */
+.counts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.counts div{background:var(--c-sunken);border-radius:var(--r-ctl);padding:12px 14px}
+.counts dt{font-size:14px;color:var(--c-muted)}
+.counts dd{margin:4px 0 0;font-size:20px;font-weight:700}
+.sec-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.scroll{overflow-x:auto;margin-top:12px}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--c-line);vertical-align:middle}
+.tbl thead th{font-size:14px;color:var(--c-muted);font-weight:700}
+.tbl tbody th{font-weight:700}
+.tbl .r{text-align:right}
+.tbl tr.bad{background:var(--c-loss-bg)}
+.sel{min-height:44px;min-width:180px}
+.dir{display:inline-flex;gap:6px;align-items:center;font-weight:700}
+.dir.out{color:var(--c-loss)}
+.dir.in{color:var(--c-gain)}
+.pager{display:flex;gap:16px;align-items:center;margin-top:12px}
+.check{display:flex;gap:10px;align-items:flex-start;margin:12px 0 4px}
+.check input{width:24px;height:24px;margin-top:2px;flex:none}
+.check label{font-weight:700}
+.btn-row.alt{margin-top:16px;padding-top:16px;border-top:1px solid var(--c-line)}
+.pill.warn{background:var(--c-warn-bg);color:var(--c-ink)}
+.pill.gain{background:var(--c-gain-bg);color:var(--c-ink)}
+#map-errors ul{margin:6px 0 0;padding-left:18px}
+@media (max-width:719px){
+  .stack-m thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .stack-m tr{display:block;padding:8px 0;border-bottom:1px solid var(--c-line)}
+  .stack-m th,.stack-m td{display:flex;justify-content:space-between;gap:12px;border:0;padding:4px 8px;text-align:right}
+  .stack-m td::before,.stack-m tbody th::before{content:attr(data-label);font-weight:700;color:var(--c-muted);text-align:left}
+}
