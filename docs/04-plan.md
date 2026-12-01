@@ -108,7 +108,7 @@ Columns: Est = focused hours (low to high). Design-dep: yes if the UI needs the 
 | T-028 | Category model with default list (Food, Housing, Transport, Utilities, Shopping, Health, Entertainment, Other); default list is an assumption | E3 | 3 (2-4) | T-013 | FR-6 (category) | no | developer | Done (self-reported) |
 | T-029 | Expense model and service: add, edit, delete, list; per-user; amount as Decimal | E3 | 8 (6-12) | T-028 | FR-6; US-3 | no | developer | Done (self-reported) |
 | T-030 | Expense UI: add, edit, delete with confirmation, list; accessible forms | E3 | 8 (6-12) | T-029, T-011 | FR-6; US-3 (250 added, then deleted) | yes | developer | Done (self-reported) |
-| T-031 | Logging filter: never log amounts, account numbers or file contents; test that logs are clean | E8 | 3 (2-4) | T-003 | NFR Privacy | no | developer | Not started |
+| T-031 | Logging filter: never log amounts, account numbers or file contents; test that logs are clean | E8 | 3 (2-4) | T-003 | NFR Privacy | no | developer | Done (self-reported) |
 | T-032 | Upload safety: 10 MB and 20,000-row caps, content sniff, allow-list, reject with reason and store nothing | E4 | 6 (4-9) | T-025 | FR-4; FR-24; US-2; NFR Security | no | developer | Not started |
 | T-033 | Generic CSV and XLSX parser (csv, openpyxl, defusedxml); row and column error report; 1,000 rows under 10 s target | E4 | 10 (8-14) | T-032 | FR-7; FR-10; NFR Performance; NFR File formats | no | developer | Not started |
 | T-034 | Import staging and all-or-nothing commit; cancel; original file deleted after confirm | E4 | 8 (6-12) | T-033 | FR-22; US-2 (confirm or cancel; original deleted); NFR Reliability | no | developer | Not started |
