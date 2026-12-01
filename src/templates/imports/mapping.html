@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Match your columns - Finance Tracker{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'imports/preview.css' %}">{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Match your columns</h1><p>We matched what we could. Check each row and fix any that are wrong. Nothing is saved to your expenses yet.</p></div></div>
+
+<ol class="stepper" aria-label="Import progress">
+  <li class="done"><span class="dot" aria-hidden="true">&#10003;</span>Upload</li>
+  <li aria-current="step"><span class="dot" aria-hidden="true">2</span>Match columns</li>
+  <li><span class="dot" aria-hidden="true">3</span>Review</li>
+  <li><span class="dot" aria-hidden="true">4</span>Done</li>
+</ol>
+
+{% if problems %}
+<div class="callout err-c" role="alert" id="map-errors" tabindex="-1" autofocus>
+  <div><b>{{ problems|length }} thing{{ problems|length|pluralize }} to fix before you continue</b>
+  <ul>{% for p in problems %}<li>{{ p }}</li>{% endfor %}</ul></div>
+</div>
+{% endif %}
+
+<form method="post" novalidate>
+  {% csrf_token %}
+  <section class="card" aria-labelledby="map-h">
+    <h2 id="map-h">Columns in your file</h2>
+    <p class="muted small">Pick which field each column holds. Date, Description, Debit and Credit are all needed. Columns you leave as "Ignore this column" are not imported. We remember your choice for your next statement once you confirm an import.</p>
+    <div class="scroll">
+      <table class="tbl stack-m">
+        <caption class="sr">Match each column in your file to a field</caption>
+        <thead><tr><th scope="col">Column in your file</th><th scope="col">Example</th><th scope="col">Matches field</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+        {% for c in cols %}
+          <tr>
+            <th scope="row" class="nm" data-label="Column in your file">{{ c.header }}</th>
+            <td class="num muted" data-label="Example">{{ c.example|default:"(empty)" }}</td>
+            <td data-label="Matches field">
+              <label class="sr" for="col_{{ c.pos }}">Field for column {{ c.header }}</label>
+              <select class="input sel" id="col_{{ c.pos }}" name="col_{{ c.pos }}">
+                <option value=""{% if c.field == "" %} selected{% endif %}>Choose a field</option>
+                {% for key, label in fields %}<option value="{{ key }}"{% if c.field == key %} selected{% endif %}>{{ label }}</option>{% endfor %}
+                <option value="-"{% if c.field == "-" %} selected{% endif %}>Ignore this column</option>
+              </select>
+            </td>
+            <td data-label="Status">
+              {% if c.status == "matched" %}<span class="pill gain"><span aria-hidden="true">&#10003;</span> Matched</span>
+              {% elif c.status == "ignored" %}<span class="pill neutral">Ignored</span>
+              {% else %}<span class="pill warn"><span aria-hidden="true">!</span> Not recognised</span>{% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if unknown %}
+    <div class="callout info" role="status"><div><b>{{ unknown|length }} column{{ unknown|length|pluralize }} not recognised</b>{% for c in unknown %}{{ c.header }}{% if not forloop.last %}, {% endif %}{% endfor %}. Choose a field for {% if unknown|length == 1 %}it{% else %}them{% endif %}, or leave as is and {% if unknown|length == 1 %}it is{% else %}they are{% endif %} ignored.</div></div>
+    {% endif %}
+    {% if missing %}
+    <div class="callout warn" role="status"><div><b>Still needed: {{ missing|join:", " }}</b>Pick the column from your file that holds {% if missing|length == 1 %}it{% else %}each one{% endif %}, then continue.</div></div>
+    {% else %}
+    <div class="callout ok" role="status"><div>All required fields are matched.</div></div>
+    {% endif %}
+    <div class="btn-row">
+      <button class="btn" type="submit">Continue to review</button>
+      <a class="btn ghost" href="{% url 'imports:index' %}">Back to imports</a>
+    </div>
+  </section>
+</form>
+{% endblock %}

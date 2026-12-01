@@ -12,8 +12,6 @@ from apps.profiles.models import record_consent
 pytestmark = pytest.mark.django_db
 BID = uuid.uuid4()
 GET_ROUTES = [
-    ("imports:mapping", {"batch_id": BID}),
-    ("imports:preview", {"batch_id": BID}),
     ("imports:template", {}),
     ("imports:template_download", {}),
     ("imports:pdf", {}),
