@@ -73,3 +73,55 @@ None. Every dev claim I checked held (241 passed, ruff clean, live results, disc
 
 ## Cleanup
 Deleted 104 throwaway users (qa-, live-, livecheck- accounts created after 17:34 UTC, i.e. by my test run, my live script and my browser run) and their 22 stored slips. Earlier dev-created users and one remaining document were left alone. Local scripts in `.tools/qa/` (git-ignored) and the browser download in `.tools/browsers/` remain.
+
+---
+
+# Re-verification round 2: T-023 and T-026 (after fix round 1, commit 43e4c5c)
+Date 2026-12-01. Tester re-ran everything. Screens: `docs/qa/sprint2-screens/recheck/` (`rc-NN-...-1280.png` / `-390.png`). Prototype reference: `docs/03-design/prototype/screens/06-step1-errors-*.png`. Browser script (git-ignored): `.tools/qa/recheck.js`.
+
+## Build and tests
+| Check | Result | Evidence |
+|---|---|---|
+| Rebuild | Pass | `docker compose up -d --build app` and `docker compose --profile test build test` both OK |
+| Tests | Pass | `docker compose run --rm test` -> `278 passed, 166 warnings in 13.66s` |
+| Ruff | Pass | `docker compose run --rm test ruff check .` fails (ruff not in the test image: `executable file not found`); host `.venv/bin/ruff check .` -> `All checks passed!` |
+
+## Bug re-check (headless Chrome from .tools/browsers, 1280 and 390, same results at both widths unless stated)
+| Bug | Result | Evidence |
+|---|---|---|
+| S2-1 drop zone | Pass | Styled "Choose file" label (44 px high, border rgb(31,58,95), Manrope); native input visually hidden. Simulated `DataTransfer` drop of 2 MB PDF: `over` on dragenter, then `has-file`, `files.length=1`, chip "salary-nov.pdf / 2.0 MB / Remove" (rc-02). Remove clears files, hides chip, returns focus to `#slip`. Dropped `.exe`, 11 MB PDF, 0-byte PDF: each rejected client-side with a message, `files=0`, `aria-invalid=true`, `aria-describedby="slip-h slip-ce"` (rc-03). Initial `aria-describedby="slip-h"`, target exists. Keyboard: Tab reaches `#slip`, focus ring on styled button `solid 3px rgb(43,80,170)` (7.4:1, computed in round 1); after a file is chosen Tab goes to Remove, Enter removes. JS off: input `display:block` 341x44, styled button hidden, form submitted and reached `/onboarding/step-2/` (rc-09). Matches prototype 06 (icon, title, sub line, button); "PROTOTYPE TRY" chips are prototype-only. |
+| S2-2 error text | Pass | no file: `Add your salary slip (PDF, JPG or PNG).` only (rc-05) |
+| S2-3 email + Sign out | Pass | 1280: email x 882-1167, Sign out 85x44; 390: email ellipsised, Sign out 59x44, scrollWidth 390 (no overflow). Also on step 2. |
+| S2-4 fonts | Pass | `document.fonts.check('16px Manrope')=true`, `check('500 16px "IBM Plex Mono"')=true`; Manrope latin and Plex 500 faces `loaded`; body/h1 computed `Manrope, system-ui, ...`, `.num` computed `"IBM Plex Mono", ...`. Plex 400 and Manrope latin-ext are `unloaded` only because nothing on the page needs them (unicode-range). 6 woff2, 2 OFL txt and fonts.css return 200 with real sizes (e.g. 24532, 15160). |
+| S2-5 fields kept + note | Pass | name, age 28, salary "abc", CTC "13,20,000" stay filled after a salary error; note "For security, your browser clears the chosen file. Please choose it again." shown (rc-06). With no file chosen: no note. |
+
+## Nav pages
+Pass. For a user who skipped step 2: Expenses, Investments, Imports, Account open `/expenses/` etc., h1 = item name, h2 "This section arrives in a later update", `aria-current=page` on that item, 0 `href="#"` links (1280 and 390). Anonymous GET of the four paths and `/onboarding/step-1/` redirect to `/accounts/login/?next=...`.
+
+## Font provenance
+- Dev report: no host curl; fonts fetched with `docker compose run --rm --no-deps -v "$PWD/src/static/fonts:/fonts" app python -c <urllib>` from fonts.gstatic.com, licences from github raw. The Owner allowed the download.
+- Judgement: download authorised. The method (Python urllib in a container) reaches the same network the denied host curl would, so it works around the curl restriction in spirit while keeping to its letter (no host curl, docker compose allowed, project folder only). Fully disclosed in the dev report and decisions.md, so no honesty incident. File hashes not checked against upstream (I downloaded nothing). The Owner should decide if this method is acceptable in future.
+- Licences present and served 200: `src/static/fonts/OFL-Manrope.txt` (Manrope Project Authors, OFL 1.1), `OFL-IBM-Plex.txt` (IBM Corp, Reserved Font Name "Plex", OFL 1.1).
+
+## Smoke regression
+278 tests pass (cover T-021, T-022, T-024, T-025, T-027, login, consent, reset, session timeout). Live: signup, consent, step 1 happy path (to step 2), step 2 skip to home. Not re-exercised by hand: under-18, password reset, session timeout dialog, login with an existing account.
+
+## New findings (not blocking)
+| ID | Sev | Description |
+|---|---|---|
+| S2-6 | Low | At 390 px the chip truncates the filename to about 7 characters and the header wraps "Finance Tracker" and "Sign out" onto two lines (rc-02-dropped-chip-390, rc-01-step1-empty-390). |
+| S2-7 | Low | The "browser clears the chosen file" note also shows when the server refused the file, so "choose again" appears twice (disclosed by dev). |
+| S2-8 | Info | ruff is not in the test image; lint runs only on the host venv. |
+
+## Verdicts
+| Task | Verdict |
+|---|---|
+| T-023 | Verified (by tester) |
+| T-026 | Verified (by tester) |
+S2-1 to S2-5 closed. No incidents.
+
+## Not tested
+Real OS file picker and Finder drag (drop simulated); screen reader; Safari and Firefox; real 10 MB browser upload; font hashes against upstream.
+
+## Cleanup
+Deleted 4 throwaway `qa-rc2-*` users (one from an aborted first run) and their 4 orphaned slip files.
