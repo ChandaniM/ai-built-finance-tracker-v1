@@ -1,0 +1,31 @@
+{# Params: form, errors, categories, submit (button text). Errors are tied with aria-describedby. #}
+{% csrf_token %}
+<div class="row2">
+  <div class="field">
+    <label for="date">Date</label>
+    <input class="input num" id="date" name="date" type="text" inputmode="numeric" autocomplete="off" value="{{ form.date }}"{% if errors.date %} aria-invalid="true"{% endif %} aria-describedby="date-h{% if errors.date %} date-e{% endif %}">
+    <div class="hint" id="date-h">dd/mm/yyyy</div>
+    {% if errors.date %}<div class="err" id="date-e"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5v4M8 10.8v.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>{{ errors.date }}</span></div>{% endif %}
+  </div>
+  <div class="field">
+    <label for="amount">Amount</label>
+    <div class="affix"><span aria-hidden="true">₹</span><input class="input num" id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off" value="{{ form.amount }}"{% if errors.amount %} aria-invalid="true"{% endif %} aria-describedby="amount-h{% if errors.amount %} amount-e{% endif %}"></div>
+    <div class="hint" id="amount-h">Rupees, like 250 or 1,899.50</div>
+    {% if errors.amount %}<div class="err" id="amount-e"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5v4M8 10.8v.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>{{ errors.amount }}</span></div>{% endif %}
+  </div>
+</div>
+<div class="row2">
+  <div class="field">
+    <label for="category">Category</label>
+    <select class="input" id="category" name="category"{% if errors.category %} aria-invalid="true"{% endif %}{% if errors.category %} aria-describedby="category-e"{% endif %}>
+      {% for c in categories %}<option value="{{ c.pk }}"{% if form.category == c.pk|stringformat:"s" %} selected{% endif %}>{{ c.name }}</option>{% endfor %}
+    </select>
+    {% if errors.category %}<div class="err" id="category-e"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5v4M8 10.8v.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>{{ errors.category }}</span></div>{% endif %}
+  </div>
+  <div class="field">
+    <label for="note">Note (optional)</label>
+    <input class="input" id="note" name="note" type="text" maxlength="400" autocomplete="off" value="{{ form.note }}"{% if errors.note %} aria-invalid="true"{% endif %}{% if errors.note %} aria-describedby="note-e"{% endif %}>
+    {% if errors.note %}<div class="err" id="note-e"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5v4M8 10.8v.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>{{ errors.note }}</span></div>{% endif %}
+  </div>
+</div>
+<div class="btn-row"><button class="btn" type="submit">{{ submit }}</button>{% if cancel_url %}<a class="btn secondary" href="{{ cancel_url }}">Cancel</a>{% endif %}</div>
