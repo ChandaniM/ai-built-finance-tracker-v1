@@ -4,16 +4,18 @@ Usage (from repo root):
     .venv/bin/python tests/fixtures/generate_fixtures.py            # small committed files
     .venv/bin/python tests/fixtures/generate_fixtures.py --large    # oversized files into tests/fixtures/generated/ (gitignored)
 
-XLSX is written with the standard library only (zipfile) so no extra dependency is needed.
+XLSX is written with openpyxl itself (pinned in requirements.txt), so the files are valid
+workbooks by construction: every header is a string cell, amounts are numeric cells, and
+dates stay text (dd/mm/yyyy) exactly as in the CSV twins.
 Expected totals are asserted here AND hand-calculated in README.md.
 """
 
 import argparse
 import csv
-import zipfile
 from decimal import Decimal as D
 from pathlib import Path
-from xml.sax.saxutils import escape
+
+from openpyxl import Workbook
 
 HERE = Path(__file__).parent
 
@@ -64,41 +66,20 @@ def write_csv(path, header, rows):
         w.writerows(rows)
 
 
-def col(n):
-    return chr(ord("A") + n)
-
-
 def write_xlsx(path, header, rows, numeric_cols=()):
-    """Minimal valid single-sheet XLSX, standard library only."""
-
-    def cell(r, c, v):
-        ref = f"{col(c)}{r}"
-        if c in numeric_cols and v != "":
-            return f'<c r="{ref}"><v>{v}</v></c>'
-        if v == "":
-            return ""
-        return f'<c r="{ref}" t="inlineStr"><is><t>{escape(str(v))}</t></is></c>'
-
-    all_rows = [header] + [list(r) for r in rows]
-    sheet_rows = "".join(
-        f'<row r="{i}">' + "".join(cell(i, c, v) for c, v in enumerate(r)) + "</row>"
-        for i, r in enumerate(all_rows, start=1)
-    )
-    sheet = (
-        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
-        '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
-        f"<sheetData>{sheet_rows}</sheetData></worksheet>"
-    )
-    parts = {
-        "[Content_Types].xml": '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>',
-        "_rels/.rels": '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
-        "xl/workbook.xml": '<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="Sheet1" sheetId="1" r:id="rId1"/></sheets></workbook>',
-        "xl/_rels/workbook.xml.rels": '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>',
-        "xl/worksheets/sheet1.xml": sheet,
-    }
-    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
-        for name, data in parts.items():
-            z.writestr(name, data)
+    """Valid single-sheet XLSX written by openpyxl. Columns in `numeric_cols` become numbers."""
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Sheet1"
+    ws.append(list(header))
+    for row in rows:
+        ws.append(
+            [
+                (float(D(v)) if (c in numeric_cols and v != "") else (v if v != "" else None))
+                for c, v in enumerate(row)
+            ]
+        )
+    wb.save(path)
 
 
 def check_expected():

@@ -59,4 +59,4 @@ stock_zero_invested.csv: FAKEA as above; FAKEZ 5 x 0.00 = 0.00 invested, current
 
 ## Notes
 - Rounding: ROUND_HALF_UP to 2 decimals for percentages; confirm with the architect when T-045 is built.
-- XLSX files are built with the standard library (inline strings; numbers as numeric cells). They were checked as valid zip and well-formed XML only; **not opened in Excel or openpyxl** (openpyxl is not installed yet).
+- XLSX files are written by openpyxl 3.1.5 itself (T-010 fix, 2026-12-01; headers are string cells, amounts numeric cells, dates text). They were re-opened with openpyxl (read-only, data_only) and give the same rows as the CSV twins; **not opened in Excel**. The import tests in `tests/unit/imports/` read them too.
