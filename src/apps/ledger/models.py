@@ -60,7 +60,9 @@ class Transaction(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
     category = models.ForeignKey(
-        Category, null=True, blank=True, on_delete=models.PROTECT, related_name="+"
+        # RESTRICT (not PROTECT): deleting a Category that still has expenses is refused, but
+        # deleting the owning User cascades to both Transaction and Category cleanly.
+        Category, null=True, blank=True, on_delete=models.RESTRICT, related_name="+"
     )
     txn_date = models.DateField()
     amount = models.DecimalField(max_digits=14, decimal_places=2)  # always positive

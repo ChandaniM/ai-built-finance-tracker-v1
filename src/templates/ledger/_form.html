@@ -24,7 +24,7 @@
   </div>
   <div class="field">
     <label for="note">Note (optional)</label>
-    <input class="input" id="note" name="note" type="text" maxlength="400" autocomplete="off" value="{{ form.note }}"{% if errors.note %} aria-invalid="true"{% endif %}{% if errors.note %} aria-describedby="note-e"{% endif %}>
+    <input class="input" id="note" name="note" type="text" maxlength="200" autocomplete="off" value="{{ form.note }}"{% if errors.note %} aria-invalid="true"{% endif %}{% if errors.note %} aria-describedby="note-e"{% endif %}>
     {% if errors.note %}<div class="err" id="note-e"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5v4M8 10.8v.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>{{ errors.note }}</span></div>{% endif %}
   </div>
 </div>

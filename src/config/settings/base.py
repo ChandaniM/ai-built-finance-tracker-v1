@@ -204,8 +204,8 @@ LOGGING = {
     "disable_existing_loggers": False,
     "filters": {
         "redact_tokens": {"()": "apps.core.logfilters.RedactTokensFilter"},
-        # HOOK POINT for T-031. PLACEHOLDER: the class passes every record through unchanged until
-        # T-031 fills it in (edit only apps/core/logfilters.py; this block stays frozen).
+        # T-031: redacts amounts, notes and other sensitive values from log records
+        # (implemented in apps/core/logfilters.py).
         "redact_sensitive": {"()": "apps.core.logfilters.RedactSensitiveFilter"},
     },
     "handlers": {
