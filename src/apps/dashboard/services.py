@@ -1,0 +1,138 @@
+"""Dashboard calculations (T-047, T-049). Money is Decimal throughout.
+
+Type rules (arch s.4): earnings = transactions of type "income"; spending = type "expense";
+"transfer" and "investment" rows are excluded from both. Net savings = earnings - spending and may
+be negative (a deficit). Net savings and investment P/L are never combined (decisions.md).
+No logging here: amounts must never reach a log.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from datetime import date
+from decimal import Decimal
+from typing import Any
+
+from django.db.models import Count, DecimalField, Q, Sum
+from django.db.models.functions import Coalesce, TruncMonth
+
+from apps.ledger.models import Transaction
+
+ZERO = Decimal("0.00")
+_MONTH = re.compile(r"^(\d{4})-(0[1-9]|1[0-2])$")
+TREND_MONTHS = 6
+
+
+@dataclass(frozen=True)
+class Totals:
+    earnings: Decimal
+    spending: Decimal
+    count: int  # earnings + spending rows in the period (0 means nothing to show)
+
+    @property
+    def net_savings(self) -> Decimal:
+        return self.earnings - self.spending
+
+    @property
+    def shortfall(self) -> Decimal:
+        """How much more was spent than earned (0 when not in deficit)."""
+        return -self.net_savings if self.net_savings < 0 else ZERO
+
+    @property
+    def is_deficit(self) -> bool:
+        return self.net_savings < 0
+
+    @property
+    def kept_percent(self) -> Decimal | None:
+        """Share of earnings kept, 1 decimal place; None when earnings are 0 (no divide by zero)."""
+        if self.earnings <= 0:
+            return None
+        return (self.net_savings / self.earnings * 100).quantize(Decimal("0.1"))
+
+
+def month_bounds(year: int, month: int) -> tuple[date, date]:
+    """First day of the month and first day of the next month (half-open range)."""
+    nxt = date(year + 1, 1, 1) if month == 12 else date(year, month + 1, 1)
+    return date(year, month, 1), nxt
+
+
+def shift_month(year: int, month: int, delta: int) -> tuple[int, int]:
+    index = year * 12 + (month - 1) + delta
+    return index // 12, index % 12 + 1
+
+
+def month_key(year: int, month: int) -> str:
+    return f"{year:04d}-{month:02d}"
+
+
+def parse_month(raw: str | None, today: date) -> tuple[int, int]:
+    """Month from ?month=YYYY-MM. Missing, malformed or future values fall back to the current
+    month (FR-25: the picker defaults to the current month)."""
+    match = _MONTH.match(raw or "")
+    if match:
+        year, month = int(match.group(1)), int(match.group(2))
+        if year >= 2000 and (year, month) <= (today.year, today.month):
+            return year, month
+    return today.year, today.month
+
+
+def _sum(kind: str) -> Any:
+    return Coalesce(
+        Sum("amount", filter=Q(type=kind)),
+        ZERO,
+        output_field=DecimalField(max_digits=16, decimal_places=2),
+    )
+
+
+def totals_for_month(user: Any, year: int, month: int) -> Totals:
+    start, end = month_bounds(year, month)
+    row = (
+        Transaction.objects.for_user(user)
+        .filter(txn_date__gte=start, txn_date__lt=end, type__in=("income", "expense"))
+        .aggregate(
+            earnings=_sum("income"),
+            spending=_sum("expense"),
+            count=Count("id"),
+        )
+    )
+    return Totals(earnings=row["earnings"], spending=row["spending"], count=row["count"])
+
+
+@dataclass(frozen=True)
+class TrendMonth:
+    year: int
+    month: int
+    totals: Totals
+
+    @property
+    def key(self) -> str:
+        return month_key(self.year, self.month)
+
+
+def trend(user: Any, year: int, month: int, months: int = TREND_MONTHS) -> list[TrendMonth]:
+    """The selected month and the months before it, oldest first, in ONE query.
+    Months with no rows still appear (with a count of 0) so the chart keeps its shape."""
+    first_y, first_m = shift_month(year, month, -(months - 1))
+    start = date(first_y, first_m, 1)
+    _, end = month_bounds(year, month)
+    rows = (
+        Transaction.objects.for_user(user)
+        .filter(txn_date__gte=start, txn_date__lt=end, type__in=("income", "expense"))
+        .annotate(m=TruncMonth("txn_date"))
+        .values("m")
+        .annotate(earnings=_sum("income"), spending=_sum("expense"), count=Count("id"))
+    )
+    by_month = {(r["m"].year, r["m"].month): r for r in rows}
+    out: list[TrendMonth] = []
+    for i in range(months):
+        y, m = shift_month(first_y, first_m, i)
+        r = by_month.get((y, m))
+        t = Totals(r["earnings"], r["spending"], r["count"]) if r else Totals(ZERO, ZERO, 0)
+        out.append(TrendMonth(y, m, t))
+    return out
+
+
+def has_any_data(user: Any) -> bool:
+    """True if the user has any earnings or spending row in any month (drives the empty state)."""
+    return Transaction.objects.for_user(user).filter(type__in=("income", "expense")).exists()

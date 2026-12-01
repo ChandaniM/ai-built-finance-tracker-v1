@@ -139,12 +139,12 @@ Columns: Est = focused hours (low to high). Design-dep: yes if the UI needs the 
 
 | ID | Title | Epic | Est h (range) | Depends on | Acceptance criteria (ref) | Design-dep | Role | Status |
 |---|---|---|---|---|---|---|---|---|
-| T-047 | Dashboard calculation service: earnings, spending, net savings = earnings minus spending; investment purchases and transfers excluded | E7 | 8 (6-12) | T-029, T-039, T-021 | FR-12; FR-16; US-4 (matches hand calculation) | no | developer | Not started |
-| T-049 | Month picker and period selection; spending total for the period | E7 | 5 (3-7) | T-047 | FR-25; FR-13 (total); RQ-11 | no | developer | Not started |
-| T-050 | Dashboard layout, earnings and spending part: earnings, spending and net savings as separate figures (investment figures moved to T-111, S6) | E7 | 5 (4-8) | T-049, T-011 | FR-12; FR-13 (total); FR-16; US-4 | yes | developer | Not started |
-| T-052 | Empty state, earnings and spending part: guidance when no data, no zeros shown as facts, prompt to finish step 2 (investment empty state moved to T-112, S6) | E7 | 3 (2-4) | T-050, T-027 | FR-17; US-2 (skip shows empty state) | yes | developer | Not started |
-| T-053 | Dashboard performance: indexes on user and date; load under 2 s with 5,000 transactions | E7 | 4 (3-6) | T-047 | NFR Performance | no | developer | Not started |
-| T-054 | Dashboard maths tests, earnings, spending and net savings with hand-calculated fixtures (investment P/L cases moved to T-113, S6) | E7 | 2 (1-3) | T-047, T-010 | US-4 (net savings); R-4; arch s.9 (unit) | no | developer | Not started |
+| T-047 | Dashboard calculation service: earnings, spending, net savings = earnings minus spending; investment purchases and transfers excluded | E7 | 8 (6-12) | T-029, T-039, T-021 | FR-12; FR-16; US-4 (matches hand calculation) | no | developer | Done (self-reported) |
+| T-049 | Month picker and period selection; spending total for the period | E7 | 5 (3-7) | T-047 | FR-25; FR-13 (total); RQ-11 | no | developer | Done (self-reported) |
+| T-050 | Dashboard layout, earnings and spending part: earnings, spending and net savings as separate figures (investment figures moved to T-111, S6) | E7 | 5 (4-8) | T-049, T-011 | FR-12; FR-13 (total); FR-16; US-4 | yes | developer | Done (self-reported) |
+| T-052 | Empty state, earnings and spending part: guidance when no data, no zeros shown as facts, prompt to finish step 2 (investment empty state moved to T-112, S6) | E7 | 3 (2-4) | T-050, T-027 | FR-17; US-2 (skip shows empty state) | yes | developer | Done (self-reported) |
+| T-053 | Dashboard performance: indexes on user and date; load under 2 s with 5,000 transactions | E7 | 4 (3-6) | T-047 | NFR Performance | no | developer | Done (self-reported) |
+| T-054 | Dashboard maths tests, earnings, spending and net savings with hand-calculated fixtures (investment P/L cases moved to T-113, S6) | E7 | 2 (1-3) | T-047, T-010 | US-4 (net savings); R-4; arch s.9 (unit) | no | developer | Done (self-reported) |
 
 ### S6 (THEN): SIP and stock import, followed by investments on the dashboard
 

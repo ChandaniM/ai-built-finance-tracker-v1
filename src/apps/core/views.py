@@ -19,9 +19,9 @@ def home(request: HttpRequest) -> HttpResponse:
         return redirect("profiles:step1")
     if profile.onboarding_step == Profile.STEP1_SAVED:
         return redirect("profiles:step2")
-    skipped = profile.onboarding_step == Profile.STEP2_SKIPPED
-    context = {"active": "dashboard", "skipped_step2": skipped}
-    return render(request, "home.html", context)
+    from apps.dashboard.views import render_dashboard  # Sprint 5: "/" is now the dashboard
+
+    return render_dashboard(request, profile)
 
 
 # Sidebar sections that are not built yet. Plain statements only: no dates, no fake data.

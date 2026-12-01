@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% load static inr %}
+{% block title %}Dashboard - Finance Tracker{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'dashboard/dashboard.css' %}">{% endblock %}
+{% block content %}
+{% if skipped_step2 %}<div class="callout info" role="status"><div><b>You skipped step 2 of setup</b>Add a file or an expense to see figures here.</div><a class="btn secondary sm" href="{% url 'profiles:step2' %}">Finish setup</a></div>{% endif %}
+{% if state == "empty" %}
+<div class="page-head"><div><h1>Hello{% if first_name %}, {{ first_name }}{% endif %}</h1><p>Your dashboard is empty so far. That is normal on day one.</p></div></div>
+<section class="card dash-empty" aria-labelledby="empty-h">
+  <h2 id="empty-h">Nothing to show yet</h2>
+  <p class="muted">Add one thing to see your first figures. We never show zeros as if they were facts.</p>
+  <ol class="dash-steps">
+    <li>Finish step 2: upload a bank statement to see earnings, spending and savings</li>
+    <li>Or add a cash expense by hand</li>
+  </ol>
+  <div class="dash-actions"><a class="btn" href="{% url 'profiles:step2' %}">Finish step 2</a><a class="btn secondary" href="{% url 'ledger:index' %}">Add an expense</a></div>
+</section>
+{% else %}
+<div class="page-head"><div><p class="dash-eyebrow">{{ month_label }}</p><h1>Hello{% if first_name %}, {{ first_name }}{% endif %}</h1><p>Figures come only from the files and entries you added.</p></div>
+  <nav class="monthnav" aria-label="Choose month"><a class="btn secondary sm" href="?month={{ prev_key }}" aria-label="Previous month"><span aria-hidden="true">&lsaquo;</span></a><span class="monthnav-label" aria-live="polite">{{ month_label }}</span>{% if next_key %}<a class="btn secondary sm" href="?month={{ next_key }}" aria-label="Next month"><span aria-hidden="true">&rsaquo;</span></a>{% else %}<span class="btn secondary sm" aria-disabled="true" aria-label="Next month (this is the latest month)"><span aria-hidden="true">&rsaquo;</span></span>{% endif %}</nav>
+</div>
+{% if state == "no_month" %}
+<section class="card dash-empty" aria-labelledby="nm-h">
+  <h2 id="nm-h">No earnings or spending in {{ month_label }}</h2>
+  <p class="muted">Nothing was added for this month, so no figures are shown. Pick another month or add data.</p>
+  <div class="dash-actions"><a class="btn" href="{% url 'imports:index' %}">Add your data</a><a class="btn secondary" href="{% url 'ledger:index' %}?month={{ month_key }}">Add an expense</a></div>
+</section>
+{% else %}
+<div class="dash-top">
+  <section class="hero on-dark" aria-labelledby="hero-h">
+    <h2 id="hero-h" class="hero-label">Net savings &middot; {{ month_name }}</h2>
+    <p class="hero-fig num">{{ totals.net_savings|inr }}</p>
+    {% if totals.is_deficit %}<p class="hero-tag"><span aria-hidden="true">&#9660;</span> Deficit: you spent {{ totals.shortfall|inr }} more than you earned</p>{% endif %}
+    {% if delta is not None %}<p class="hero-delta"><span aria-hidden="true">{% if delta_up %}&#9650;{% else %}&#9660;{% endif %}</span> {{ delta|inr }} {% if delta_up %}more{% else %}less{% endif %} than {{ prev_name }}</p>{% endif %}
+    <div class="hero-bar" role="img" aria-label="Kept {{ totals.kept_percent|default_if_none:'0' }} percent of earnings"><span style="width:{{ kept_bar }}%"></span></div>
+    <p class="hero-sum">Earnings <b class="num">{{ totals.earnings|inr }}</b> &minus; Spending <b class="num">{{ totals.spending|inr }}</b>{% if totals.kept_percent is not None %}<br>{% if totals.is_deficit %}Overspent by{% else %}Kept{% endif %} <b class="num">{{ totals.kept_percent|cut:"-" }}%</b> of earnings{% endif %}</p>
+  </section>
+  <section class="card kpi" aria-labelledby="earn-h"><h2 id="earn-h" class="kpi-label">Earnings</h2><p class="kpi-fig num">{{ totals.earnings|inr }}</p><p class="muted small">Salary and credits tagged as income</p></section>
+  <section class="card kpi" aria-labelledby="spend-h"><h2 id="spend-h" class="kpi-label">Spending</h2><p class="kpi-fig num">{{ totals.spending|inr }}</p><p class="muted small">Investment purchases and transfers are not counted</p></section>
+</div>
+{% endif %}
+<section class="card dash-trend" aria-labelledby="trend-h">
+  <h2 id="trend-h">Last 6 months</h2>
+  <p class="muted">Spending against earnings. Select a month to jump to it.</p>
+  <ul class="trend">
+    {% for r in trend %}
+    <li class="trend-row{% if r.current %} cur{% endif %}">
+      <a class="trend-name" href="?month={{ r.key }}"{% if r.current %} aria-current="date"{% endif %}>{{ r.name }}<span class="sr"> {{ r.full }}</span></a>
+      {% if r.has %}
+      <div class="trend-bars" aria-hidden="true"><span class="bar earn" style="width:{{ r.earn_w }}%"></span><span class="bar spend" style="width:{{ r.spend_w }}%"></span></div>
+      <p class="trend-text small">Earned <span class="num">{{ r.totals.earnings|inr }}</span> &middot; Spent <span class="num">{{ r.totals.spending|inr }}</span></p>
+      <p class="trend-net"><span class="small muted">{% if r.totals.is_deficit %}overspent{% else %}saved{% endif %}</span> <b class="num">{{ r.totals.net_savings|inr }}</b></p>
+      {% else %}
+      <p class="trend-none muted small">No data</p>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}
