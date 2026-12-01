@@ -166,11 +166,11 @@ Columns: Est = focused hours (low to high). Design-dep: yes if the UI needs the 
 
 | ID | Title | Epic | Est h (range) | Depends on | Acceptance criteria (ref) | Design-dep | Role | Status |
 |---|---|---|---|---|---|---|---|---|
-| T-055 | Audit log for consent, deletion and admin events; no amounts recorded | E8 | 4 (3-6) | T-013 | FR-21 (consent recorded); FR-26 | no | developer | Not started |
-| T-056 | User deletes one salary slip | E8 | 3 (2-4) | T-025, T-023 | FR-22 (slip kept until user deletes it); RQ-12 | yes | developer | Not started |
-| T-057 | Delete all my data: profile, expenses, holdings, imports, slip files, staged uploads; confirm screen | E8 | 8 (6-12) | T-056, T-034, T-030 | FR-18; US-5 | yes | developer | Not started |
-| T-058 | Delete account: login stops, sessions end; test shows zero rows and zero files after deletion | E8 | 6 (4-9) | T-057, T-017 | US-5; FR-18; arch s.9 (integration) | no | developer | Not started |
-| T-059 | Admin access: admin area off by default; any admin view of user data is logged | E8 | 5 (3-8) | T-055, T-013 | FR-26; AQ-7 | no | developer | Not started |
+| T-055 | Audit log for consent, deletion and admin events; no amounts recorded | E8 | 4 (3-6) | T-013 | FR-21 (consent recorded); FR-26 | no | developer | Done (self-reported) |
+| T-056 | User deletes one salary slip | E8 | 3 (2-4) | T-025, T-023 | FR-22 (slip kept until user deletes it); RQ-12 | yes | developer | Done (self-reported) |
+| T-057 | Delete all my data: profile, expenses, holdings, imports, slip files, staged uploads; confirm screen | E8 | 8 (6-12) | T-056, T-034, T-030 | FR-18; US-5 | yes | developer | Done (self-reported) |
+| T-058 | Delete account: login stops, sessions end; test shows zero rows and zero files after deletion | E8 | 6 (4-9) | T-057, T-017 | US-5; FR-18; arch s.9 (integration) | no | developer | Done (self-reported) |
+| T-059 | Admin access: admin area off by default; any admin view of user data is logged | E8 | 5 (3-8) | T-055, T-013 | FR-26; AQ-7 | no | developer | Done (self-reported) |
 
 ### S8
 
