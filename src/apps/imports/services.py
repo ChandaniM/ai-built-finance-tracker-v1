@@ -17,6 +17,7 @@ from django.conf import settings
 from django.db import transaction
 from django.utils import timezone
 
+from . import bank_commit
 from .models import ImportBatch
 from .parser import ParseResult
 from .safety import CheckedUpload
@@ -80,6 +81,7 @@ def confirm_batch(user, batch_id) -> ImportBatch:
         if batch.row_count == 0:
             raise BatchStateError("There are no valid rows to import.")
         key = batch.storage_key
+        bank_commit.on_commit(batch)  # Track B hook (T-116 seam); raising rolls back everything
         batch.status = ImportBatch.COMMITTED
         batch.committed_at = timezone.now()
         batch.storage_key = ""

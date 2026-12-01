@@ -12,6 +12,7 @@ from django.views.decorators.http import require_POST
 
 from apps.core.guards import consent_required
 
+from . import views_mapping, views_pdf
 from .models import ImportBatch
 from .parser import MAX_ERRORS_KEPT, parse_statement
 from .safety import UploadRejected, check_upload
@@ -46,11 +47,15 @@ def index(request: HttpRequest) -> HttpResponse:
         checked = check_upload(upload)
         result = parse_statement(checked)
     except UploadRejected as exc:  # nothing has been stored at this point
+        if views_pdf.READY and (upload.name or "").lower().endswith(".pdf"):
+            return redirect("imports:pdf")  # Track B hook (T-038)
         return render(request, "imports/index.html", _context(request, reject=str(exc)), status=400)
     if not result.rows:
         # Parsed, but nothing usable: show the error list, keep nothing.
         return render(request, "imports/index.html", _context(request, empty_result=result))
-    stage_batch(request.user, checked, result)
+    batch = stage_batch(request.user, checked, result)
+    if views_mapping.READY:  # Track A hook (T-035): upload goes to the mapping screen
+        return redirect("imports:mapping", batch_id=batch.pk)
     return redirect("imports:index")
 
 
