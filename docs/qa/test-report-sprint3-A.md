@@ -47,3 +47,24 @@ Layout matches: heading, month nav, list card with total, Add card, error summar
 None logged. Dev claims matched what I re-ran (430 tests pass). A-1 is a defect, not a false claim.
 
 Throwaway users (5, prefix qa-a) and their transactions were deleted; count afterwards 0.
+
+---
+# Round 2 re-verification, commit df30de9 (tester, 2026-12-01)
+
+Verdicts: T-029 Verified (by tester). T-030 Verified (by tester). A-1, A-2, A-3, A-5 closed. A-4 (stale comment) fixed in base.py.
+
+| Check | Evidence |
+|---|---|
+| A-1 live, user delete | In the app container (migration 0003 applied): user with 2 expenses. `category.delete()` raised RestrictedError (refused). `user.delete()` returned `{'ledger.Transaction': 2, 'ledger.Category': 8, 'accounts.User': 1}`; afterwards Transaction 0, Category 0, User 0 rows |
+| A-1 no 500 | No category-delete URL or view exists (src/apps/ledger/urls.py), so a 500 path does not exist. Refusal is model-level only; not testable through the browser |
+| A-2 colour | Browser computed colour of all 3 Delete links: rgb(180,35,24) = #b42318 (--c-loss). Contrast I computed: 6.57:1 on white, 6.07 on canvas, 5.64 on hover #e9eef4. All above 4.5 |
+| A-3 overflow | Puppeteer, two rows of 99,99,99,99,999.99 plus 250. At 390: scrollWidth 390, clientWidth 390, body 390. At 1280: 1280/1280. Screens: docs/qa/sprint3-screens/A/r2-1280.png, r2-390.png (the tab bar mid-image in the 390 shot is the fixed bar in a full-page capture) |
+| A-5 | `#note` maxLength = 200 at both widths |
+| Tests x3 | `docker compose run --rm -e DB_NAME=qa_r test`: 435 passed (17.15s), 435 passed (17.42s), 435 passed (16.24s) |
+| Flakiness | Not reproduced in 3 runs. tests/unit/ledger/test_fix_round1.py reads ledger.css once at import and does plain substring checks: no randomness or order dependence. Likely cause is a CSS edit during a run; unproven, so watch for recurrence |
+| ruff check | All checks passed |
+| ruff format --check | 1 file would be reformatted (110 fine): the new migration 0003 (see A-6). The earlier test_onboarding_fixes.py finding is fixed |
+
+New bug A-6, Low, T-029: src/apps/ledger/migrations/0003_transaction_category_restrict.py is not ruff-formatted (single quotes, long line), so `ruff format --check` fails. Fix: run ruff format on that file. Behaviour is unaffected.
+
+Not tested: category deletion via UI (none exists), screen reader, performance. Incidents: none. Throwaway users qa-r2-* deleted, count 0.

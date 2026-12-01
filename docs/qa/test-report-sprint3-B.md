@@ -96,3 +96,12 @@ T-010 Verified. T-032 Verified. T-033 Verified. T-034 Verified (scoped; ledger a
 
 ## Incidents
 None logged. The developer report was accurate on every claim I checked (tests, timings, live behaviour). One minor omission: the report says 2 failing tests (nav); on 8a39a15 the suite is 430 passed, because the CEO fixed them afterwards.
+
+---
+## Low fixes B-1 to B-4 re-check, commit d950d2f (tester, 2026-12-01): all Pass
+Live in browser (puppeteer, throwaway user, deleted afterwards):
+- B-1: 10 MB + 1 byte file: "That file is just over 10 MB. The limit is 10 MB." 10.06 MB file: "That file is 10.1 MB. The limit is 10 MB." No "10.0 MB". HTTP 400 both.
+- B-2: imports page says "CSV or XLSX, up to 10 MB and 20,000 rows."
+- B-3: staged a 3-row CSV, clicked cancel: flash "Import cancelled. The file has been deleted."; DB row status cancelled, row_count 0, error_count 0, rows [], storage_key ''.
+- B-4: diff of tests/unit/test_onboarding_fixes.py is quote style only (2 lines). Suite 435 passed x3.
+Verdicts unchanged: T-032, T-033, T-034 stay Verified. No incidents.
