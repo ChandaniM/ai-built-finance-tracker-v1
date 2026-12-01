@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load inr %}
+{% block title %}Account - Finance Tracker{% endblock %}
+{% block head %}{% load static %}<link rel="stylesheet" href="{% static 'privacy/privacy.css' %}">{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Account</h1><p>{{ user.email }}</p></div></div>
+<div class="grid">
+  <section class="card" aria-labelledby="pr-h">
+    <h2 id="pr-h" style="margin-bottom:12px">Your details</h2>
+    <dl class="kv">
+      {% if profile %}
+      <dt>Name</dt><dd>{{ profile.name }}</dd>
+      <dt>Monthly salary</dt><dd class="num">{{ profile.monthly_take_home|inr }}</dd>
+      <dt>Annual CTC</dt><dd class="num">{{ profile.annual_ctc|inr }}</dd>
+      {% else %}
+      <dt>Profile</dt><dd>Not set up yet</dd>
+      {% endif %}
+      <dt>Salary slip</dt>
+      <dd>
+        {% for slip in slips %}
+        <span class="slip-row">
+          <a href="{% url 'documents:download' slip.id %}">Download your slip</a>
+          <form method="post" action="{% url 'privacy:delete_slip' slip.id %}" class="inline">{% csrf_token %}<button class="btn ghost sm" type="submit">Delete slip</button></form>
+        </span>
+        {% empty %}No slip stored{% endfor %}
+      </dd>
+      <dt>Privacy</dt><dd><a href="{% url 'profiles:consent' %}">Read the privacy notice</a></dd>
+    </dl>
+  </section>
+</div>
+{% endblock %}
