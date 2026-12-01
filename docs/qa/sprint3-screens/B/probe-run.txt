@@ -1,0 +1,185 @@
+ Container finance-tracker-mailpit-1  Running
+ Container finance-tracker-db-1  Running
+ Container finance-tracker-app-1  Running
+ Container finance-tracker-db-1  Waiting
+ Container finance-tracker-db-1  Healthy
+T010 bank_statement rows 11 types ['str', 'str', 'NoneType', 'int', 'int']
+T010 sip_holdings rows 4 types ['str', 'int', 'int', 'int']
+T010 stock_holdings rows 4 types ['str', 'int', 'int', 'int']
+T010 bank debits 46400.50 credits 85620 spending 31400.50 net 54219.50 closing 89219.50 last bal 89219.5
+T010 sip 40000 42500 2500 6.2500 [Decimal('15.00'), Decimal('-10.0'), Decimal('10.0')]
+T010 stock 19641.5 19251.75 -389.75 -1.984318916579690960466359494 [(Decimal('150'), Decimal('15.00')), (Decimal('-1000'), Decimal('-10.0')), (Decimal('460.25'), Decimal('5.326042932361279870392871600'))]
+T010 zip bank_statement.xlsx ['docProps/app.xml', 'docProps/core.xml', 'xl/theme/theme1.xml', 'xl/worksheets/sheet1.xml'] creator openpyxl
+T010 zip sip_holdings.xlsx ['docProps/app.xml', 'docProps/core.xml', 'xl/theme/theme1.xml', 'xl/worksheets/sheet1.xml'] creator openpyxl
+T010 zip stock_holdings.xlsx ['docProps/app.xml', 'docProps/core.xml', 'xl/theme/theme1.xml', 'xl/worksheets/sheet1.xml'] creator openpyxl
+T010 generated oversized_10mb_plus_1.csv 10485761 308405
+T010 generated rows_1000.csv 30929 1001
+T010 generated rows_20000.csv 648929 20001
+T010 generated rows_20001.csv 648962 20002
+.Bad Request: /imports/
+T032 oversized_10mb_plus_1.csv 400 ><div><b>That file was not accepted</b>That file is 10.0 MB. The limit is 10 MB. Nothing was stored.</div></div>   <section class="card" aria-labelledby="up-h">   <h2 id="up-h">Upload a bank statement</h2>   <form method="post" en
+.Bad Request: /imports/
+T032 rows_20001.csv 400 ><div><b>That file was not accepted</b>That statement has more than 20,000 rows. The limit is 20,000. Nothing was stored.</div></div>   <section class="card" aria-labelledby="up-h">   <h2 id="up-h">Upload a bank statement</h2>   <
+.Bad Request: /imports/
+T032 wrong_type_fake.exe 400 ><div><b>That file was not accepted</b>That file type is not accepted. Upload a CSV or XLSX file. Nothing was stored.</div></div>   <section class="card" aria-labelledby="up-h">   <h2 id="up-h">Upload a bank statement</h2>   <form
+.Bad Request: /imports/
+T032 png_disguised_as_statement.csv 400 ><div><b>That file was not accepted</b>That file is not a text or spreadsheet file. Upload a CSV or XLSX file. Nothing was stored.</div></div>   <section class="card" aria-labelledby="up-h">   <h2 id="up-h">Upload a bank statement
+.Bad Request: /imports/
+T032 notes.txt 400 ><div><b>That file was not accepted</b>That file type is not accepted. Upload a CSV or XLSX file. Nothing was stored.</div></div>   <section class="card" aria-labelledby="up-h">   <h2 id="up-h">Upload a bank statement</h2>   <form
+.Bad Request: /imports/
+T032 empty.csv 400 ><div><b>That file was not accepted</b>That file is empty. Choose a statement with at least one row. Nothing was stored.</div></div>   <section class="card" aria-labelledby="up-h">   <h2 id="up-h">Upload a bank statement</h2>   <f
+.T032 rows_20000 -> 302 1
+T032 exactly 10MB passes check_upload
+T032 declared-size lie rejected
+.Bad Request: /imports/
+T032 ext 'a.EXE' 400
+.Bad Request: /imports/
+T032 ext 'a.xlsm' 400
+.Bad Request: /imports/
+T032 ext 'a.xls' 400
+.Bad Request: /imports/
+T032 ext 'a.xlsb' 400
+.Bad Request: /imports/
+T032 ext 'a' 400
+.Bad Request: /imports/
+T032 ext 'a.csv.exe' 400
+.Bad Request: /imports/
+T032 ext 'a.pdf' 400
+.Bad Request: /imports/
+T032 ext 'a.csv ' 400
+.Bad Request: /imports/
+T032 macro_vba.xlsx 4998 400 ><div><b>That file was not accepted</b>Spreadsheets with macros are not accepted. Save a plain .xlsx. Nothing was stored.</div></div>   <section class="card" aria-labelledby="up-h">   <h2 id="up-h">Up
+Bad Request: /imports/
+T032 macro_ct.xlsx 4897 400 ><div><b>That file was not accepted</b>Spreadsheets with macros are not accepted. Save a plain .xlsx. Nothing was stored.</div></div>   <section class="card" aria-labelledby="up-h">   <h2 id="up-h">Up
+Bad Request: /imports/
+T032 extlink.xlsx 5045 400 ><div><b>That file was not accepted</b>Spreadsheets with links to other files are not accepted. Nothing was stored.</div></div>   <section class="card" aria-labelledby="up-h">   <h2 id="up-h">Upload a
+Bad Request: /imports/
+T032 xlsm_named_xlsx.xlsx 5016 400 ><div><b>That file was not accepted</b>Spreadsheets with macros are not accepted. Save a plain .xlsx. Nothing was stored.</div></div>   <section class="card" aria-labelledby="up-h">   <h2 id="up-h">Up
+Bad Request: /imports/
+T032 notxlsx.xlsx 4882 400 ><div><b>That file was not accepted</b>That file is damaged or is not a real XLSX spreadsheet. Nothing was stored.</div></div>   <section class="card" aria-labelledby="up-h">   <h2 id="up-h">Upload a 
+Bad Request: /imports/
+T032 garbage.xlsx 404 400 ><div><b>That file was not accepted</b>That file is damaged or is not a real XLSX spreadsheet. Nothing was stored.</div></div>   <section class="card" aria-labelledby="up-h">   <h2 id="up-h">Upload a 
+Bad Request: /imports/
+T032 csv_named_xlsx.xlsx 49 400 ><div><b>That file was not accepted</b>The file contents do not match its .xlsx extension. Upload a CSV or XLSX file. Nothing was stored.</div></div>   <section class="card" aria-labelledby="up-h">   
+Bad Request: /imports/
+T032 xlsx_named_csv.csv 4850 400 ><div><b>That file was not accepted</b>The file contents do not match its .csv extension. Upload a CSV or XLSX file. Nothing was stored.</div></div>   <section class="card" aria-labelledby="up-h">   <
+Bad Request: /imports/
+T032 bomb_entry.xlsx 66149 400 ><div><b>That file was not accepted</b>That spreadsheet expands abnormally and was refused. Nothing was stored.</div></div>   <section class="card" aria-labelledby="up-h">   <h2 id="up-h">Upload a ban
+Bad Request: /imports/
+T032 bomb_many.xlsx 38564 400 ><div><b>That file was not accepted</b>That spreadsheet has an unusual structure and was refused. Nothing was stored.</div></div>   <section class="card" aria-labelledby="up-h">   <h2 id="up-h">Upload
+T032 total-expansion bomb rejected: That spreadsheet expands to too much data and was refused.
+.T033 bad_rows rows_ok [1, 3, 5] errors [(2, 'Date', 'Not a valid date (use dd/mm/yyyy)'), (4, 'Debit', 'Not a number'), (6, 'Debit/Credit', 'Both Debit and Credit are empty')]
+Date,Description,Debit,Credit,Balance
+01/10/2026,GOOD ROW ONE,100.00,,900.00
+31/02/2026,BAD DATE (no 31 Feb),50.00,,850.00
+03/10/2026,GOOD ROW TWO,,200.00,1050.00
+04/10/2026,BAD AMOUNT,abc,,1050.00
+05/10/2026,GOOD ROW THREE,25.00,,1025.00
+06/10/2026,BAD BOTH DEBIT AND CREDIT EMPTY,,,1025.00
+
+T033 unknown [] [(None, 'Foo', 'Column not recognised; it is ignored'), (None, 'Bar', 'Column not recognised; it is ignored'), (None, 'Baz', 'Column not recognised; it is ignored'), (None, 'Qux', 'Column not recognised; it is ignored'), (None, 'Date', 'Required column not found in the header row'), (None, 'Description', 'Required column not found in the header row'), (None, 'Debit', 'Required column not found in the header row'), (None, 'Credit', 'Required column not found in the header row')]
+T033 header_only.csv [] []
+T033 extra col 1 [(None, 'Foo', 'Column not recognised; it is ignored')]
+T033 edge ok [(3, '1234.50'), (10, '1.00')]
+T033 edge err [(1, 'Debit', 'Must not be negative'), (2, 'Debit', 'Not a number'), (4, 'Debit', 'Must be above zero'), (5, 'Debit', 'More than 2 decimal places'), (6, 'Debit', 'Too large'), (7, 'Debit', 'Not a number'), (8, 'Debit', 'Not a number'), (9, 'Date', 'Not a valid date (use dd/mm/yyyy)'), (11, 'Debit/Credit', 'Both Debit and Credit are filled; only one is allowed')]
+.T033 PERF 1000 csv full request 0.021 302 1000
+T033 PERF 1000 xlsx full request 0.107 302
+T033 PERF 20000 xlsx full request 0.905 302 392603
+T033 formula rows [{'row': 2, 'date': '2026-10-02', 'description': '', 'direction': 'out', 'amount': '5.00'}] [(1, 'Debit/Credit', 'Both Debit and Credit are empty'), (3, 'Debit/Credit', 'Both Debit and Credit are empty')]
+T033 DEFUSEDXML True
+Bad Request: /imports/
+T033 XXE 400 ><div><b>That file was not accepted</b>That spreadsheet could not be read. Save it again as .xlsx. Nothing was stored.</div></div>   <section class="card" aria-
+Bad Request: /imports/
+T033 entity decl 400
+.Using request.META.get('REMOTE_ADDR', None) fallback method to get client IP address
+AXES: Successful login by {username: "********************", ip_address: "********************", user_agent: "<unknown>", path_info: "<unknown>"}.
+AXES: Cleaned up 0 expired access attempts from database that were older than ***:34:23.987949+00:00
+Using settings.AXES_USERNAME_CALLABLE to get username
+AXES: Reset 0 access attempts from database.
+AXES: Deleted 0 failed login attempts by {username: "********************", ip_address: "********************", user_agent: "<unknown>", path_info: "<unknown>"} from database.
+Using request.META.get('REMOTE_ADDR', None) fallback method to get client IP address
+AXES: Successful login by {username: "********************", ip_address: "********************", user_agent: "<unknown>", path_info: "<unknown>"}.
+AXES: Cleaned up 0 expired access attempts from database that were older than ***:34:24.024142+00:00
+Using settings.AXES_USERNAME_CALLABLE to get username
+AXES: Reset 0 access attempts from database.
+AXES: Deleted 0 failed login attempts by {username: "********************", ip_address: "********************", user_agent: "<unknown>", path_info: "<unknown>"} from database.
+Not Found: /imports/313a9ee2-fb26-473b-bb00-33e7ce13cf17/confirm/
+T034 other user confirm 404
+Not Found: /imports/313a9ee2-fb26-473b-bb00-33e7ce13cf17/cancel/
+T034 other user cancel 404
+Method Not Allowed (GET): /imports/313a9ee2-fb26-473b-bb00-33e7ce13cf17/confirm/
+Using request.META.get('REMOTE_ADDR', None) fallback method to get client IP address
+AXES: Successful login by {username: "********************", ip_address: "********************", user_agent: "<unknown>", path_info: "<unknown>"}.
+AXES: Cleaned up 0 expired access attempts from database that were older than ***:34:24.054106+00:00
+Using settings.AXES_USERNAME_CALLABLE to get username
+AXES: Reset 0 access attempts from database.
+AXES: Deleted 0 failed login attempts by {username: "********************", ip_address: "********************", user_agent: "<unknown>", path_info: "<unknown>"} from database.
+Forbidden (CSRF cookie not set.): /imports/313a9ee2-fb26-473b-bb00-33e7ce13cf17/confirm/
+Internal Server Error: /imports/313a9ee2-fb26-473b-bb00-33e7ce13cf17/confirm/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/work/src/apps/core/guards.py", line 20, in wrapper
+    return view(request, *args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/django/views/decorators/http.py", line 64, in inner
+    return func(request, *args, **kwargs)
+  File "/work/src/apps/imports/views.py", line 72, in confirm
+    return _batch_action(
+        request, batch_id, confirm_batch, "Import confirmed. The original file has been deleted."
+    )
+  File "/work/src/apps/imports/views.py", line 59, in _batch_action
+    action(request.user, batch_id)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/src/apps/imports/services.py", line 86, in confirm_batch
+    batch.save(update_fields=["status", "committed_at", "storage_key"])
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1234, in _execute_mock_call
+    raise effect
+RuntimeError: boom
+T034 after forced failure: previewed True 1 files
+Internal Server Error: /imports/313a9ee2-fb26-473b-bb00-33e7ce13cf17/confirm/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/usr/local/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/work/src/apps/core/guards.py", line 20, in wrapper
+    return view(request, *args, **kwargs)
+  File "/usr/local/lib/python3.13/site-packages/django/views/decorators/http.py", line 64, in inner
+    return func(request, *args, **kwargs)
+  File "/work/src/apps/imports/views.py", line 72, in confirm
+    return _batch_action(
+        request, batch_id, confirm_batch, "Import confirmed. The original file has been deleted."
+    )
+  File "/work/src/apps/imports/views.py", line 59, in _batch_action
+    action(request.user, batch_id)
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/src/apps/imports/services.py", line 86, in confirm_batch
+    batch.save(update_fields=["status", "committed_at", "storage_key"])
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work/docs/qa/sprint3-screens/B/qa_probe_B.py", line 339, in save_then_fail
+    orig(self, *a, **k); raise RuntimeError("late boom")
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: late boom
+T034 after save-then-fail (transaction.atomic rollback): previewed 1 files
+T034 confirm: committed 3 3 files 0 key ''
+T034 second confirm shows: True
+T034 cancel: cancelled []  0
+T034 two uploads -> pending 1 files 1
+T034 log lines 24 []
+.
+=============================== warnings summary ===============================
+docs/qa/sprint3-screens/B/qa_probe_B.py: 18 warnings
+  /usr/local/lib/python3.13/site-packages/django/core/handlers/base.py:61: UserWarning: No directory at: /work/src/staticfiles/
+    mw_instance = middleware(adapted_handler)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+20 passed, 18 warnings in 4.42s
