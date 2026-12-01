@@ -40,6 +40,13 @@ def post_file(client, name, content=None):
     )
 
 
+def upload_then_index(client, name):
+    """Upload (lands on the mapping page since S4) and return the imports index page."""
+    r = post_file(client, name)
+    assert "Match your columns" in r.content.decode()
+    return client.get(reverse("imports:index"))
+
+
 def stored_files(media):
     folder = media / "imports"
     return sorted(folder.iterdir()) if folder.exists() else []
@@ -59,30 +66,44 @@ def test_page_shows_upload_form():
 
 def test_good_csv_is_staged_and_original_kept_until_confirm(media):
     client, user = make_client()
-    r = post_file(client, "bank_statement.csv")
+    r = upload_then_index(client, "bank_statement.csv")
     assert r.status_code == 200
     batch = ImportBatch.objects.for_user(user).get()
     assert (batch.status, batch.row_count, batch.error_count) == ("previewed", 10, 0)
     assert len(stored_files(media)) == 1
-    assert "Confirm import" in r.content.decode()
+    assert "Review and confirm" in r.content.decode()
 
 
 def test_bad_rows_file_shows_row_and_column_error_list():
     client, user = make_client()
-    html = post_file(client, "bank_bad_rows.csv").content.decode()
+    html = upload_then_index(client, "bank_bad_rows.csv").content.decode()
     batch = ImportBatch.objects.for_user(user).get()
     assert (batch.row_count, batch.error_count) == (3, 3)
     assert "Date" in html and "Not a valid date" in html and "Not a number" in html
     assert "Both Debit and Credit are empty" in html
 
 
-def test_unknown_columns_show_errors_and_store_nothing(media):
+def test_unknown_columns_reach_the_mapping_screen_with_a_zero_row_batch(media):
+    """CEO decision S4: no recognisable headers -> stage a zero-row batch, user maps columns."""
     client, user = make_client()
     r = post_file(client, "bank_unknown_columns.csv")
     html = r.content.decode()
-    assert "No usable rows found" in html and "Foo" in html and "Required column not found" in html
-    assert not ImportBatch.objects.for_user(user).exists()
-    assert stored_files(media) == []
+    assert r.redirect_chain and "/mapping/" in r.redirect_chain[-1][0]
+    assert "Match your columns" in html and "Foo" in html and "Qux" in html
+    batch = ImportBatch.objects.for_user(user).get()
+    assert (batch.status, batch.row_count) == ("previewed", 0)
+    assert len(stored_files(media)) == 1
+    # Nothing can be confirmed from a zero-row batch.
+    client.post(reverse("imports:confirm", args=[batch.id]), {"acknowledge_skip": "on"})
+    batch.refresh_from_db()
+    assert batch.status == "previewed"
+
+
+def test_header_only_file_still_stores_nothing(media):
+    client, user = make_client()
+    r = post_file(client, "header_only.csv")
+    assert "No usable rows found" in r.content.decode()
+    assert not ImportBatch.objects.for_user(user).exists() and stored_files(media) == []
 
 
 @pytest.mark.parametrize(
@@ -131,24 +152,28 @@ def test_confirm_commits_batch_only_and_deletes_original(media):
     assert "original file has been deleted" in r.content.decode()
 
 
-def test_confirm_writes_only_to_the_import_batch_table():
-    """Owner decision 2026-12-01: no ledger or expense writes. Only import_batch is written."""
-    import inspect
-
-    from apps.imports import services
-
-    assert "apps.ledger" not in inspect.getsource(services)
-    client, user = make_client()
-    post_file(client, "bank_statement.csv")
-    batch = ImportBatch.objects.for_user(user).get()
+def test_confirm_writes_only_the_batch_and_its_own_ledger_rows():
+    """S4 (T-039) supersedes the Sprint 3 rule: confirm now writes ledger rows. The writes must be
+    confined to the batch table, the ledger Transaction table and the user's default categories;
+    nothing touches any other table, and every ledger row links back to this batch."""
     from django.db import connection
     from django.test.utils import CaptureQueriesContext
 
+    from apps.ledger.models import Transaction
+
+    client, user = make_client()
+    post_file(client, "bank_statement.csv")
+    batch = ImportBatch.objects.for_user(user).get()
     with CaptureQueriesContext(connection) as ctx:
         confirm_batch(user, batch.id)
     verbs = ("INSERT", "UPDATE", "DELETE")
     writes = [q["sql"] for q in ctx.captured_queries if q["sql"].lstrip()[:6] in verbs]
-    assert writes and all("imports_importbatch" in w for w in writes)
+    allowed = ("imports_importbatch", "ledger_transaction", "ledger_category")
+    assert writes and all(any(t in w for t in allowed) for w in writes), writes
+    assert any("ledger_transaction" in w for w in writes)
+    txns = Transaction.objects.for_user(user)
+    assert txns.count() == 10 and all(t.import_batch_id == batch.id for t in txns)
+    assert all(t.source == "import" for t in txns)
 
 
 def test_confirm_is_all_or_nothing(media, monkeypatch):
@@ -210,7 +235,7 @@ def test_other_users_batch_is_404_and_untouched(media):
         assert b_client.post(reverse(f"imports:{action}", args=[batch.id])).status_code == 404
     batch.refresh_from_db()
     assert batch.status == "previewed" and len(stored_files(media)) == 1
-    assert "Confirm import" not in b_client.get(reverse("imports:index")).content.decode()
+    assert "Review and confirm" not in b_client.get(reverse("imports:index")).content.decode()
 
 
 def test_confirm_requires_post():

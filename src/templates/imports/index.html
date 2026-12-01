@@ -34,7 +34,7 @@
   <p><b class="num">{{ batch.row_count }}</b> row{{ batch.row_count|pluralize }} can be imported{% if batch.error_count %}; <b class="num">{{ batch.error_count }}</b> problem{{ batch.error_count|pluralize }} found below{% endif %}. Confirming keeps the {{ batch.row_count }} good row{{ batch.row_count|pluralize }} on this import and deletes your original file. Rows with problems are skipped.</p>
   {% if batch.row_errors %}{% include "imports/_errors.html" with error_list=batch.row_errors error_count=batch.error_count %}{% endif %}
   <div class="btn-row" style="margin-top:16px">
-    <form method="post" action="{% url 'imports:confirm' batch.id %}">{% csrf_token %}<button class="btn" type="submit">Confirm import</button></form>
+    <a class="btn" href="{% url 'imports:preview' batch.id %}">Review and confirm</a>
     <form method="post" action="{% url 'imports:cancel' batch.id %}">{% csrf_token %}<button class="btn secondary" type="submit">Cancel and delete file</button></form>
   </div>
 </section>

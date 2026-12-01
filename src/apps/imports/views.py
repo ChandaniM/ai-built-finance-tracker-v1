@@ -12,11 +12,11 @@ from django.views.decorators.http import require_POST
 
 from apps.core.guards import consent_required
 
-from . import views_mapping, views_pdf
+from . import views_bank, views_mapping, views_pdf
 from .models import ImportBatch
 from .parser import MAX_ERRORS_KEPT, parse_statement
 from .safety import UploadRejected, check_upload
-from .services import BatchStateError, cancel_batch, confirm_batch, stage_batch
+from .services import BatchStateError, cancel_batch, stage_batch
 
 
 def _context(request: HttpRequest, **extra) -> dict:
@@ -50,9 +50,11 @@ def index(request: HttpRequest) -> HttpResponse:
         if views_pdf.READY and (upload.name or "").lower().endswith(".pdf"):
             return redirect("imports:pdf")  # Track B hook (T-038)
         return render(request, "imports/index.html", _context(request, reject=str(exc)), status=400)
-    if not result.rows:
+    headers_unknown = any(e.reason.startswith("Required column not found") for e in result.errors)
+    if not result.rows and not (headers_unknown and views_mapping.READY):
         # Parsed, but nothing usable: show the error list, keep nothing.
         return render(request, "imports/index.html", _context(request, empty_result=result))
+    # Unrecognised headers: stage a zero-row batch so the user can map the columns (CEO, S4).
     batch = stage_batch(request.user, checked, result)
     if views_mapping.READY:  # Track A hook (T-035): upload goes to the mapping screen
         return redirect("imports:mapping", batch_id=batch.pk)
@@ -74,9 +76,9 @@ def _batch_action(request: HttpRequest, batch_id, action, done: str) -> HttpResp
 @consent_required
 @require_POST
 def confirm(request: HttpRequest, batch_id) -> HttpResponse:
-    return _batch_action(
-        request, batch_id, confirm_batch, "Import confirmed. The original file has been deleted."
-    )
+    """Old Sprint 3 route. It must not bypass the acknowledgement rule (CEO, S4), so it runs the
+    same view as `imports:bank_confirm`."""
+    return views_bank.bank_confirm(request, batch_id)
 
 
 @consent_required

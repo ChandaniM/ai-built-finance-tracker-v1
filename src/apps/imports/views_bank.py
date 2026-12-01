@@ -1,9 +1,9 @@
 """Bank import confirm (T-039). OWNER: Track B.
 
 POST only. Commit logic lives in bank_commit.py and runs inside services.confirm_batch's single
-transaction. Owner rule (2026-12-01): a batch that has problem rows is confirmed only when the
-user ticks the acknowledgement ("acknowledge_skip") that those rows will be skipped. The choice
-UI is in the preview (Track A, T-036); the rule is enforced here on the server."""
+transaction. Owner rule (2026-12-01): a batch with rows that would be skipped is confirmed only
+when the user ticks the acknowledgement ("acknowledge_skip") that those rows will be skipped.
+The choice UI is in the preview (Track A, T-036); the rule is enforced here on the server."""
 
 from django.contrib import messages
 from django.http import Http404, HttpRequest, HttpResponse
@@ -12,6 +12,7 @@ from django.views.decorators.http import require_POST
 
 from apps.core.guards import consent_required
 
+from . import preview
 from .models import ImportBatch
 from .services import BatchStateError, confirm_batch
 
@@ -25,18 +26,16 @@ def bank_confirm(request: HttpRequest, batch_id) -> HttpResponse:
         batch = ImportBatch.objects.for_user(request.user).get(pk=batch_id)
     except (ImportBatch.DoesNotExist, ValueError, TypeError) as exc:
         raise Http404 from exc
-    if (
-        batch.status == ImportBatch.PREVIEWED
-        and batch.error_count
-        and not request.POST.get(ACK_FIELD)
-    ):
+    # One rule with the preview screen: acknowledgement iff rows would be skipped. Counted in ROWS.
+    skipped = preview.skipped_rows(batch) if batch.status == ImportBatch.PREVIEWED else 0
+    if skipped and not request.POST.get(ACK_FIELD):
         messages.warning(
             request,
-            f"{batch.error_count} problem{'s' if batch.error_count != 1 else ''} found. "
+            f"{skipped} row{'s' if skipped != 1 else ''} would be skipped. "
             "Tick the box to import the good rows and skip the rest, "
             "or fix the file and upload it again. Nothing was imported.",
         )
-        return redirect("imports:index")
+        return redirect("imports:preview", batch_id=batch.pk)
     try:
         done = confirm_batch(request.user, batch_id)
     except ImportBatch.DoesNotExist as exc:
@@ -44,9 +43,8 @@ def bank_confirm(request: HttpRequest, batch_id) -> HttpResponse:
     except BatchStateError as exc:
         messages.warning(request, str(exc))
         return redirect("imports:index")
-    skipped = done.error_count
     text = f"Imported {done.row_count} row{'s' if done.row_count != 1 else ''}."
     if skipped:
-        text += f" Skipped {skipped} problem{'s' if skipped != 1 else ''}."
+        text += f" Skipped {skipped} row{'s' if skipped != 1 else ''}."
     messages.success(request, text + " The original file has been deleted.")
     return redirect("imports:index")

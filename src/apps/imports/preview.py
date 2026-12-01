@@ -90,9 +90,8 @@ def build(batch: ImportBatch, show: str = SHOW_ALL, page: int | str = 1) -> dict
         "read_count": ready + skipped,
         "ready": ready,
         "skipped": skipped,
-        # Track B's confirm view requires the acknowledgement whenever the batch has ANY problem
-        # (error_count > 0), including a header-only "column not recognised" note. Match it.
-        "needs_ack": batch.error_count > 0,
+        # One rule with bank_confirm (CEO, S4): acknowledgement iff rows would be skipped.
+        "needs_ack": skipped > 0,
         "rows": [_to_row(r) for r in page_obj.object_list],
         "page_obj": page_obj,
         "row_problems": row_problems(batch),

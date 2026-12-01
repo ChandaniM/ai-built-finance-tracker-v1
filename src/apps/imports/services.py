@@ -2,8 +2,9 @@
 
 Staging keeps the original file under MEDIA_ROOT/imports/<random key> (private, no web path)
 so the column-mapping screen (S4) can re-read it. Confirm and cancel both delete it.
-Confirm writes ONLY to the import batch record: no ledger or expense rows (Owner decision,
-2026-12-01). Nothing here logs file names, contents or amounts; log lines carry batch ids only.
+Confirm flips the batch and, via bank_commit (T-039, Sprint 4), writes the good rows to the
+ledger in the same transaction (supersedes the Sprint 3 "batch record only" rule).
+Nothing here logs file names, contents or amounts; log lines carry batch ids only.
 """
 
 from __future__ import annotations

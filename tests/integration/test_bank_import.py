@@ -201,7 +201,7 @@ def test_confirm_with_errors_needs_acknowledgement(media):
 
     r = client.post(confirm_url(batch), {"acknowledge_skip": "on"}, follow=True)
     assert Transaction.objects.for_user(user).count() == 3  # only the good rows
-    assert "Skipped 3 problems" in r.content.decode()
+    assert "Skipped 3 rows" in r.content.decode()  # ROWS, via preview.skipped_rows
     assert not file_path(key).exists()
 
 

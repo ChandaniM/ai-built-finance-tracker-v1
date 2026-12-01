@@ -74,14 +74,17 @@ def test_confirm_with_errors_needs_acknowledgement_and_offers_fix():
     assert "abc" not in html.split("Rows and columns we could not read")[1]  # no cell echo
 
 
-def test_unknown_column_only_still_asks_for_acknowledgement():
-    # B's bank_confirm demands the tick for any problem, so the form must offer it.
+def test_unknown_column_only_needs_no_acknowledgement_on_either_side():
+    # Rule (CEO, S4): acknowledgement iff rows would be skipped. An ignored column skips no row.
     client, _ = make_client()
     data = b"Date,Description,Debit,Credit,Mystery\n01/10/2026,A,10.00,,zzz\n"
     batch, url = staged(client, "x.csv", data)
     html = client.get(url).content.decode()
-    assert p.skipped_rows(batch) == 0 and 'name="acknowledge_skip"' in html
-    assert "unrecognised columns will be ignored" in html and ", skip" not in html
+    assert batch.error_count > 0 and p.skipped_rows(batch) == 0
+    assert 'name="acknowledge_skip"' not in html and ", skip" not in html
+    client.post(reverse("imports:bank_confirm", args=[batch.pk]))  # no tick needed
+    batch.refresh_from_db()
+    assert batch.status == ImportBatch.COMMITTED
 
 
 def test_confirm_form_round_trip_with_acknowledgement():

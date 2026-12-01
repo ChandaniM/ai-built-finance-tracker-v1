@@ -5,9 +5,9 @@ from decimal import Decimal
 import pytest
 from django.contrib.auth import get_user_model
 
-from apps.imports import bank_commit, tags
+from apps.imports import bank_commit, masking, tags
 from apps.imports.models import ImportBatch
-from apps.ledger.models import Transaction
+from apps.ledger.models import Category, Transaction
 
 pytestmark = pytest.mark.django_db
 
@@ -76,9 +76,28 @@ def test_only_last_four_digits_of_long_numbers_are_kept(user):
     assert t.account_last4 == ""  # no account column is parsed; nothing is guessed
 
 
-def test_masking_helper():
-    assert bank_commit.mask_digits("A/C 1234567890") == "A/C XXXXXX7890"
-    assert bank_commit.mask_digits("XXXXXX1234 and 99") == "XXXXXX1234 and 99"
+def test_there_is_one_masking_function():
+    assert not hasattr(bank_commit, "mask_digits")  # B's duplicate was removed (CEO, S4)
+    assert bank_commit.mask_account_numbers is masking.mask_account_numbers
+    assert masking.mask_account_numbers("A/C 1234567890") == "A/C XXXXXX7890"
+    assert masking.mask_account_numbers("XXXXXX1234 and 99") == "XXXXXX1234 and 99"
+
+
+def test_debits_get_other_category_credits_and_tagged_rows_get_none(user):
+    batch = make_batch(
+        user,
+        [
+            row(1, "out", "4.00"),
+            row(2, "in", "9.00"),
+            row(3, "out", "5.00", tag=tags.TRANSFER),
+            row(4, "out", "6.00", tag=tags.INVESTMENT),
+        ],
+    )
+    bank_commit.on_commit(batch)
+    out, inc, transfer, invest = only(user)
+    assert out.category is not None and out.category.name == "Other"
+    assert inc.category is None and transfer.category is None and invest.category is None
+    assert Category.objects.for_user(user).filter(name="Other").count() == 1
 
 
 def test_identical_rows_get_distinct_hashes_and_stable_values(user):
