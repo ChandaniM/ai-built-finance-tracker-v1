@@ -51,6 +51,7 @@ MIDDLEWARE = [
     "whitenoise.middleware.WhiteNoiseMiddleware",  # serves static files under gunicorn
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.middleware.common.CommonMiddleware",
+    "apps.core.middleware.UploadSizeLimitMiddleware",  # before CSRF, which reads the body
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "apps.accounts.middleware.IdleTimeoutMiddleware",  # 30-min inactivity (T-018)
@@ -126,6 +127,12 @@ STORAGES = {
 # is the `media` volume; locally it is the git-ignored <repo>/media/.
 MEDIA_ROOT = Path(os.environ.get("MEDIA_ROOT") or (BASE_DIR.parent / "media"))
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024  # FR-4 / FR-24: 10 MB
+# Request-size bounds (decisions.md 2026-12-01). The middleware rejects an upload POST whose
+# Content-Length exceeds MAX_UPLOAD_BYTES + form overhead with a 413, before the body is read.
+UPLOAD_FORM_OVERHEAD_BYTES = 512 * 1024
+UPLOAD_LIMITED_PATHS = ("/imports/", "/onboarding/step-1/")
+DATA_UPLOAD_MAX_MEMORY_SIZE = 1024 * 1024  # non-file form data: 1 MB
+FILE_UPLOAD_MAX_MEMORY_SIZE = 2 * 1024 * 1024  # larger files spool to a temp file, not RAM
 
 EMAIL_HOST = os.environ.get("EMAIL_HOST", "localhost")
 EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "1025"))

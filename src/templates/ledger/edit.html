@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% load static %}
 {% block title %}Edit expense - Finance Tracker{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'ledger/ledger.css' %}">{% endblock %}
 {% block content %}
-<link rel="stylesheet" href="{% static 'ledger/ledger.css' %}">
 <div class="narrow-card">
 <div class="page-head"><div><h1>Edit expense</h1><p>Change any detail, then save.</p></div></div>
 {% include "ledger/_errors.html" %}

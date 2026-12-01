@@ -35,18 +35,42 @@ def test_every_sidebar_and_tabbar_link_resolves_to_200_and_none_is_hash(client, 
         assert client.get(href).status_code == 200, href
 
 
-@pytest.mark.parametrize("key", SECTIONS)
-def test_section_page_is_active_and_says_it_arrives_later(client, user, key):
-    complete_onboarding(user)
-    html = client.get(f"/{key}/").content.decode()
+PLACEHOLDER = ("investments", "account")
+REAL = {
+    "expenses": ['class="monthnav"', "Cash and manual spending you entered"],  # expense list
+    "imports": ['type="file"', 'name="statement"', "Check file"],  # upload page
+}
+
+
+def assert_active(html, key):
     assert f"<h1>{SECTIONS[key]}</h1>" in html
-    assert "arrives in a later update" in html
-    assert 'aria-current="page"' in html
+    assert html.count('aria-current="page"') >= 1
     side = re.search(r"<aside.*?</aside>", html, re.S).group(0)
     current = re.search(r'<a href="[^"]*" title="([^"]+)" aria-current="page"', side)
     assert current and current.group(1) == SECTIONS[key]
+
+
+@pytest.mark.parametrize("key", PLACEHOLDER)
+def test_section_page_is_active_and_says_it_arrives_later(client, user, key):
+    complete_onboarding(user)
+    html = client.get(f"/{key}/").content.decode()
+    assert_active(html, key)
+    assert "arrives in a later update" in html
     main = re.search(r"<main.*?</main>", html, re.S).group(0)
     assert not re.search(r"\d", re.sub(r"<[^>]+>", " ", main))  # no invented dates or figures
+
+
+@pytest.mark.parametrize("key", REAL)
+def test_real_section_page_is_active_and_is_not_the_placeholder(client, user, key):
+    complete_onboarding(user)
+    r = client.get(f"/{key}/")
+    assert r.status_code == 200
+    html = r.content.decode()
+    assert_active(html, key)
+    assert "arrives in a later update" not in html
+    assert "Nothing is missing on your side" not in html
+    for marker in REAL[key]:
+        assert marker in html, marker
 
 
 @pytest.mark.parametrize("key", SECTIONS)

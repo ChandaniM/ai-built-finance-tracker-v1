@@ -246,7 +246,10 @@ def test_exe_rejected_with_reason_and_nothing_stored(client, media):
 def test_25mb_file_rejected_and_nothing_stored(client, media):
     r = post(client, slip=upload("big.pdf", pdf_bytes(25 * MB)))
     html = r.content.decode()
-    assert r.status_code == 400 and "That file is 25.0 MB. The limit is 10 MB." in html
+    # Since the request-size middleware (2026-12-01) a 25 MB request gets the friendly 413 page
+    # before the body is read; the in-view 25.0 MB message still covers files between 10 MB and
+    # the bound (see test_upload_size_limit.py).
+    assert r.status_code == 413 and "That file is too large" in html and "10 MB" in html
     assert counts() == (0, 0) and files_on_disk(media) == []
 
 

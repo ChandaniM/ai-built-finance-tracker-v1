@@ -1,0 +1,18 @@
+{% load static %}<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>File too large - Finance Tracker</title>
+  <link rel="stylesheet" href="{% static 'css/fonts.css' %}">
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+</head>
+<body>
+<main id="main" style="max-width:36rem;margin:48px auto;padding:0 16px">
+  <h1>That file is too large</h1>
+  <p>Files can be at most {{ max_mb }} MB. Nothing was saved. Please choose a smaller file and try again.</p>
+  <p><a class="btn secondary" href="javascript:history.back()">Go back</a> <a class="btn secondary" href="/">Back to dashboard</a></p>
+</main>
+</body>
+</html>
