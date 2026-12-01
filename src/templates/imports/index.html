@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Imports - Finance Tracker{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Imports</h1><p>Upload a bank statement as CSV or XLSX. We check it and list any rows or columns we cannot read. Nothing is added to your expenses yet.</p></div></div>
+
+{% if reject %}
+<div class="callout err-c" role="alert" id="reject"><div><b>That file was not accepted</b>{{ reject }} Nothing was stored.</div></div>
+{% endif %}
+
+<section class="card" aria-labelledby="up-h">
+  <h2 id="up-h">Upload a bank statement</h2>
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    <div class="field">
+      <label for="statement">Statement file</label>
+      <div class="hint" id="statement-h">CSV or XLSX, up to {{ max_mb }} MB and {{ max_rows }} rows. Columns: Date, Description, Debit, Credit.</div>
+      <input type="file" id="statement" name="statement" accept=".csv,.xlsx" aria-describedby="statement-h">
+    </div>
+    <div class="btn-row"><button class="btn" type="submit">Check file</button></div>
+  </form>
+</section>
+
+{% if empty_result %}
+<section class="card" aria-labelledby="empty-h" style="margin-top:16px">
+  <h2 id="empty-h">No usable rows found</h2>
+  <p>We read the file but found no row we could import. Nothing was stored. You can fix the file and upload it again.</p>
+  {% include "imports/_errors.html" with error_list=empty_result.errors error_count=empty_result.error_count %}
+</section>
+{% endif %}
+
+{% if batch %}
+<section class="card" aria-labelledby="batch-h" style="margin-top:16px">
+  <h2 id="batch-h">Waiting for your confirmation</h2>
+  <p><b class="num">{{ batch.row_count }}</b> row{{ batch.row_count|pluralize }} can be imported{% if batch.error_count %}; <b class="num">{{ batch.error_count }}</b> problem{{ batch.error_count|pluralize }} found below{% endif %}. Confirming keeps the {{ batch.row_count }} good row{{ batch.row_count|pluralize }} on this import and deletes your original file. Rows with problems are skipped.</p>
+  {% if batch.row_errors %}{% include "imports/_errors.html" with error_list=batch.row_errors error_count=batch.error_count %}{% endif %}
+  <div class="btn-row" style="margin-top:16px">
+    <form method="post" action="{% url 'imports:confirm' batch.id %}">{% csrf_token %}<button class="btn" type="submit">Confirm import</button></form>
+    <form method="post" action="{% url 'imports:cancel' batch.id %}">{% csrf_token %}<button class="btn secondary" type="submit">Cancel and delete file</button></form>
+  </div>
+</section>
+{% endif %}
+
+{% if recent %}
+<section class="card" aria-labelledby="recent-h" style="margin-top:16px">
+  <h2 id="recent-h">Confirmed imports</h2>
+  <ul>{% for b in recent %}<li>{{ b.committed_at|date:"j M Y, H:i" }}: {{ b.row_count }} row{{ b.row_count|pluralize }} ({{ b.get_kind_display }})</li>{% endfor %}</ul>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,6 +1,82 @@
-"""Import views (Track B). Track B replaces `index` in T-033; no other file outside this app."""
+"""Import views (Track B). T-033 minimal upload page, T-034 confirm and cancel.
 
-from apps.core.views import make_section
+Minimal on purpose (Owner, 2026-12-01): one upload form and the row/column error list. No column
+mapping and no row preview yet; those arrive in Sprint 4 (T-035, T-036).
+"""
 
-# PLACEHOLDER (T-115): labelled "arrives in a later update" page, until T-033 builds the upload.
-index = make_section("imports")
+from django.conf import settings
+from django.contrib import messages
+from django.http import Http404, HttpRequest, HttpResponse
+from django.shortcuts import redirect, render
+from django.views.decorators.http import require_POST
+
+from apps.core.guards import consent_required
+
+from .models import ImportBatch
+from .parser import MAX_ERRORS_KEPT, parse_statement
+from .safety import UploadRejected, check_upload
+from .services import BatchStateError, cancel_batch, confirm_batch, stage_batch
+
+
+def _context(request: HttpRequest, **extra) -> dict:
+    user = request.user
+    pending = ImportBatch.objects.for_user(user).filter(status=ImportBatch.PREVIEWED).first()
+    recent = ImportBatch.objects.for_user(user).filter(status=ImportBatch.COMMITTED)[:5]
+    return {
+        "active": "imports",
+        "batch": pending,
+        "recent": recent,
+        "max_mb": settings.IMPORTS["MAX_FILE_BYTES"] // (1024 * 1024),
+        "max_rows": settings.IMPORTS["MAX_ROWS"],
+        "errors_cap": MAX_ERRORS_KEPT,
+        **extra,
+    }
+
+
+@consent_required
+def index(request: HttpRequest) -> HttpResponse:
+    if request.method != "POST":
+        return render(request, "imports/index.html", _context(request))
+
+    upload = request.FILES.get("statement")
+    if upload is None:
+        reason = "Choose a CSV or XLSX statement first."
+        return render(request, "imports/index.html", _context(request, reject=reason), status=400)
+    try:
+        checked = check_upload(upload)
+        result = parse_statement(checked)
+    except UploadRejected as exc:  # nothing has been stored at this point
+        return render(request, "imports/index.html", _context(request, reject=str(exc)), status=400)
+    if not result.rows:
+        # Parsed, but nothing usable: show the error list, keep nothing.
+        return render(request, "imports/index.html", _context(request, empty_result=result))
+    stage_batch(request.user, checked, result)
+    return redirect("imports:index")
+
+
+def _batch_action(request: HttpRequest, batch_id, action, done: str) -> HttpResponse:
+    try:
+        action(request.user, batch_id)
+    except ImportBatch.DoesNotExist as exc:
+        raise Http404 from exc
+    except BatchStateError as exc:
+        messages.warning(request, str(exc))
+    else:
+        messages.success(request, done)
+    return redirect("imports:index")
+
+
+@consent_required
+@require_POST
+def confirm(request: HttpRequest, batch_id) -> HttpResponse:
+    return _batch_action(
+        request, batch_id, confirm_batch, "Import confirmed. The original file has been deleted."
+    )
+
+
+@consent_required
+@require_POST
+def cancel(request: HttpRequest, batch_id) -> HttpResponse:
+    return _batch_action(
+        request, batch_id, cancel_batch, "Import cancelled. The file has been deleted."
+    )
