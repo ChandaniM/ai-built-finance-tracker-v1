@@ -6,3 +6,6 @@ class PrivacyConfig(AppConfig):
 
     def ready(self) -> None:
         from . import signals  # noqa: F401  (connects the consent and login audit receivers)
+        from .deletion import register_core
+
+        register_core()

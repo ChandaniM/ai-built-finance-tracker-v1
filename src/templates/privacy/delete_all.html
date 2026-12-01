@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Delete everything - Finance Tracker{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'privacy/privacy.css' %}">{% endblock %}
+{% block content %}
+<div class="card confirm-card">
+  {% include "privacy/_delete_form.html" with heading_id="dlg-h" as_dialog=False %}
+</div>
+{% endblock %}

@@ -30,7 +30,7 @@ def seed_user(email: str = "seed@example.com", *, with_staged_file: bool = True)
     cat = Category.objects.create(user=user, name="Food", is_default=True)
     for i in range(3):
         Transaction.objects.create(
-            user=user, category=cat, txn_date="2026-11-0%d" % (i + 1), amount=Decimal("100")
+            user=user, category=cat, txn_date=f"2026-11-0{i + 1}", amount=Decimal("100")
         )
     store_slip(user, SimpleUploadedFile("s.pdf", pdf_bytes()), "application/pdf")
     if with_staged_file:

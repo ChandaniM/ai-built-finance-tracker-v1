@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Support view - Finance Tracker{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Support view: user #{{ subject.pk }}</h1>
+  <p class="muted small">This view is logged. It shows counts only, never amounts, names or files.</p>
+  <dl class="kv">{% for label, n in counts %}<dt>{{ label }}</dt><dd class="num">{{ n }}</dd>{% endfor %}</dl>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% load static %}{# Danger zone on the Account page. The link works without JS (goes to the confirm page); delete.js upgrades it to the approved dialog (screen 24). #}
+<section class="card danger-zone" aria-labelledby="dz-h">
+  <h2 id="dz-h">Delete all my data</h2>
+  <p class="muted">Removes your account, salary slip, expenses, transactions and holdings. This can't be undone. Copies in encrypted backups are removed within 14 days.</p>
+  <a class="btn danger-o" href="{% url 'privacy:delete_all' %}" data-open-delete>Delete everything&hellip;</a>
+</section>
+<dialog id="dlg" class="confirm-dialog" aria-labelledby="dlg-h">
+  {% include "privacy/_delete_form.html" with heading_id="dlg-h" as_dialog=True %}
+</dialog>
+<script src="{% static 'privacy/delete.js' %}" defer></script>

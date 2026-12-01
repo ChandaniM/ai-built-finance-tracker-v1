@@ -8,5 +8,6 @@
     <a class="btn" href="{% url 'profiles:consent' %}">Go back</a>
     <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn secondary" type="submit">Sign out</button></form>
   </div>
+  <p class="small muted" style="margin-top:16px">Prefer not to keep this account? <a href="{% url 'privacy:delete_all' %}">Delete this account</a></p>
 </div>
 {% endblock %}
