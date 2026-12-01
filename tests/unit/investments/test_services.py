@@ -96,6 +96,42 @@ def test_totals_are_per_user(asha):
     assert services.total_pl(other).current == D("1.00")
 
 
+def snap(user, when, invested, current, name="A"):
+    return services.upsert_holding(
+        user,
+        as_of_date=when,
+        asset_type="mutual_fund",
+        name_or_symbol=name,
+        units_or_qty=D("1"),
+        invested_amount=D(invested),
+        current_value=D(current),
+    )
+
+
+def test_reimport_later_date_replaces_and_totals_use_current_row(asha):
+    assert snap(asha, date(2026, 11, 1), "10000", "11500") == "created"
+    assert snap(asha, date(2026, 12, 1), "10000", "9000") == "replaced"
+    assert Holding.objects.for_user(asha).count() == 1
+    t = services.total_pl(asha)
+    assert (t.current, t.pl, t.pct) == (D("9000.00"), D("-1000.00"), D("-10.00"))
+    assert len(services.holdings_with_pl(asha)) == 1
+
+
+def test_older_import_does_not_overwrite_newer(asha):
+    snap(asha, date(2026, 12, 1), "10000", "9000")
+    assert snap(asha, date(2026, 11, 1), "10000", "11500") == "skipped"
+    h = Holding.objects.for_user(asha).get()
+    assert (h.current_value, h.as_of_date) == (D("9000.00"), date(2026, 12, 1))
+
+
+def test_same_name_for_other_user_or_type_is_separate(asha):
+    other = User.objects.create_user("ravi@example.com", "correct horse battery staple")
+    snap(asha, date(2026, 12, 1), "1", "2")
+    snap(other, date(2026, 12, 1), "1", "2")
+    add(asha, "stock", "A", "1", "2")
+    assert Holding.objects.for_user(asha).count() == 2
+
+
 def test_unscoped_query_refused(asha):
     with pytest.raises(UnscopedQueryError):
         Holding.objects.all()

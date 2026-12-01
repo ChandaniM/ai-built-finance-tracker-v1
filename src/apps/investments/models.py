@@ -30,6 +30,12 @@ class Holding(models.Model):
 
     class Meta:
         ordering = ["asset_type", "name_or_symbol"]
+        # Snapshots: one current row per holding (decisions.md); re-import replaces it.
+        constraints = [
+            models.UniqueConstraint(
+                fields=["user", "asset_type", "name_or_symbol"], name="uniq_holding_per_user"
+            )
+        ]
 
     def __str__(self) -> str:
         return f"{self.asset_type}:{self.name_or_symbol}"
