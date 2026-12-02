@@ -20,6 +20,7 @@ ALIASES: dict[str, set[str]] = {
     "buy": {"buy price", "avg buy price", "average price", "avg cost", "purchase price"},
     "price": {"current price", "ltp", "market price", "last price", "price"},
     "value": {"current value", "market value", "present value"},
+    "as_of": parsing.AS_OF_ALIASES,  # optional
 }
 LABELS = {
     "symbol": "Symbol",
@@ -73,11 +74,12 @@ def _parse_row(n: int, cells: list, index: dict[str, int], result: ParseResult) 
     if now is None:
         result.add_error(n, LABELS[column], problem)
         ok = False
-    if not ok:
+    date_ok, as_of = parsing.read_as_of(n, cells, index, result)
+    if not (ok and date_ok):
         return None
     invested = (qty * buy).quantize(_TWO, rounding=ROUND_HALF_UP)
     current = (qty * now).quantize(_TWO, rounding=ROUND_HALF_UP) if column == "price" else now
-    return {
+    row = {
         "row": n,
         "asset_type": "stock",
         "name": symbol,
@@ -85,6 +87,9 @@ def _parse_row(n: int, cells: list, index: dict[str, int], result: ParseResult) 
         "invested": str(invested),
         "current": str(current),
     }
+    if as_of:
+        row["as_of"] = as_of
+    return row
 
 
 def _need(cell: object, convert):

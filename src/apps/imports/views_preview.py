@@ -28,6 +28,8 @@ def preview(request: HttpRequest, batch_id) -> HttpResponse:
     if batch.status != ImportBatch.PREVIEWED:
         messages.warning(request, "This import was already finished.")
         return redirect("imports:index")
+    if batch.kind != ImportBatch.BANK:  # SIP / stocks have their own review screen (T-044)
+        return redirect("imports:holdings_preview", batch_id=batch.pk)
     ctx = p.build(batch, request.GET.get("show", p.SHOW_ALL), request.GET.get("page", 1))
     return render(request, "imports/preview.html", ctx)
 

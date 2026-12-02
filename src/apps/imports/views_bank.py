@@ -26,6 +26,8 @@ def bank_confirm(request: HttpRequest, batch_id) -> HttpResponse:
         batch = ImportBatch.objects.for_user(request.user).get(pk=batch_id)
     except (ImportBatch.DoesNotExist, ValueError, TypeError) as exc:
         raise Http404 from exc
+    if batch.kind != ImportBatch.BANK:  # holdings batches confirm on their own screen (T-044)
+        return redirect("imports:holdings_preview", batch_id=batch.pk)
     # One rule with the preview screen: acknowledgement iff rows would be skipped. Counted in ROWS.
     skipped = preview.skipped_rows(batch) if batch.status == ImportBatch.PREVIEWED else 0
     if skipped and not request.POST.get(ACK_FIELD):

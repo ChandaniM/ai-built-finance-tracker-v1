@@ -108,10 +108,13 @@ def test_identical_rows_get_distinct_hashes_and_stable_values(user):
     assert bank_commit.build_rows(make_batch(user, rows))[0].dedupe_hash == h1
 
 
-def test_non_bank_batch_writes_nothing(user):
+def test_non_bank_batch_writes_no_ledger_rows(user):
+    """T-044: SIP and stock batches go to the holdings commit; the ledger is never touched.
+    A bank-shaped row has no holding fields, so the holdings commit refuses it."""
     batch = make_batch(user, [row(1, "in", "1.00")])
     batch.kind = ImportBatch.SIP
-    bank_commit.on_commit(batch)
+    with pytest.raises(ValueError):
+        bank_commit.on_commit(batch)
     assert only(user) == []
 
 

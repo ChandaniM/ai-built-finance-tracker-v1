@@ -16,6 +16,7 @@ from apps.imports.parser import (
     _read_csv,
     _read_xlsx,
     _to_amount,
+    _to_date,
 )
 from apps.imports.safety import CheckedUpload
 
@@ -81,6 +82,21 @@ def to_quantity(value: object) -> tuple[Decimal | None, str]:
     if qty > MAX_QTY:
         return None, "Too large"
     return qty.quantize(Decimal("0.0001")), ""
+
+
+AS_OF_ALIASES = {"as of date", "as of", "as on", "statement date", "valuation date", "date"}
+
+
+def read_as_of(n: int, cells: list, index: dict[str, int], result: ParseResult) -> tuple[bool, str]:
+    """Optional "as of" column (T-044). Returns (ok, iso date or ""). A blank cell or no column
+    gives (True, "") and the import screen asks for one date instead."""
+    if "as_of" not in index or _blank(cells[index["as_of"]]):
+        return True, ""
+    when = _to_date(cells[index["as_of"]])
+    if when is None:
+        result.add_error(n, "As of date", "Not a valid date (use dd/mm/yyyy)")
+        return False, ""
+    return True, when.isoformat()
 
 
 def to_name(value: object) -> str:

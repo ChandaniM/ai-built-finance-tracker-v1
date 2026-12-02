@@ -15,6 +15,8 @@ from apps.core.guards import consent_required
 from . import views_bank, views_mapping, views_pdf
 from .models import ImportBatch
 from .parser import MAX_ERRORS_KEPT, parse_statement
+from .parser_sip import parse_sip
+from .parser_stock import parse_stock
 from .safety import UploadRejected, check_upload
 from .services import BatchStateError, cancel_batch, stage_batch
 
@@ -43,13 +45,31 @@ def index(request: HttpRequest) -> HttpResponse:
     if upload is None:
         reason = "Choose a CSV or XLSX statement first."
         return render(request, "imports/index.html", _context(request, reject=reason), status=400)
+    kind = request.POST.get("kind", ImportBatch.BANK)
+    parse = {
+        ImportBatch.BANK: parse_statement,
+        ImportBatch.SIP: parse_sip,
+        ImportBatch.STOCK: parse_stock,
+    }.get(kind)
+    if parse is None:
+        reason = "Choose what you are uploading: bank statement, SIP statement or stocks."
+        return render(request, "imports/index.html", _context(request, reject=reason), status=400)
     try:
         checked = check_upload(upload)
-        result = parse_statement(checked)
+        result = parse(checked)
     except UploadRejected as exc:  # nothing has been stored at this point
         if views_pdf.READY and (upload.name or "").lower().endswith(".pdf"):
             return redirect("imports:pdf")  # Track B hook (T-038)
         return render(request, "imports/index.html", _context(request, reject=str(exc)), status=400)
+    if kind != ImportBatch.BANK:  # SIP / stocks (T-044): header names only, no mapping screen
+        if not result.rows:
+            return render(
+                request,
+                "imports/index.html",
+                _context(request, empty_result=result, kind=kind),
+            )
+        batch = stage_batch(request.user, checked, result, kind=kind)
+        return redirect("imports:holdings_preview", batch_id=batch.pk)
     headers_unknown = any(e.reason.startswith("Required column not found") for e in result.errors)
     if not result.rows and not (headers_unknown and views_mapping.READY):
         # Parsed, but nothing usable: show the error list, keep nothing.

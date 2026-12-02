@@ -48,6 +48,8 @@ def mapping(request: HttpRequest, batch_id) -> HttpResponse:
     if batch.status != ImportBatch.PREVIEWED:
         messages.warning(request, "This import was already finished.")
         return redirect("imports:index")
+    if batch.kind != ImportBatch.BANK:  # no mapping screen for SIP / stocks (T-044)
+        return redirect("imports:holdings_preview", batch_id=batch.pk)
     try:
         table = m.read_table(batch)
     except m.MappingProblem as exc:

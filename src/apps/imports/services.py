@@ -44,7 +44,9 @@ def _remove_file(batch_id, storage_key: str) -> None:
         logger.warning("import file could not be deleted for batch %s", batch_id)
 
 
-def stage_batch(user, checked: CheckedUpload, result: ParseResult) -> ImportBatch:
+def stage_batch(
+    user, checked: CheckedUpload, result: ParseResult, kind: str = ImportBatch.BANK
+) -> ImportBatch:
     """Store the original and create a `previewed` batch. An older pending batch is cancelled,
     so each user holds at most one staged file at a time (bounds storage)."""
     for old in ImportBatch.objects.for_user(user).filter(status=ImportBatch.PREVIEWED):
@@ -57,7 +59,7 @@ def stage_batch(user, checked: CheckedUpload, result: ParseResult) -> ImportBatc
             out.write(checked.data)
         return ImportBatch.objects.create(
             user=user,
-            kind=ImportBatch.BANK,
+            kind=kind,
             source_format=checked.fmt,
             file_sha256=hashlib.sha256(checked.data).hexdigest(),
             storage_key=key,

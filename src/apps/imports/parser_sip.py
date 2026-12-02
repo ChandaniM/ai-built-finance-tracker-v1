@@ -17,6 +17,7 @@ ALIASES: dict[str, set[str]] = {
     "units": {"units", "unit", "units held", "unit balance", "closing units"},
     "invested": {"invested amount", "invested", "amount invested", "cost", "cost value"},
     "current": {"current value", "market value", "present value", "value", "current amount"},
+    "as_of": parsing.AS_OF_ALIASES,  # optional
 }
 LABELS = {
     "name": "Fund Name",
@@ -44,6 +45,9 @@ def parse_sip(upload: CheckedUpload) -> ParseResult:
     return parsing.parse_table(upload, ALIASES, LABELS, list(LABELS), set(), _parse_row)
 
 
+# LABELS lists the required columns only; "As of date" is optional (a date column in the file).
+
+
 def _parse_row(n: int, cells: list, index: dict[str, int], result: ParseResult) -> dict | None:
     ok = True
     name = parsing.to_name(cells[index["name"]])
@@ -61,9 +65,10 @@ def _parse_row(n: int, cells: list, index: dict[str, int], result: ParseResult) 
             result.add_error(n, LABELS[key], problem)
             ok = False
         amounts[key] = value
-    if not ok:
+    date_ok, as_of = parsing.read_as_of(n, cells, index, result)
+    if not (ok and date_ok):
         return None
-    return {
+    row = {
         "row": n,
         "asset_type": "mutual_fund",
         "name": name,
@@ -71,6 +76,9 @@ def _parse_row(n: int, cells: list, index: dict[str, int], result: ParseResult) 
         "invested": str(amounts["invested"]),
         "current": str(amounts["current"]),
     }
+    if as_of:
+        row["as_of"] = as_of
+    return row
 
 
 def _need(cell: object, convert):

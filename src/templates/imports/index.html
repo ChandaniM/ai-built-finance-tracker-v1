@@ -1,16 +1,22 @@
 {% extends "base.html" %}
 {% block title %}Imports - Finance Tracker{% endblock %}
 {% block content %}
-<div class="page-head"><div><h1>Imports</h1><p>Upload a bank statement as CSV or XLSX. We check it and list any rows or columns we cannot read. Nothing is added to your expenses yet.</p></div></div>
+<div class="page-head"><div><h1>Imports</h1><p>Upload a bank statement, a SIP statement or your stock holdings as CSV or XLSX. We check it and list any rows or columns we cannot read. Nothing is saved until you confirm.</p></div></div>
 
 {% if reject %}
 <div class="callout err-c" role="alert" id="reject"><div><b>That file was not accepted</b>{{ reject }} Nothing was stored.</div></div>
 {% endif %}
 
 <section class="card" aria-labelledby="up-h">
-  <h2 id="up-h">Upload a bank statement</h2>
+  <h2 id="up-h">Upload a file</h2>
   <form method="post" enctype="multipart/form-data" novalidate>
     {% csrf_token %}
+    <fieldset class="field">
+      <legend>What is in the file?</legend>
+      <label><input type="radio" name="kind" value="bank" {% if kind != "sip" and kind != "stock" %}checked{% endif %}> Bank statement (Date, Description, Debit, Credit)</label><br>
+      <label><input type="radio" name="kind" value="sip" {% if kind == "sip" %}checked{% endif %}> SIP statement (Fund Name, Units, Invested Amount, Current Value) <a href="{% url 'imports:holdings_template' 'sip' %}">template</a></label><br>
+      <label><input type="radio" name="kind" value="stock" {% if kind == "stock" %}checked{% endif %}> Stock holdings (Symbol, Quantity, Buy Price, Current Price) <a href="{% url 'imports:holdings_template' 'stock' %}">template</a></label>
+    </fieldset>
     <div class="field">
       <label for="statement">Statement file</label>
       <div class="hint" id="statement-h">CSV or XLSX, up to {{ max_mb }} MB and {{ max_rows }} rows. Columns: Date, Description, Debit, Credit.</div>
@@ -34,7 +40,7 @@
   <p><b class="num">{{ batch.row_count }}</b> row{{ batch.row_count|pluralize }} can be imported{% if batch.error_count %}; <b class="num">{{ batch.error_count }}</b> problem{{ batch.error_count|pluralize }} found below{% endif %}. Confirming keeps the {{ batch.row_count }} good row{{ batch.row_count|pluralize }} on this import and deletes your original file. Rows with problems are skipped.</p>
   {% if batch.row_errors %}{% include "imports/_errors.html" with error_list=batch.row_errors error_count=batch.error_count %}{% endif %}
   <div class="btn-row" style="margin-top:16px">
-    <a class="btn" href="{% url 'imports:preview' batch.id %}">Review and confirm</a>
+    <a class="btn" href="{% if batch.kind == 'bank' %}{% url 'imports:preview' batch.id %}{% else %}{% url 'imports:holdings_preview' batch.id %}{% endif %}">Review and confirm</a>
     <form method="post" action="{% url 'imports:cancel' batch.id %}">{% csrf_token %}<button class="btn secondary" type="submit">Cancel and delete file</button></form>
   </div>
 </section>

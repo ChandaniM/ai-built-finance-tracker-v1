@@ -89,7 +89,10 @@ def _insert(chunk: list[Transaction]) -> list[Transaction]:
 def on_commit(batch: ImportBatch) -> None:
     """Write all good rows of `batch` to the ledger. Runs inside the caller's transaction."""
     if batch.kind != ImportBatch.BANK:
-        return  # SIP and stock batches have their own commit (S6)
+        from apps.investments.commit import commit_holdings  # SIP and stock (T-044)
+
+        commit_holdings(batch)
+        return
     txns = build_rows(batch)  # validate everything first: a bad row aborts before any insert
     for start in range(0, len(txns), CHUNK):
         _insert(txns[start : start + CHUNK])
