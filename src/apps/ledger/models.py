@@ -62,7 +62,11 @@ class Transaction(models.Model):
     category = models.ForeignKey(
         # RESTRICT (not PROTECT): deleting a Category that still has expenses is refused, but
         # deleting the owning User cascades to both Transaction and Category cleanly.
-        Category, null=True, blank=True, on_delete=models.RESTRICT, related_name="+"
+        Category,
+        null=True,
+        blank=True,
+        on_delete=models.RESTRICT,
+        related_name="+",
     )
     txn_date = models.DateField()
     amount = models.DecimalField(max_digits=14, decimal_places=2)  # always positive

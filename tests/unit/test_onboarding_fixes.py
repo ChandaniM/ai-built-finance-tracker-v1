@@ -117,7 +117,9 @@ def test_clear_file_note_is_absent_on_first_load_and_when_no_file_was_sent(clien
     assert note not in step1_html(client)
     assert note not in post(client, slip=None).content.decode()
     refused = post(client, slip=upload("setup.exe", b"MZ\x90\x00" + b"\x00" * 99))
-    assert note in refused.content.decode()  # a file had been selected
+    # S2-7: the server already says "Choose the file again", so the info note is NOT repeated
+    assert note not in refused.content.decode()
+    assert "Please choose it again" not in refused.content.decode()
 
 
 def test_under_18_still_echoes_nothing(client):

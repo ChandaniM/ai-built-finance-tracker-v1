@@ -22,9 +22,9 @@
 .drop.enhanced input[type=file]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;min-height:0}
 .drop.enhanced input[type=file]:focus-visible+.drop-btn{outline:3px solid var(--c-focus);outline-offset:2px}
 .drop.enhanced.has-file .drop-btn{display:none}
-.drop .chip{display:flex;align-items:center;gap:12px;padding:10px 14px;margin-top:12px;border:1px solid var(--c-line);border-radius:var(--r-ctl);background:#fff;text-align:left}
+.drop .chip{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:10px 14px;margin-top:12px;border:1px solid var(--c-line);border-radius:var(--r-ctl);background:#fff;text-align:left}
 .drop .chip[hidden]{display:none}
-.drop .chip .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.drop .chip .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1 1 12ch;min-width:0}
 .topbar .who{margin-left:auto;display:flex;gap:12px;align-items:center;font-size:14px;color:var(--c-on-brand-muted);min-width:0}
 .topbar .who .em{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:36vw}
 .topbar .who form{margin:0}

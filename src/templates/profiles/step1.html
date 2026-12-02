@@ -29,7 +29,7 @@
       <label class="btn secondary drop-btn" for="slip">Choose file</label>
       <div class="chip" id="slip-chip" hidden><span class="nm" id="slip-name"></span><span class="small muted num" id="slip-size"></span><button type="button" class="btn ghost sm" id="slip-remove">Remove<span class="sr"> selected file</span></button></div>
     </div>
-    {% if file_was_chosen %}<div class="hint" id="slip-note" role="status" style="margin-top:8px">For security, your browser clears the chosen file. Please choose it again.</div>{% endif %}
+    {% if file_was_chosen and not errors.slip %}<div class="hint" id="slip-note" role="status" style="margin-top:8px">For security, your browser clears the chosen file. Please choose it again.</div>{% endif %}
     <div class="err" id="slip-ce" role="alert" hidden><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5v4M8 10.8v.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span id="slip-ce-text"></span></div>
     {% if errors.slip %}<div class="err" id="slip-e" role="alert"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5v4M8 10.8v.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>{{ errors.slip }}</span></div>{% endif %}
   </div>

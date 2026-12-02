@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static inr %}
+{% load static inr pl %}
 {% block title %}Expenses - Finance Tracker{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% static 'ledger/ledger.css' %}">{% endblock %}
 {% block content %}
@@ -9,15 +9,15 @@
 {% include "ledger/_errors.html" %}
 <div class="exp-grid">
   <section class="card" aria-labelledby="list-h">
-    <div class="exp-head"><h2 id="list-h">{{ month_label }}</h2><span class="num exp-total"><span class="sr">Total </span>{{ total|inr }}<span aria-hidden="true"> total</span></span></div>
+    <div class="exp-head"><h2 id="list-h">{{ month_label }}</h2><span class="num exp-total"><span class="sr">Total </span>{{ total|inr2 }}<span aria-hidden="true"> total</span></span></div>
     <p class="muted small">Includes bank imports, marked Imported. Income is not listed here. Only manual entries can be edited or deleted.</p>
     {% if expenses %}
     <ul class="exp-list">
       {% for e in expenses %}
       <li class="exp-row">
         <div class="exp-main"><div class="exp-note">{% if e.note %}{{ e.note }}{% else %}{{ e.category.name|default:"Expense" }}{% endif %}</div><div class="muted small">{{ e.txn_date|date:"d/m/Y" }}{% if e.category %} &middot; {{ e.category.name }}{% endif %}{% if e.source != "manual" %} &middot; <span class="exp-tag">Imported</span>{% endif %}</div></div>
-        <div class="num exp-amt">{{ e.amount|inr }}</div>
-        {% if e.source == "manual" %}<div class="exp-actions"><a class="btn ghost sm" href="{% url 'ledger:edit' e.pk %}">Edit<span class="sr"> expense of {{ e.amount|inr }} on {{ e.txn_date|date:"d/m/Y" }}</span></a><a class="btn ghost sm danger-t" href="{% url 'ledger:delete' e.pk %}">Delete<span class="sr"> expense of {{ e.amount|inr }} on {{ e.txn_date|date:"d/m/Y" }}</span></a></div>{% endif %}
+        <div class="num exp-amt">{{ e.amount|inr2 }}</div>
+        {% if e.source == "manual" %}<div class="exp-actions"><a class="btn ghost sm" href="{% url 'ledger:edit' e.pk %}">Edit<span class="sr"> expense of {{ e.amount|inr2 }} on {{ e.txn_date|date:"d/m/Y" }}</span></a><a class="btn ghost sm danger-t" href="{% url 'ledger:delete' e.pk %}">Delete<span class="sr"> expense of {{ e.amount|inr2 }} on {{ e.txn_date|date:"d/m/Y" }}</span></a></div>{% endif %}
       </li>
       {% endfor %}
     </ul>

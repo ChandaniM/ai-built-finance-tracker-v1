@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static inr %}
+{% load static inr pl %}
 {% block title %}Review your import - Finance Tracker{% endblock %}
 {% block head %}<link rel="stylesheet" href="{% static 'imports/preview.css' %}">{% endblock %}
 {% block content %}
@@ -18,15 +18,15 @@
     <div><dt>Rows read</dt><dd class="num">{{ read_count }}</dd></div>
     <div><dt>Ready to import</dt><dd class="num">{{ ready }}</dd></div>
     <div><dt>Rows with problems</dt><dd class="num">{{ skipped }}</dd></div>
-    <div><dt>Money out (debits)</dt><dd class="num">{{ total_out|inr }}</dd></div>
-    <div><dt>Money in (credits)</dt><dd class="num">{{ total_in|inr }}</dd></div>
+    <div><dt>Money out (debits)</dt><dd class="num">{{ total_out|inr2 }}</dd></div>
+    <div><dt>Money in (credits)</dt><dd class="num">{{ total_in|inr2 }}</dd></div>
   </dl>
   <h3 class="small">How it will be counted</h3>
   <dl class="counts" id="tag-totals">
-    <div><dt>Spending</dt><dd class="num">{{ spending|inr }}</dd></div>
-    <div><dt>Income</dt><dd class="num">{{ income|inr }}</dd></div>
-    <div><dt>Transfers (not counted)</dt><dd class="num">{{ transfer_total|inr }}</dd></div>
-    <div><dt>Investments (not counted as spending)</dt><dd class="num">{{ investment_total|inr }}</dd></div>
+    <div><dt>Spending</dt><dd class="num">{{ spending|inr2 }}</dd></div>
+    <div><dt>Income</dt><dd class="num">{{ income|inr2 }}</dd></div>
+    <div><dt>Transfers (not counted)</dt><dd class="num">{{ transfer_total|inr2 }}</dd></div>
+    <div><dt>Investments (not counted as spending)</dt><dd class="num">{{ investment_total|inr2 }}</dd></div>
   </dl>
   <p class="muted small">Account numbers in descriptions show only their last 4 digits. <a href="{% url 'imports:mapping' batch.id %}">Change column matches</a></p>
 </section>
@@ -63,9 +63,9 @@
           <td class="num" data-label="Date">{{ r.date }}</td>
           <td class="nm" data-label="Description">{{ r.description }}</td>
           <td data-label="Direction">{% if r.direction == "out" %}<span class="dir out"><span aria-hidden="true">&#8595;</span> Debit (money out)</span>{% else %}<span class="dir in"><span aria-hidden="true">&#8593;</span> Credit (money in)</span>{% endif %}</td>
-          <td class="num r" data-label="Amount">{{ r.amount|inr }}</td>
+          <td class="num r" data-label="Amount">{{ r.amount|inr2 }}</td>
           <td data-label="What is this?">
-            <label class="sr" for="{{ r.field }}">What is row {{ r.row }}, {{ r.description }}, {{ r.amount|inr }}?</label>
+            <label class="sr" for="{{ r.field }}">What is row {{ r.row }}, {{ r.description }}, {{ r.amount|inr2 }}?</label>
             <select class="sel" form="tag-form" id="{{ r.field }}" name="{{ r.field }}" aria-describedby="tag-help">
               {% for value, label in tag_choices %}<option value="{{ value }}"{% if value == r.tag %} selected{% endif %}>{{ label }}</option>{% endfor %}
             </select>

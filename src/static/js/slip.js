@@ -21,6 +21,17 @@
   var size = function (n) {
     return n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
   };
+  // Middle ellipsis that keeps the extension (S2-6).
+  var shorten = function (name, max) {
+    if (name.length <= max) return name;
+    var dot = name.lastIndexOf(".");
+    var ext = dot > 0 && name.length - dot <= 6 ? name.slice(dot) : "";
+    var stem = name.slice(0, name.length - ext.length);
+    var keep = max - ext.length - 1;
+    var head = Math.ceil(keep * 0.6);
+    var tail = keep - head;
+    return stem.slice(0, head) + "…" + (tail > 0 ? stem.slice(stem.length - tail) : "") + ext;
+  };
   var describe = function (withClientError) {
     var ids = base.split(/\s+/).filter(function (x) { return x && x !== "slip-ce"; });
     if (withClientError) ids.push("slip-ce");
@@ -53,7 +64,8 @@
     else if (f.size > maxBytes) problem = "That file is " + (f.size / 1048576).toFixed(1) + " MB. The limit is 10 MB. Choose the file again.";
     if (problem) { reset(); showHint(problem); return; }
     clearHint();
-    nameEl.textContent = f.name;
+    nameEl.textContent = shorten(f.name, 28);
+    nameEl.title = f.name;
     sizeEl.textContent = size(f.size);
     chip.hidden = false;
     drop.classList.add("has-file");
