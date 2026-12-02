@@ -50,7 +50,8 @@ def test_clean_file_shows_rows_totals_and_plain_confirm():
     assert "Credit (money in)" in html and "Debit (money out)" in html  # words, not colour
     assert "<caption" in html and 'scope="col"' in html
     assert f"Import {batch.row_count} row" in html and "acknowledge_skip" not in html
-    assert reverse("imports:bank_confirm", args=[batch.pk]) in html
+    # B-1: Import is a button on the tag form, so the picked tags travel with it
+    assert 'name="import_now"' in html and 'form="tag-form"' in html
 
 
 def test_indian_grouping_of_large_amounts():
@@ -139,6 +140,48 @@ def test_preview_saves_nothing_and_is_get_only():
 
 def tag_url(batch):
     return reverse("imports:preview_tags", args=[batch.pk])
+
+
+def test_import_applies_tags_picked_but_not_saved_b1():
+    # Tester scenario B-1: pick Transfer/Investment, press Import without "Save tags".
+    client, user = make_client()
+    batch, url = staged(client)
+    r = client.post(tag_url(batch), {"tag_5": "transfer", "tag_6": "investment", "import_now": "1"})
+    assert r.status_code == 302
+    batch.refresh_from_db()
+    assert batch.status == ImportBatch.COMMITTED
+    types = {t.type for t in Transaction.objects.unscoped().all()}
+    assert {"transfer", "investment"} <= types
+    assert sum(1 for t in Transaction.objects.unscoped().all() if t.type == "transfer") == 1
+
+
+def test_import_with_bad_tag_imports_nothing_b1():
+    client, _ = make_client()
+    batch, _url = staged(client)
+    client.post(tag_url(batch), {"tag_5": "bogus", "import_now": "1"})
+    batch.refresh_from_db()
+    assert batch.status == ImportBatch.PREVIEWED and Transaction.objects.unscoped().count() == 0
+
+
+def test_import_via_tag_form_still_needs_ack_when_rows_skipped_b1():
+    client, _ = make_client()
+    batch, _url = staged(client, "bank_bad_rows.csv")
+    client.post(tag_url(batch), {"import_now": "1"})
+    batch.refresh_from_db()
+    assert batch.status == ImportBatch.PREVIEWED
+    client.post(tag_url(batch), {"import_now": "1", "acknowledge_skip": "on"})
+    batch.refresh_from_db()
+    assert batch.status == ImportBatch.COMMITTED
+
+
+def test_ignored_column_is_a_note_not_a_problem_b4():
+    client, _ = make_client()
+    data = b"Date,Description,Debit,Credit,Mystery\n01/10/2026,A,10.00,,zzz\n"
+    _, url = staged(client, "x.csv", data)
+    html = client.get(url).content.decode()
+    assert 'Rows with problems</dt><dd class="num">0' in html
+    assert "Rows and columns we could not read" not in html
+    assert 'id="ignored-note"' in html and "Mystery" in html
 
 
 def test_each_row_has_a_labelled_tag_select_with_three_options():

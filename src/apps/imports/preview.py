@@ -96,8 +96,25 @@ def skipped_rows(batch: ImportBatch) -> int:
     return max(len(stored), batch.error_count - len(column_problems(batch)))  # best bound
 
 
+IGNORED_REASON = "Column not recognised"
+
+
 def column_problems(batch: ImportBatch) -> list[dict]:
-    return [e for e in batch.row_errors if e.get("row") is None]
+    """Header-level problems that matter (not merely an ignored column)."""
+    return [
+        e
+        for e in batch.row_errors
+        if e.get("row") is None and not e.get("reason", "").startswith(IGNORED_REASON)
+    ]
+
+
+def ignored_columns(batch: ImportBatch) -> list[dict]:
+    """Columns we do not use. A note, not a problem: no row is skipped."""
+    return [
+        e
+        for e in batch.row_errors
+        if e.get("row") is None and e.get("reason", "").startswith(IGNORED_REASON)
+    ]
 
 
 def row_problems(batch: ImportBatch) -> list[dict]:
@@ -161,6 +178,7 @@ def build(batch: ImportBatch, show: str = SHOW_ALL, page: int | str = 1) -> dict
         "page_obj": page_obj,
         "row_problems": row_problems(batch),
         "column_problems": column_problems(batch),
+        "ignored_columns": ignored_columns(batch),
         "total_out": total_out,
         "total_in": total_in,
         "ack_field": ACK_FIELD,

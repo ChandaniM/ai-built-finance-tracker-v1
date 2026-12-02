@@ -178,6 +178,16 @@ def parse_with(table: list[list[object]], chosen: dict[str, int]) -> ParseResult
 
 def save_to_batch(batch: ImportBatch, result: ParseResult) -> None:
     """Store the re-parse on the (locked, still pending) batch."""
+    # B-5: keep saved tags for rows that still exist (same row number, date, direction, amount).
+    old = {
+        r["row"]: (r["date"], r["direction"], r["amount"], r["tag"])
+        for r in (batch.rows or [])
+        if r.get("tag")
+    }
+    for r in result.rows:
+        kept = old.get(r["row"])
+        if kept and kept[:3] == (r["date"], r["direction"], r["amount"]):
+            r["tag"] = kept[3]
     batch.column_mapping = result.column_mapping
     batch.rows = result.rows
     batch.row_errors = result.row_errors

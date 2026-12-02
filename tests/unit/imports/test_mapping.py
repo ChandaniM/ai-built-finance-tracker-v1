@@ -102,6 +102,25 @@ def test_post_valid_mapping_reparses_and_goes_to_preview():
     }
 
 
+def test_resaving_mapping_keeps_tags_for_rows_that_still_exist_b5():
+    client, user = make_client()
+    upload(client)
+    batch = newest(user)
+    assert batch.rows
+    first, second = batch.rows[0]["row"], batch.rows[1]["row"]
+    client.post(
+        reverse("imports:preview_tags", args=[batch.pk]),
+        {f"tag_{first}": "transfer", f"tag_{second}": "investment"},
+    )
+    url = reverse("imports:mapping", args=[batch.pk])
+    posted = {"col_0": "date", "col_1": "description", "col_2": "debit", "col_3": "credit"}
+    r = client.post(url, posted)
+    assert r.status_code == 302
+    batch.refresh_from_db()
+    tags = {x["row"]: x.get("tag") for x in batch.rows if x.get("tag")}
+    assert tags == {first: "transfer", second: "investment"}
+
+
 def test_post_missing_or_duplicate_field_is_refused():
     client, user = make_client()
     upload(client)

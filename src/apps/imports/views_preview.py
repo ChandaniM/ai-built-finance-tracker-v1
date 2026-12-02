@@ -15,6 +15,7 @@ from apps.core.guards import consent_required
 
 from . import preview as p
 from .models import ImportBatch
+from .views_bank import bank_confirm
 
 
 @consent_required
@@ -52,5 +53,9 @@ def save_tags(request: HttpRequest, batch_id) -> HttpResponse:
     except p.BadTagChoice:
         messages.error(request, "That tag is not one of the choices. Nothing was changed.")
         return redirect(back)
+    if request.POST.get("import_now"):
+        # B-1: Import pressed on the same form as the tag selects. The tags are saved above,
+        # then Track B's bank_confirm (called, not edited) runs with the same POST (ack box too).
+        return bank_confirm(request, batch.pk)
     messages.success(request, "Tags saved. The totals below are updated.")
     return redirect(back)
