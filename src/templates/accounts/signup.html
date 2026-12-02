@@ -5,6 +5,7 @@
 <p class="muted">One person per login. We ask for your details after you read how we use them.</p>
 <form method="post" novalidate>
   {% csrf_token %}
+  {% if limit_message %}<div class="callout err-c" role="alert" id="errsum" tabindex="-1"><div><b>{{ limit_message }}</b></div></div>{% endif %}
   {% include "accounts/_field.html" with id="email" name="email" label="Email" type="email" value=form.email.value errors=form.email.errors autocomplete="email" %}
   {% include "accounts/_field.html" with id="password" name="password" label="Password" type="password" password=True errors=form.password.errors autocomplete="new-password" hint="At least 12 characters. A phrase of 3 or 4 words works well." %}
   <button class="btn" style="width:100%">Create account</button>

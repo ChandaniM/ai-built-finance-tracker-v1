@@ -111,7 +111,7 @@ def postgres_from_env() -> dict[str, str]:
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 LANGUAGE_CODE = "en-in"
-TIME_ZONE = "UTC"  # timestamps stored in UTC (arch s.7)
+TIME_ZONE = "Asia/Kolkata"  # S5-5: greeting and dd/mm/yyyy dates in IST; storage stays UTC (USE_TZ)
 USE_I18N = True
 USE_TZ = True
 
@@ -182,6 +182,14 @@ AXES_USERNAME_CALLABLE = "apps.accounts.views.axes_username"
 AXES_RESET_ON_SUCCESS = True
 AXES_LOCKOUT_CALLABLE = "apps.accounts.views.lockout_response"
 AXES_ENABLE_ACCESS_FAILURE_LOG = False
+AXES_CLIENT_IP_CALLABLE = "apps.accounts.throttle.trusted_client_ip"
+# Number of reverse proxies WE run in front of the app (0 = none: use REMOTE_ADDR only).
+TRUSTED_PROXY_COUNT = int(os.environ.get("TRUSTED_PROXY_COUNT", "0"))
+# T-109: failed logins from one IP summed over ALL emails inside the 15-minute window.
+LOGIN_IP_FAILURE_LIMIT = int(os.environ.get("LOGIN_IP_FAILURE_LIMIT", "20"))
+# T-108: sign-up submissions per hour (refused attempts are not counted).
+SIGNUP_IP_LIMIT_PER_HOUR = int(os.environ.get("SIGNUP_IP_LIMIT_PER_HOUR", "5"))
+SIGNUP_EMAIL_LIMIT_PER_HOUR = int(os.environ.get("SIGNUP_EMAIL_LIMIT_PER_HOUR", "3"))
 
 # Email verification link lifetime (T-015).
 EMAIL_VERIFY_HOURS = 24

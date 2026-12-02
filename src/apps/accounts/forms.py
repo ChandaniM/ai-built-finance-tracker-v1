@@ -17,15 +17,12 @@ class SignupForm(forms.Form):
     error_messages = {
         "email_invalid": "Enter a valid email, like asha@example.com.",
         "email_required": "Enter your email.",
-        "email_taken": "An account with this email already exists. Sign in instead.",
         "password_required": "Enter a password.",
     }
 
     def clean_email(self):
-        email = User.objects.normalize_email(self.cleaned_data["email"])
-        if User.objects.filter(email__iexact=email).exists():
-            raise ValidationError(self.error_messages["email_taken"], code="taken")
-        return email
+        # No "already registered" check here: the view answers new and existing emails alike.
+        return User.objects.normalize_email(self.cleaned_data["email"])
 
     def clean_password(self):
         password = self.cleaned_data["password"]

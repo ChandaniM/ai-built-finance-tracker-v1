@@ -104,6 +104,22 @@ class EmailVerificationToken(models.Model):
         return token.user
 
 
+class SignupAttempt(models.Model):
+    """One row per sign-up form submission, for the per-IP and per-email limits (T-108).
+
+    Counts every valid-looking submission whether or not the email is registered, so the
+    limit itself reveals nothing. Only keyed hashes are stored (never the IP or email); rows
+    older than a day are deleted on the next attempt. Not user-owned data (no user link).
+    """
+
+    ip_hash = models.CharField(max_length=64, db_index=True)
+    email_hash = models.CharField(max_length=64, db_index=True)
+    created_at = models.DateTimeField(default=timezone.now, db_index=True)
+
+    def __str__(self) -> str:
+        return f"signup-attempt#{self.pk}"
+
+
 class PasswordResetToken(models.Model):
     """Same design as the verification token: hash only, expiring, single use (T-017)."""
 

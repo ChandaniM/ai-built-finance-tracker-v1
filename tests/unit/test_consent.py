@@ -50,11 +50,24 @@ def test_new_user_without_consent_is_sent_to_consent_screen(client):
     assert r.status_code == 302 and r.url == reverse("profiles:consent")
 
 
-def test_signup_lands_on_consent_screen():
+def test_signup_then_verify_then_login_lands_on_consent_screen():
+    """T-108 flow: sign-up -> check email -> verify link -> sign in -> consent gate."""
+    import re
+
+    from django.core import mail
+
     c = Client()
-    c.get(reverse("accounts:signup"))
     r = c.post(reverse("accounts:signup"), {"email": "new@example.com", "password": PW})
+    assert r.status_code == 302 and r.url == reverse("accounts:check_email")
+    assert "Check your email to continue" in c.get(r.url).content.decode()
+    assert c.get("/").status_code == 302 and "/accounts/login/" in c.get("/")["Location"]
+    link = re.search(r"https?://\S+(/accounts/verify/[\w-]+/)", mail.outbox[-1].body).group(1)
+    assert c.get(link).status_code == 200
+    r = c.post(reverse("accounts:login"), {"username": "new@example.com", "password": PW})
+    assert r.status_code == 302
+    r = c.get("/")  # signed in, but no consent yet: the gate sends them to the consent screen
     assert r.status_code == 302 and r.url == reverse("profiles:consent")
+    assert Consent.objects.unscoped().count() == 0
 
 
 def test_submitting_without_ticking_shows_error_and_records_nothing(client, user):

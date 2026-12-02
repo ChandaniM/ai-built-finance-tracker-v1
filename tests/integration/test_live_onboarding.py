@@ -72,6 +72,7 @@ def signed_in_consented():
     op, jar = new_session()
     email = f"live-{uuid.uuid4().hex[:8]}@example.test"
     post_form(op, jar, "/accounts/signup/", {"email": email, "password": PW})
+    post_form(op, jar, "/accounts/login/", {"username": email, "password": PW})  # T-108
     post_form(op, jar, "/consent/", {"consent": "on"})
     return op, jar
 

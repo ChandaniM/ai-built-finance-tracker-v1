@@ -2,19 +2,21 @@ from datetime import timedelta
 
 from django.conf import settings
 from django.contrib import messages
-from django.contrib.auth import get_user_model, login
+from django.contrib.auth import get_user_model
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.hashers import make_password
 from django.contrib.auth.views import LoginView, LogoutView
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.http import HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 
-from .emails import send_password_reset_email, send_verification_email
+from .emails import send_account_exists_email, send_password_reset_email, send_verification_email
 from .forms import LoginForm, ResetConfirmForm, ResetRequestForm, SignupForm
 from .middleware import seconds_left
 from .models import EmailVerificationToken, PasswordResetToken
+from .throttle import login_ip_limited, signup_limited_and_record
 
 
 def signup(request: HttpRequest) -> HttpResponse:
@@ -22,22 +24,50 @@ def signup(request: HttpRequest) -> HttpResponse:
         return redirect("/")
     form = SignupForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
-        user = form.save()
-        send_verification_email(request, user)
-        login(request, user, backend="django.contrib.auth.backends.ModelBackend")
-        messages.success(
-            request, "Account created. We sent a link to your email; open it to confirm."
-        )
-        return redirect("profiles:consent")
+        email = form.cleaned_data["email"]
+        if signup_limited_and_record(request, email):
+            return render(
+                request,
+                "accounts/signup.html",
+                {
+                    "form": form,
+                    "limit_message": "Too many sign-up attempts. Wait an hour and try again.",
+                },
+                status=429,
+            )
+        # T-108: new and registered emails get the same redirect and page, and no sign-in
+        # happens here, so the response cannot reveal whether the email has an account.
+        try:
+            with transaction.atomic():
+                if get_user_model().objects.filter(email__iexact=email).exists():
+                    raise IntegrityError("registered")
+                user = form.save()
+        except IntegrityError:
+            make_password(form.cleaned_data["password"])  # same hashing cost as a new account
+            send_account_exists_email(request, email)
+        else:
+            send_verification_email(request, user)
+        return redirect("accounts:check_email")
     return render(
         request, "accounts/signup.html", {"form": form}, status=400 if form.errors else 200
     )
+
+
+def check_email(request: HttpRequest) -> HttpResponse:
+    """The one neutral page after any sign-up (T-108)."""
+    return render(request, "accounts/check_email.html")
 
 
 class SignInView(LoginView):
     template_name = "accounts/login.html"
     authentication_form = LoginForm
     redirect_authenticated_user = True
+
+    def post(self, request, *args, **kwargs):
+        # T-109: per-IP limit across all emails (password spraying); same 429 as the pair lock.
+        if login_ip_limited(request):
+            return lockout_response(request, {})
+        return super().post(request, *args, **kwargs)
 
     def form_invalid(self, form):
         return self.render_to_response(self.get_context_data(form=form), status=400)

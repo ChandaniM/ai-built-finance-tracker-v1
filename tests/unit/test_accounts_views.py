@@ -48,14 +48,96 @@ def test_signup_page_renders_labelled_fields():
     assert 'autocomplete="new-password"' in html
 
 
-def test_signup_creates_account_logs_in_and_emails(client):
+def test_signup_creates_unverified_account_emails_and_does_not_sign_in(client):
     r = csrf_post(client, reverse("accounts:signup"), {"email": "Asha@Example.com", "password": PW})
-    assert r.status_code == 302
+    assert r.status_code == 302 and r["Location"] == reverse("accounts:check_email")
     u = User.objects.get(email="asha@example.com")
     assert u.password.startswith("argon2$")
     assert not u.is_email_verified
-    assert authed(client)
+    assert not authed(client)  # T-108: no sign-in at sign-up, so new and existing look alike
     assert len(mail.outbox) == 1 and mail.outbox[0].to == ["asha@example.com"]
+    assert "Confirm your email" in mail.outbox[0].subject
+
+
+def _strip(r):
+    return re.sub(r'csrfmiddlewaretoken" value="[^"]+"|value="[^"]*"', "", r.content.decode())
+
+
+def test_signup_new_and_registered_email_get_identical_response(client):
+    """S1-1: the response must not reveal whether the email is registered."""
+    User.objects.create_user("taken@example.com", PW)
+    url = reverse("accounts:signup")
+    new = csrf_post(client, url, {"email": "fresh@example.com", "password": PW})
+    old = csrf_post(
+        Client(enforce_csrf_checks=True), url, {"email": "taken@example.com", "password": PW}
+    )
+    assert (new.status_code, new["Location"]) == (old.status_code, old["Location"])
+    page = client.get(new["Location"])
+    assert "Check your email to continue" in page.content.decode()
+    assert "already" not in page.content.decode().lower().replace("if you already have", "")
+    assert _strip(page) == _strip(Client().get(old["Location"]))
+
+
+def test_signup_registered_email_creates_nothing_and_sends_notice(client):
+    existing = User.objects.create_user("taken@example.com", "another long password 1")
+    csrf_post(client, reverse("accounts:signup"), {"email": "TAKEN@example.com", "password": PW})
+    assert User.objects.count() == 1
+    existing.refresh_from_db()
+    assert existing.check_password("another long password 1")  # nothing was changed
+    assert EmailVerificationToken.objects.count() == 0
+    assert len(mail.outbox) == 1 and mail.outbox[0].to == ["taken@example.com"]
+    assert "Someone tried to sign up" in mail.outbox[0].subject
+    assert "/accounts/verify/" not in mail.outbox[0].body
+
+
+def test_signup_limited_per_ip(client, settings):
+    settings.SIGNUP_IP_LIMIT_PER_HOUR = 3
+    url = reverse("accounts:signup")
+    for i in range(3):
+        assert (
+            csrf_post(client, url, {"email": f"u{i}@example.com", "password": PW}).status_code
+            == 302
+        )
+    r = csrf_post(client, url, {"email": "u9@example.com", "password": PW})
+    assert r.status_code == 429 and "Too many sign-up attempts" in r.content.decode()
+    assert not User.objects.filter(email="u9@example.com").exists()
+
+
+def test_signup_limited_per_email_even_when_registered(client, settings):
+    settings.SIGNUP_IP_LIMIT_PER_HOUR = 100
+    settings.SIGNUP_EMAIL_LIMIT_PER_HOUR = 2
+    User.objects.create_user("taken@example.com", PW)
+    url = reverse("accounts:signup")
+    for _ in range(2):
+        assert (
+            csrf_post(client, url, {"email": "taken@example.com", "password": PW}).status_code
+            == 302
+        )
+    assert csrf_post(client, url, {"email": "taken@example.com", "password": PW}).status_code == 429
+    assert len(mail.outbox) == 2  # the refused attempt sent nothing
+
+
+def test_signup_limit_frees_after_an_hour(client, settings):
+    from apps.accounts.models import SignupAttempt
+
+    settings.SIGNUP_IP_LIMIT_PER_HOUR = 1
+    url = reverse("accounts:signup")
+    assert csrf_post(client, url, {"email": "a1@example.com", "password": PW}).status_code == 302
+    assert csrf_post(client, url, {"email": "a2@example.com", "password": PW}).status_code == 429
+    SignupAttempt.objects.update(created_at=timezone.now() - timedelta(hours=2))
+    assert csrf_post(client, url, {"email": "a2@example.com", "password": PW}).status_code == 302
+
+
+def test_signup_attempts_store_only_hashes(client):
+    from apps.accounts.models import SignupAttempt
+
+    csrf_post(client, reverse("accounts:signup"), {"email": "asha@example.com", "password": PW})
+    row = SignupAttempt.objects.get()
+    assert (
+        "asha" not in row.email_hash
+        and len(row.email_hash) == 64
+        and "127.0.0.1" not in row.ip_hash
+    )
 
 
 def test_signup_csrf_enforced(client):
@@ -94,10 +176,10 @@ def test_signup_password_similar_to_email_rejected(client):
     assert 'id="password-e"' in html
 
 
-def test_signup_duplicate_email_rejected_case_insensitive(client):
+def test_signup_duplicate_email_case_insensitive_creates_no_second_account(client):
     User.objects.create_user("asha@example.com", PW)
     r = csrf_post(client, reverse("accounts:signup"), {"email": "ASHA@example.com", "password": PW})
-    assert r.status_code == 400
+    assert r.status_code == 302  # neutral, not an error (T-108)
     assert User.objects.count() == 1
 
 
@@ -109,7 +191,11 @@ def test_signup_script_in_email_is_escaped(client):
 # ---------------- T-015 ----------------
 def _signup(client, email="asha@example.com"):
     csrf_post(client, reverse("accounts:signup"), {"email": email, "password": PW})
-    return User.objects.get(email=email)
+    u = User.objects.get(email=email)
+    # sign-up no longer signs in (T-108); sign in the way a user would
+    r = csrf_post(client, reverse("accounts:login"), {"username": email, "password": PW})
+    assert r.status_code == 302
+    return u
 
 
 def test_verification_link_verifies_once(client):
@@ -264,6 +350,54 @@ def test_session_cookie_flags(client, user):
     r = login(client, "asha@example.com", PW)
     c = r.cookies["sessionid"]
     assert c["httponly"] and c["samesite"] == "Lax"
+
+
+# ---------------- T-109 per-IP limit across emails ----------------
+def test_password_spraying_one_ip_many_emails_is_throttled(client, user, settings):
+    settings.LOGIN_IP_FAILURE_LIMIT = 6
+    for i in range(6):  # each email fails once: no (IP, email) pair ever reaches 5
+        assert login(client, f"victim{i}@example.com", "Spring2026!!pw").status_code == 400
+    r = login(client, "asha@example.com", PW)  # even a correct login from this IP is refused
+    assert r.status_code == 429 and "Too many sign-in attempts" in r.content.decode()
+    assert not authed(client)
+
+
+def test_per_ip_limit_does_not_touch_other_ips(client, user, settings):
+    settings.LOGIN_IP_FAILURE_LIMIT = 3
+    for i in range(3):
+        login(client, f"victim{i}@example.com", "Spring2026!!pw")
+    other = Client(enforce_csrf_checks=True, REMOTE_ADDR="203.0.113.9")
+    assert login(other, "asha@example.com", PW).status_code == 302
+
+
+def test_per_ip_limit_expires_with_the_window(client, user, settings):
+    settings.LOGIN_IP_FAILURE_LIMIT = 2
+    for i in range(2):
+        login(client, f"victim{i}@example.com", "Spring2026!!pw")
+    AccessAttempt.objects.update(attempt_time=timezone.now() - timedelta(minutes=16))
+    assert login(client, "asha@example.com", PW).status_code == 302
+
+
+def test_forwarded_header_ignored_without_trusted_proxy(client, user, settings):
+    settings.LOGIN_IP_FAILURE_LIMIT = 2
+    for i in range(2):
+        login(client, f"victim{i}@example.com", "Spring2026!!pw")
+    spoof = Client(enforce_csrf_checks=True, HTTP_X_FORWARDED_FOR="198.51.100.77")
+    assert login(spoof, "asha@example.com", PW).status_code == 429  # still the same REMOTE_ADDR
+
+
+def test_trusted_proxy_count_reads_forwarded_for_from_the_right(settings):
+    from django.test import RequestFactory
+
+    from apps.accounts.throttle import trusted_client_ip
+
+    settings.TRUSTED_PROXY_COUNT = 1
+    req = RequestFactory().get(
+        "/", HTTP_X_FORWARDED_FOR="6.6.6.6, 198.51.100.5", REMOTE_ADDR="10.0.0.2"
+    )
+    assert trusted_client_ip(req) == "198.51.100.5"  # the client-supplied left entry is ignored
+    settings.TRUSTED_PROXY_COUNT = 0
+    assert trusted_client_ip(req) == "10.0.0.2"
 
 
 def test_throttle_cannot_be_dodged_by_email_case(client, user):

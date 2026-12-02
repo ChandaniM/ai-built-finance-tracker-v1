@@ -50,6 +50,15 @@ def form_post(opener, jar, url, data):
     return call(opener, url, {**data, "csrfmiddlewaretoken": token(jar)})
 
 
+def signup_and_login(op, jar, email):
+    """T-108: sign-up redirects to the neutral check-email page and does not sign in, so sign in
+    as a user would. Needs the running app to include T-108 (rebuild the app image first)."""
+    creds = {"password": PW}
+    status, _, headers = form_post(op, jar, APP + "/accounts/signup/", {"email": email, **creds})
+    assert status == 302 and headers["Location"] == "/accounts/signup/check-email/"
+    assert form_post(op, jar, APP + "/accounts/login/", {"username": email, **creds})[0] == 302
+
+
 def test_signup_and_login_pages_return_200():
     for path in ("/accounts/signup/", "/accounts/login/"):
         status, html, _ = call(session()[0], APP + path)
@@ -98,7 +107,7 @@ def _mail_for(email):
 def test_live_password_reset_email_changes_password_and_link_is_single_use():
     email = f"live-{uuid.uuid4().hex[:8]}@example.test"
     op, jar = session()
-    assert form_post(op, jar, APP + "/accounts/signup/", {"email": email, "password": PW})[0] == 302
+    signup_and_login(op, jar, email)
     op2, jar2 = session()
     assert form_post(op2, jar2, APP + "/accounts/reset/", {"email": email})[0] == 200
     reset_mail = [m for m in _mail_for(email) if "Reset your" in m["Subject"]]
@@ -136,7 +145,7 @@ def test_live_unknown_email_reset_gives_same_status_and_sends_nothing():
 def test_live_consent_gate_then_data_page_and_timeout_status():
     email = f"live-{uuid.uuid4().hex[:8]}@example.test"
     op, jar = session()
-    assert form_post(op, jar, APP + "/accounts/signup/", {"email": email, "password": PW})[0] == 302
+    signup_and_login(op, jar, email)
     status, _, headers = call(op, APP + "/")
     assert status == 302 and headers["Location"] == "/consent/"
     status, html, _ = form_post(op, jar, APP + "/consent/", {})
