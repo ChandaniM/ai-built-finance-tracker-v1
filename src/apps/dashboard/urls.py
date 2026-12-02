@@ -5,4 +5,6 @@ from . import views
 app_name = "dashboard"
 urlpatterns = [
     path("dashboard/", views.index, name="index"),
+    # Listed before apps.core in config/urls.py, so this wins over the core placeholder.
+    path("investments/", views.investments_page, name="investments"),
 ]

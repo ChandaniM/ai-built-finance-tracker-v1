@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% load static inr pl %}
+{% block title %}Investments - Finance Tracker{% endblock %}
+{% block head %}<link rel="stylesheet" href="{% static 'dashboard/dashboard.css' %}">{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Investments</h1><p>Values come from your uploaded files{% if inv.as_of %}, latest file dated {{ inv.as_of|date:"d/m/Y" }}{% endif %}. No live prices.</p></div>
+  <div class="dash-actions"><a class="btn secondary" href="{% url 'imports:index' %}">Upload SIP file</a><a class="btn secondary" href="{% url 'imports:index' %}">Upload stock file</a></div></div>
+{% if not inv.has_holdings %}
+{% include "dashboard/_inv_empty.html" %}
+{% else %}
+<section class="card kpi" aria-labelledby="all-h"><h2 id="all-h" class="kpi-label">All holdings</h2>
+  <p class="small">Invested <b class="num">{{ inv.all_time.invested|inr2 }}</b> &middot; Value <b class="num">{{ inv.all_time.current|inr2 }}</b> &middot; {% include "dashboard/_gl.html" with pl=inv.all_time %} <span class="num">{{ inv.all_time.pct|signed_pct }}</span></p></section>
+{% for g in groups %}
+<section class="card inv-group" aria-labelledby="g{{ forloop.counter }}-h"><h2 id="g{{ forloop.counter }}-h">{{ g.title }}</h2>
+  {% include "dashboard/_holdings.html" with rows=g.rows total=g.total caption=g.title %}</section>
+{% endfor %}
+{% endif %}
+{% endblock %}

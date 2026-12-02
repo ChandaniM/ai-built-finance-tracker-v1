@@ -1,0 +1,10 @@
+{% load inr pl %}<div class="scroll"><table class="tbl hold">
+  <caption class="sr">{{ caption }}</caption>
+  <thead><tr><th scope="col">Holding</th><th scope="col" class="r">Invested</th><th scope="col" class="r">Value</th><th scope="col" class="r">Gain / loss</th><th scope="col" class="r">%</th><th scope="col" class="r">As of</th></tr></thead>
+  <tbody>
+  {% for h, p in rows %}
+  <tr><th scope="row" class="nm">{{ h.name_or_symbol }}<span class="muted small"> {{ h.get_asset_type_display }}</span></th><td class="r num">{{ p.invested|inr2 }}</td><td class="r num">{{ p.current|inr2 }}</td><td class="r">{% include "dashboard/_gl.html" with pl=p %}</td><td class="r num">{{ p.pct|signed_pct }}</td><td class="r num">{{ h.as_of_date|date:"d/m/Y" }}</td></tr>
+  {% endfor %}
+  </tbody>
+  <tfoot><tr><th scope="row">Total</th><td class="r num">{{ total.invested|inr2 }}</td><td class="r num">{{ total.current|inr2 }}</td><td class="r">{% include "dashboard/_gl.html" with pl=total %}</td><td class="r num">{{ total.pct|signed_pct }}</td><td></td></tr></tfoot>
+</table></div>

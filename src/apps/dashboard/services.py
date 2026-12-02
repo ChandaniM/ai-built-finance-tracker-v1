@@ -136,3 +136,42 @@ def trend(user: Any, year: int, month: int, months: int = TREND_MONTHS) -> list[
 def has_any_data(user: Any) -> bool:
     """True if the user has any earnings or spending row in any month (drives the empty state)."""
     return Transaction.objects.for_user(user).filter(type__in=("income", "expense")).exists()
+
+
+# ---- Investments (T-048, T-111). Uses only the apps.investments P/L services. ----
+# Net savings and investment P/L are NEVER combined (decisions.md). Holdings are snapshots: one
+# latest row per holding, so "all time" is every holding as of its latest file, not a sum over time.
+
+
+@dataclass(frozen=True)
+class InvestmentView:
+    rows: list[Any]  # (Holding, PL) pairs in scope
+    all_time: Any  # PL over every holding (the KPI cards always show this)
+    scoped: Any  # PL over the rows in scope (the card the toggle drives)
+    as_of: date | None  # latest as_of_date over ALL holdings
+    has_holdings: bool
+
+
+def sum_pl(pls: Any) -> Any:
+    """Combine several PLs (e.g. one asset group) with the shared P/L maths."""
+    from apps.investments.services import profit_loss
+
+    pls = list(pls)
+    return profit_loss(sum((p.invested for p in pls), ZERO), sum((p.current for p in pls), ZERO))
+
+
+def investments(user: Any, scope: str, year: int, month: int) -> InvestmentView:
+    from apps.investments.services import holdings_with_pl, profit_loss, total_pl
+
+    all_rows = holdings_with_pl(user)
+    total = total_pl(user)
+    if scope == "month":
+        start, end = month_bounds(year, month)
+        rows = [(h, p) for h, p in all_rows if start <= h.as_of_date < end]
+        scoped = profit_loss(
+            sum((p.invested for _, p in rows), ZERO), sum((p.current for _, p in rows), ZERO)
+        )
+    else:
+        rows, scoped = all_rows, total
+    as_of = max((h.as_of_date for h, _ in all_rows), default=None)
+    return InvestmentView(rows, total, scoped, as_of, bool(all_rows))

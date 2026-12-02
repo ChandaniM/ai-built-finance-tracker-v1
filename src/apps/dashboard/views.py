@@ -27,6 +27,17 @@ def month_label(year: int, month: int) -> str:
     return f"{MONTH_NAMES[month - 1]} {year}"
 
 
+def greeting(hour: int) -> str:
+    """Time-of-day greeting, same cut-offs as the prototype."""
+    if hour < 5:
+        return "Good night"
+    if hour < 12:
+        return "Good morning"
+    if hour < 17:
+        return "Good afternoon"
+    return "Good evening" if hour < 21 else "Good night"
+
+
 def render_dashboard(request: HttpRequest, profile: Profile) -> HttpResponse:
     """Shared by "/" (apps.core.views.home, after the onboarding redirects) and /dashboard/."""
     user = request.user
@@ -37,10 +48,21 @@ def render_dashboard(request: HttpRequest, profile: Profile) -> HttpResponse:
         "active": "dashboard",
         "skipped_step2": profile.onboarding_step == Profile.STEP2_SKIPPED,
         "first_name": first_name,
+        "greeting": greeting(timezone.localtime().hour),
+        "back_key": services.month_key(today.year, today.month)
+        if (year, month) != (today.year, today.month)
+        else None,
+        "back_name": MONTH_NAMES[today.month - 1],
         "month_label": month_label(year, month),
         "month_key": services.month_key(year, month),
     }
-    if not services.has_any_data(user):
+    has_ledger = services.has_any_data(user)
+    scope = "month" if request.GET.get("scope") == "month" else "all"
+    inv = services.investments(user, scope, year, month)
+    context.update(
+        inv=inv, scope=scope, has_ledger=has_ledger, month_short=MONTH_NAMES[month - 1][:3]
+    )
+    if not has_ledger and not inv.has_holdings:
         context["state"] = "empty"  # FR-17: no figures at all, guidance only
         return render(request, "dashboard/index.html", context)
 
@@ -100,6 +122,24 @@ def _trend_rows(user: Any, year: int, month: int) -> list[dict[str, Any]]:
         }
         for t in months
     ]
+
+
+@consent_required
+def investments_page(request: HttpRequest) -> HttpResponse:
+    """Sidebar "Investments" (screen 23): holdings grouped as SIPs and stocks, latest snapshot
+    each, with as_of_date. Replaces the core placeholder (T-114)."""
+    inv = services.investments(
+        request.user, "all", *services.parse_month(None, timezone.localdate())
+    )
+    groups = []
+    for key, title in (("mutual_fund", "SIPs and mutual funds"), ("stock", "Stocks")):
+        rows = [(h, p) for h, p in inv.rows if h.asset_type == key]
+        if rows:
+            groups.append(
+                {"title": title, "rows": rows, "total": services.sum_pl(p for _, p in rows)}
+            )
+    context = {"active": "investments", "inv": inv, "groups": groups}
+    return render(request, "dashboard/investments.html", context)
 
 
 @consent_required
