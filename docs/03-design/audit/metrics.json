@@ -1,0 +1,5574 @@
+{
+ "01-login-1280": {
+  "url": "/accounts/login/",
+  "title": "Sign in - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 320,
+  "mainPad": "48px",
+  "h1": {
+   "fs": "26px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "auth-art on-dark",
+    "w": 640,
+    "pad": "48px",
+    "rad": "0px",
+    "bd": "0px rgb(255, 255, 255)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Show",
+    "cls": "btn ghost sm",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgba(0, 0, 0, 0)",
+    "col": "rgb(31, 58, 95)",
+    "h": 36,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Sign in",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css"
+  ],
+  "inlineStyles": 2,
+  "unstyledInputs": [],
+  "under44": [
+   "Show:36",
+   "Forgot your password:19",
+   "Create an account:21"
+  ]
+ },
+ "01-login-390": {
+  "url": "/accounts/login/",
+  "title": "Sign in - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 264,
+  "mainPad": "24px 20px",
+  "h1": {
+   "fs": "26px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [],
+  "btns": [
+   {
+    "t": "Show",
+    "cls": "btn ghost sm",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgba(0, 0, 0, 0)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Sign in",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css"
+  ],
+  "inlineStyles": 2,
+  "unstyledInputs": [],
+  "under44": [
+   "Forgot your password:19",
+   "Create an account:21"
+  ]
+ },
+ "02-login-error-1280": {
+  "url": "/accounts/login/",
+  "title": "Sign in - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 516,
+  "mainPad": "48px",
+  "h1": {
+   "fs": "26px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "auth-art on-dark",
+    "w": 640,
+    "pad": "48px",
+    "rad": "0px",
+    "bd": "0px rgb(255, 255, 255)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Show",
+    "cls": "btn ghost sm",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgba(0, 0, 0, 0)",
+    "col": "rgb(31, 58, 95)",
+    "h": 36,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Sign in",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css"
+  ],
+  "inlineStyles": 2,
+  "unstyledInputs": [],
+  "under44": [
+   "Show:36",
+   "Forgot your password:19",
+   "Create an account:21"
+  ]
+ },
+ "02-login-error-390": {
+  "url": "/accounts/login/",
+  "title": "Sign in - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "24px 20px",
+  "h1": {
+   "fs": "26px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [],
+  "btns": [
+   {
+    "t": "Show",
+    "cls": "btn ghost sm",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgba(0, 0, 0, 0)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Sign in",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css"
+  ],
+  "inlineStyles": 2,
+  "unstyledInputs": [],
+  "under44": [
+   "Forgot your password:19",
+   "Create an account:21"
+  ]
+ },
+ "03-signup-1280": {
+  "url": "/accounts/signup/",
+  "title": "Create your account - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 516,
+  "mainPad": "48px",
+  "h1": {
+   "fs": "26px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "auth-art on-dark",
+    "w": 640,
+    "pad": "48px",
+    "rad": "0px",
+    "bd": "0px rgb(255, 255, 255)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Show",
+    "cls": "btn ghost sm",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgba(0, 0, 0, 0)",
+    "col": "rgb(31, 58, 95)",
+    "h": 36,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Create account",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [],
+  "under44": [
+   "Show:36",
+   "Sign in:21"
+  ]
+ },
+ "03-signup-390": {
+  "url": "/accounts/signup/",
+  "title": "Create your account - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "24px 20px",
+  "h1": {
+   "fs": "26px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [],
+  "btns": [
+   {
+    "t": "Show",
+    "cls": "btn ghost sm",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgba(0, 0, 0, 0)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Create account",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [],
+  "under44": [
+   "Sign in:21"
+  ]
+ },
+ "04-signup-errors-1280": {
+  "url": "/accounts/signup/",
+  "title": "Create your account - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 516,
+  "mainPad": "48px",
+  "h1": {
+   "fs": "26px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "auth-art on-dark",
+    "w": 640,
+    "pad": "48px",
+    "rad": "0px",
+    "bd": "0px rgb(255, 255, 255)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Show",
+    "cls": "btn ghost sm",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgba(0, 0, 0, 0)",
+    "col": "rgb(31, 58, 95)",
+    "h": 36,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Create account",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [],
+  "under44": [
+   "Show:36",
+   "Sign in:21"
+  ]
+ },
+ "04-signup-errors-390": {
+  "url": "/accounts/signup/",
+  "title": "Create your account - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "24px 20px",
+  "h1": {
+   "fs": "26px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [],
+  "btns": [
+   {
+    "t": "Show",
+    "cls": "btn ghost sm",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgba(0, 0, 0, 0)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Create account",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [],
+  "under44": [
+   "Sign in:21"
+  ]
+ },
+ "05-verify-result-1280": {
+  "url": "/accounts/verify/rxHBkbFRk-XP3rXmOfeMdY-S3OpYjJNOfp5kguG8oh4/",
+  "title": "Confirm email - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 434,
+  "mainPad": "48px",
+  "h1": {
+   "fs": "26px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "auth-art on-dark",
+    "w": 640,
+    "pad": "48px",
+    "rad": "0px",
+    "bd": "0px rgb(255, 255, 255)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Continue",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "05-verify-result-390": {
+  "url": "/accounts/verify/rxHBkbFRk-XP3rXmOfeMdY-S3OpYjJNOfp5kguG8oh4/",
+  "title": "Confirm email - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 378,
+  "mainPad": "24px 20px",
+  "h1": {
+   "fs": "26px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [],
+  "btns": [
+   {
+    "t": "Continue",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "06-reset-request-1280": {
+  "url": "/accounts/reset/",
+  "title": "Reset your password - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 386,
+  "mainPad": "48px",
+  "h1": {
+   "fs": "26px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "auth-art on-dark",
+    "w": 640,
+    "pad": "48px",
+    "rad": "0px",
+    "bd": "0px rgb(255, 255, 255)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Send reset link",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [],
+  "under44": [
+   "Back to sign in:21"
+  ]
+ },
+ "06-reset-request-390": {
+  "url": "/accounts/reset/",
+  "title": "Reset your password - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 330,
+  "mainPad": "24px 20px",
+  "h1": {
+   "fs": "26px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [],
+  "btns": [
+   {
+    "t": "Send reset link",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [],
+  "under44": [
+   "Back to sign in:21"
+  ]
+ },
+ "07-reset-invalid-1280": {
+  "url": "/accounts/reset/badtoken/",
+  "title": "Link not valid - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 516,
+  "mainPad": "48px",
+  "h1": {
+   "fs": "26px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "auth-art on-dark",
+    "w": 640,
+    "pad": "48px",
+    "rad": "0px",
+    "bd": "0px rgb(255, 255, 255)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Send a new link",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "07-reset-invalid-390": {
+  "url": "/accounts/reset/badtoken/",
+  "title": "Link not valid - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "24px 20px",
+  "h1": {
+   "fs": "26px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [],
+  "btns": [
+   {
+    "t": "Send a new link",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "08-verify-invalid-1280": {
+  "url": "/accounts/verify/badtoken/",
+  "title": "Confirm email - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 516,
+  "mainPad": "48px",
+  "h1": {
+   "fs": "26px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "auth-art on-dark",
+    "w": 640,
+    "pad": "48px",
+    "rad": "0px",
+    "bd": "0px rgb(255, 255, 255)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Sign in",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "08-verify-invalid-390": {
+  "url": "/accounts/verify/badtoken/",
+  "title": "Confirm email - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "24px 20px",
+  "h1": {
+   "fs": "26px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [],
+  "btns": [
+   {
+    "t": "Sign in",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "09-expired-1280": {
+  "url": "/accounts/expired/",
+  "title": "Signed out - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 516,
+  "mainPad": "48px",
+  "h1": {
+   "fs": "26px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "auth-art on-dark",
+    "w": 640,
+    "pad": "48px",
+    "rad": "0px",
+    "bd": "0px rgb(255, 255, 255)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Sign in again",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "09-expired-390": {
+  "url": "/accounts/expired/",
+  "title": "Signed out - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "24px 20px",
+  "h1": {
+   "fs": "26px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [],
+  "btns": [
+   {
+    "t": "Sign in again",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "10-check-email-1280": {
+  "url": "/accounts/signup/check-email/",
+  "title": "Check your email - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 516,
+  "mainPad": "48px",
+  "h1": {
+   "fs": "26px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "auth-art on-dark",
+    "w": 640,
+    "pad": "48px",
+    "rad": "0px",
+    "bd": "0px rgb(255, 255, 255)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Go to sign in",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css"
+  ],
+  "inlineStyles": 0,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "10-check-email-390": {
+  "url": "/accounts/signup/check-email/",
+  "title": "Check your email - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "24px 20px",
+  "h1": {
+   "fs": "26px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [],
+  "btns": [
+   {
+    "t": "Go to sign in",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css"
+  ],
+  "inlineStyles": 0,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "11-404-1280": {
+  "url": "/no-such-page/",
+  "title": "Page not found at /no-such-page/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 1264,
+  "mainPad": "0px",
+  "h1": {
+   "fs": "32px",
+   "fw": "700",
+   "ff": "Times"
+  },
+  "cards": [],
+  "btns": [],
+  "nonManrope": [
+   "SMALL.:Times",
+   "TH.:Times",
+   "TD.:Times",
+   "TH.:Times",
+   "TD.:Times"
+  ],
+  "bodyFont": "Times",
+  "dl": [],
+  "stylesheets": [],
+  "inlineStyles": 0,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "11-404-390": {
+  "url": "/no-such-page/",
+  "title": "Page not found at /no-such-page/",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 374,
+  "mainPad": "0px",
+  "h1": {
+   "fs": "32px",
+   "fw": "700",
+   "ff": "Times"
+  },
+  "cards": [],
+  "btns": [],
+  "nonManrope": [
+   "SMALL.:Times",
+   "TH.:Times",
+   "TD.:Times",
+   "TH.:Times",
+   "TD.:Times"
+  ],
+  "bodyFont": "Times",
+  "dl": [],
+  "stylesheets": [],
+  "inlineStyles": 0,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "12-consent-1280": {
+  "url": "/consent/",
+  "title": "How we handle your data - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 720,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 672,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Sign out",
+    "cls": "signout",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgb(201, 213, 238)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Agree and continue",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "No thanks",
+    "cls": "btn ghost",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgba(0, 0, 0, 0)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css"
+  ],
+  "inlineStyles": 2,
+  "unstyledInputs": [],
+  "under44": [
+   "consent:24"
+  ]
+ },
+ "12-consent-390": {
+  "url": "/consent/",
+  "title": "How we handle your data - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 64px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Sign out",
+    "cls": "signout",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgb(201, 213, 238)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Agree and continue",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "No thanks",
+    "cls": "btn ghost",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgba(0, 0, 0, 0)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css"
+  ],
+  "inlineStyles": 2,
+  "unstyledInputs": [],
+  "under44": [
+   "consent:24"
+  ]
+ },
+ "13-consent-error-1280": {
+  "url": "/consent/",
+  "title": "How we handle your data - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 720,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 672,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Sign out",
+    "cls": "signout",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgb(201, 213, 238)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Agree and continue",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "No thanks",
+    "cls": "btn ghost",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgba(0, 0, 0, 0)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css"
+  ],
+  "inlineStyles": 2,
+  "unstyledInputs": [],
+  "under44": [
+   "consent:24"
+  ]
+ },
+ "13-consent-error-390": {
+  "url": "/consent/",
+  "title": "How we handle your data - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 64px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Sign out",
+    "cls": "signout",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgb(201, 213, 238)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Agree and continue",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "No thanks",
+    "cls": "btn ghost",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgba(0, 0, 0, 0)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css"
+  ],
+  "inlineStyles": 2,
+  "unstyledInputs": [],
+  "under44": [
+   "consent:24"
+  ]
+ },
+ "14-step1-1280": {
+  "url": "/onboarding/step-1/",
+  "title": "About you - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 720,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 672,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Sign out",
+    "cls": "signout",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgb(201, 213, 238)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Save and continue",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css"
+  ],
+  "inlineStyles": 3,
+  "unstyledInputs": [
+   "file#slip"
+  ],
+  "under44": [
+   "slip:1"
+  ]
+ },
+ "14-step1-390": {
+  "url": "/onboarding/step-1/",
+  "title": "About you - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 64px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Sign out",
+    "cls": "signout",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgb(201, 213, 238)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Save and continue",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css"
+  ],
+  "inlineStyles": 3,
+  "unstyledInputs": [
+   "file#slip"
+  ],
+  "under44": [
+   "slip:1"
+  ]
+ },
+ "15-step1-errors-1280": {
+  "url": "/onboarding/step-1/",
+  "title": "About you - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 720,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 672,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Sign out",
+    "cls": "signout",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgb(201, 213, 238)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Save and continue",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css"
+  ],
+  "inlineStyles": 4,
+  "unstyledInputs": [
+   "file#slip"
+  ],
+  "under44": [
+   "Enter your full name:21",
+   "Enter your age.:21",
+   "Enter your monthly s:21",
+   "Enter your annual CT:21",
+   "Add your salary slip:21",
+   "slip:1"
+  ]
+ },
+ "15-step1-errors-390": {
+  "url": "/onboarding/step-1/",
+  "title": "About you - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 64px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Sign out",
+    "cls": "signout",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgb(201, 213, 238)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Save and continue",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css"
+  ],
+  "inlineStyles": 4,
+  "unstyledInputs": [
+   "file#slip"
+  ],
+  "under44": [
+   "Enter your full name:21",
+   "Enter your age.:21",
+   "Enter your monthly s:21",
+   "Enter your annual CT:21",
+   "Add your salary slip:43",
+   "slip:1"
+  ]
+ },
+ "16-step1-ctc-warning-1280": {
+  "url": "/onboarding/step-1/",
+  "title": "About you - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 720,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 672,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Sign out",
+    "cls": "signout",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgb(201, 213, 238)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Save and continue",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css"
+  ],
+  "inlineStyles": 3,
+  "unstyledInputs": [
+   "file#slip"
+  ],
+  "under44": [
+   "slip:1"
+  ]
+ },
+ "16-step1-ctc-warning-390": {
+  "url": "/onboarding/step-1/",
+  "title": "About you - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 64px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Sign out",
+    "cls": "signout",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgb(201, 213, 238)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Save and continue",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css"
+  ],
+  "inlineStyles": 3,
+  "unstyledInputs": [
+   "file#slip"
+  ],
+  "under44": [
+   "slip:1"
+  ]
+ },
+ "17-step2-1280": {
+  "url": "/onboarding/step-2/",
+  "title": "Add your data - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 720,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 672,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 672,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Sign out",
+    "cls": "signout",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgb(201, 213, 238)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Skip for now",
+    "cls": "btn ghost",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgba(0, 0, 0, 0)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Go to dashboard",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css"
+  ],
+  "inlineStyles": 2,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "17-step2-390": {
+  "url": "/onboarding/step-2/",
+  "title": "Add your data - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 64px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Sign out",
+    "cls": "signout",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgb(201, 213, 238)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Skip for now",
+    "cls": "btn ghost",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgba(0, 0, 0, 0)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Go to dashboard",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css"
+  ],
+  "inlineStyles": 2,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "18-dashboard-empty-1280": {
+  "url": "/",
+  "title": "Dashboard - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 1048,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card dash-empty",
+    "w": 560,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Finish step 2",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Add an expense",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "dashboard/dashboard.css"
+  ],
+  "inlineStyles": 0,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "18-dashboard-empty-390": {
+  "url": "/",
+  "title": "Dashboard - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 96px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card dash-empty",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Finish step 2",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Add an expense",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "dashboard/dashboard.css"
+  ],
+  "inlineStyles": 0,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "19-expenses-empty-1280": {
+  "url": "/expenses/",
+  "title": "Expenses - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 1048,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 569,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 407,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "‹",
+    "cls": "btn secondary sm",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 36,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Add expense",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "ledger/ledger.css"
+  ],
+  "inlineStyles": 0,
+  "unstyledInputs": [],
+  "under44": [
+   "‹:36"
+  ]
+ },
+ "19-expenses-empty-390": {
+  "url": "/expenses/",
+  "title": "Expenses - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 96px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "‹",
+    "cls": "btn secondary sm",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Add expense",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "ledger/ledger.css"
+  ],
+  "inlineStyles": 0,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "20-investments-empty-1280": {
+  "url": "/investments/",
+  "title": "Investments - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 1048,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card dash-empty inv-empty",
+    "w": 560,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Upload SIP file",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Upload stock file",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Import a SIP file",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Import a stock file",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "dashboard/dashboard.css"
+  ],
+  "inlineStyles": 0,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "20-investments-empty-390": {
+  "url": "/investments/",
+  "title": "Investments - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 96px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card dash-empty inv-empty",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Upload SIP file",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Upload stock file",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Import a SIP file",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Import a stock file",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "dashboard/dashboard.css"
+  ],
+  "inlineStyles": 0,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "21-imports-1280": {
+  "url": "/imports/",
+  "title": "Imports - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 1048,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Check file",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css"
+  ],
+  "inlineStyles": 0,
+  "unstyledInputs": [
+   "file#statement"
+  ],
+  "under44": [
+   "kind:13",
+   "kind:13",
+   "template:21",
+   "kind:13",
+   "template:21",
+   "statement:21"
+  ]
+ },
+ "21-imports-390": {
+  "url": "/imports/",
+  "title": "Imports - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 96px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Check file",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css"
+  ],
+  "inlineStyles": 0,
+  "unstyledInputs": [
+   "file#statement"
+  ],
+  "under44": [
+   "kind:13",
+   "kind:13",
+   "template:21",
+   "kind:13",
+   "template:21",
+   "statement:21"
+  ]
+ },
+ "22-imports-template-1280": {
+  "url": "/imports/template/",
+  "title": "Bank statement template - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 1048,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Download the template (C",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Back to imports",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "imports/template.css"
+  ],
+  "inlineStyles": 2,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "22-imports-template-390": {
+  "url": "/imports/template/",
+  "title": "Bank statement template - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 96px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Download the template (C",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Back to imports",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "imports/template.css"
+  ],
+  "inlineStyles": 2,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "23-imports-pdf-1280": {
+  "url": "/imports/pdf/",
+  "title": "PDF statements - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 1048,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Download the bank templa",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "See how the template wor",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Upload a CSV or XLSX",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [],
+  "under44": [
+   "Enter expenses by ha:19"
+  ]
+ },
+ "23-imports-pdf-390": {
+  "url": "/imports/pdf/",
+  "title": "PDF statements - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 96px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Download the bank templa",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "See how the template wor",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Upload a CSV or XLSX",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [],
+  "under44": [
+   "Enter expenses by ha:19"
+  ]
+ },
+ "24-account-1280": {
+  "url": "/account/",
+  "title": "Account - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 1048,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card danger-zone",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(233, 167, 160)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Delete slip",
+    "cls": "btn ghost sm",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgba(0, 0, 0, 0)",
+    "col": "rgb(31, 58, 95)",
+    "h": 36,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Delete everything…",
+    "cls": "btn danger-o",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(180, 35, 24)",
+    "col": "rgb(180, 35, 24)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [
+   {
+    "cls": "kv",
+    "ml": "40px",
+    "disp": "block"
+   }
+  ],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "privacy/privacy.css"
+  ],
+  "inlineStyles": 2,
+  "unstyledInputs": [],
+  "under44": [
+   "Download your slip:24",
+   "Delete slip:36",
+   "Read the privacy not:22"
+  ]
+ },
+ "24-account-390": {
+  "url": "/account/",
+  "title": "Account - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 96px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card danger-zone",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(233, 167, 160)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Delete slip",
+    "cls": "btn ghost sm",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgba(0, 0, 0, 0)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Delete everything…",
+    "cls": "btn danger-o",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(180, 35, 24)",
+    "col": "rgb(180, 35, 24)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [
+   {
+    "cls": "kv",
+    "ml": "40px",
+    "disp": "block"
+   }
+  ],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "privacy/privacy.css"
+  ],
+  "inlineStyles": 2,
+  "unstyledInputs": [],
+  "under44": [
+   "Download your slip:24",
+   "Read the privacy not:22"
+  ]
+ },
+ "dialog-1280": {
+  "w": 520,
+  "shadow": "rgba(15, 27, 45, 0.3) 0px 12px 40px 0px",
+  "rad": "12px",
+  "open": true
+ },
+ "dialog-390": {
+  "w": 358,
+  "shadow": "rgba(15, 27, 45, 0.3) 0px 12px 40px 0px",
+  "rad": "12px",
+  "open": true
+ },
+ "25-delete-all-page-1280": {
+  "url": "/account/delete-all/",
+  "title": "Delete everything - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 1048,
+  "mainPad": "32px 24px 64px",
+  "h1": null,
+  "cards": [
+   {
+    "cls": "card confirm-card",
+    "w": 520,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Delete all my data",
+    "cls": "btn danger",
+    "bg": "rgb(180, 35, 24)",
+    "bd": "2px rgb(180, 35, 24)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Keep my data",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "privacy/privacy.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "25-delete-all-page-390": {
+  "url": "/account/delete-all/",
+  "title": "Delete everything - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 96px",
+  "h1": null,
+  "cards": [
+   {
+    "cls": "card confirm-card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Delete all my data",
+    "cls": "btn danger",
+    "bg": "rgb(180, 35, 24)",
+    "bd": "2px rgb(180, 35, 24)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Keep my data",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "privacy/privacy.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "26-expenses-add-errors-1280": {
+  "url": "/expenses/",
+  "title": "Expenses - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 1048,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 569,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 407,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "‹",
+    "cls": "btn secondary sm",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 36,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Add expense",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "ledger/ledger.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [],
+  "under44": [
+   "‹:36",
+   "Amount must be a num:21"
+  ]
+ },
+ "26-expenses-add-errors-390": {
+  "url": "/expenses/",
+  "title": "Expenses - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 96px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "‹",
+    "cls": "btn secondary sm",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Add expense",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "ledger/ledger.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [],
+  "under44": [
+   "Amount must be a num:43"
+  ]
+ },
+ "27-expenses-with-data-1280": {
+  "url": "/expenses/",
+  "title": "Expenses - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 1048,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 569,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 407,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "‹",
+    "cls": "btn secondary sm",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 36,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Add expense",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "ledger/ledger.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [],
+  "under44": [
+   "‹:36",
+   "Enter a real date as:21"
+  ]
+ },
+ "27-expenses-with-data-390": {
+  "url": "/expenses/",
+  "title": "Expenses - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 96px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "‹",
+    "cls": "btn secondary sm",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Add expense",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "ledger/ledger.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [],
+  "under44": [
+   "Enter a real date as:43"
+  ]
+ },
+ "28-import-unknown-columns-result-1280": {
+  "url": "/imports/d3430aa9-e615-4439-bb75-602fe3613749/mapping/",
+  "title": "Match your columns - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 1048,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Continue to review",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Back to imports",
+    "cls": "btn ghost",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgba(0, 0, 0, 0)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "imports/preview.css"
+  ],
+  "inlineStyles": 0,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "28-import-unknown-columns-result-390": {
+  "url": "/imports/d3430aa9-e615-4439-bb75-602fe3613749/mapping/",
+  "title": "Match your columns - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 96px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Continue to review",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Back to imports",
+    "cls": "btn ghost",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgba(0, 0, 0, 0)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "imports/preview.css"
+  ],
+  "inlineStyles": 0,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "29-import-badrows-result-1280": {
+  "url": "/imports/969cf282-c5ba-4047-a3a1-566617a19983/mapping/",
+  "title": "Match your columns - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 1048,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Continue to review",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Back to imports",
+    "cls": "btn ghost",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgba(0, 0, 0, 0)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "imports/preview.css"
+  ],
+  "inlineStyles": 0,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "29-import-badrows-result-390": {
+  "url": "/imports/969cf282-c5ba-4047-a3a1-566617a19983/mapping/",
+  "title": "Match your columns - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 96px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Continue to review",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Back to imports",
+    "cls": "btn ghost",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgba(0, 0, 0, 0)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "imports/preview.css"
+  ],
+  "inlineStyles": 0,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "30-imports-with-waiting-batch-1280": {
+  "url": "/imports/",
+  "title": "Imports - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 1048,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Check file",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Review and confirm",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Cancel and delete file",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css"
+  ],
+  "inlineStyles": 15,
+  "unstyledInputs": [
+   "file#statement"
+  ],
+  "under44": [
+   "kind:13",
+   "kind:13",
+   "template:21",
+   "kind:13",
+   "template:21",
+   "statement:21"
+  ]
+ },
+ "30-imports-with-waiting-batch-390": {
+  "url": "/imports/",
+  "title": "Imports - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 96px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Check file",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Review and confirm",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Cancel and delete file",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css"
+  ],
+  "inlineStyles": 15,
+  "unstyledInputs": [
+   "file#statement"
+  ],
+  "under44": [
+   "kind:13",
+   "kind:13",
+   "template:21",
+   "kind:13",
+   "template:21",
+   "statement:21"
+  ]
+ },
+ "31-import-preview-problems-1280": {
+  "url": "/imports/969cf282-c5ba-4047-a3a1-566617a19983/preview/",
+  "title": "Review your import - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 1048,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Save tags",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Import 3 rows, skip 3",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Fix the file and upload ",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Enter expenses by hand",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Cancel and delete file",
+    "cls": "btn ghost",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgba(0, 0, 0, 0)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [
+   "OPTION.:Arial",
+   "OPTION.:Arial",
+   "OPTION.:Arial",
+   "OPTION.:Arial",
+   "OPTION.:Arial"
+  ],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [
+   {
+    "cls": "counts",
+    "ml": "0px",
+    "disp": "grid"
+   },
+   {
+    "cls": "counts",
+    "ml": "0px",
+    "disp": "grid"
+   }
+  ],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "imports/preview.css"
+  ],
+  "inlineStyles": 3,
+  "unstyledInputs": [],
+  "under44": [
+   "Change column matche:19",
+   "Problems only:22",
+   "acknowledge_skip:24"
+  ]
+ },
+ "31-import-preview-problems-390": {
+  "url": "/imports/969cf282-c5ba-4047-a3a1-566617a19983/preview/",
+  "title": "Review your import - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 96px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Save tags",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Import 3 rows, skip 3",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Fix the file and upload ",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Enter expenses by hand",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Cancel and delete file",
+    "cls": "btn ghost",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgba(0, 0, 0, 0)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [
+   "OPTION.:Arial",
+   "OPTION.:Arial",
+   "OPTION.:Arial",
+   "OPTION.:Arial",
+   "OPTION.:Arial"
+  ],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [
+   {
+    "cls": "counts",
+    "ml": "0px",
+    "disp": "grid"
+   },
+   {
+    "cls": "counts",
+    "ml": "0px",
+    "disp": "grid"
+   }
+  ],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "imports/preview.css"
+  ],
+  "inlineStyles": 3,
+  "unstyledInputs": [],
+  "under44": [
+   "Change column matche:19",
+   "Problems only:22",
+   "acknowledge_skip:24"
+  ]
+ },
+ "32-import-bank-next-1280": {
+  "url": "/imports/d5ef5285-5c17-4fdf-8410-68c0a775b877/mapping/",
+  "title": "Match your columns - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 1048,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Continue to review",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Back to imports",
+    "cls": "btn ghost",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgba(0, 0, 0, 0)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "imports/preview.css"
+  ],
+  "inlineStyles": 0,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "32-import-bank-next-390": {
+  "url": "/imports/d5ef5285-5c17-4fdf-8410-68c0a775b877/mapping/",
+  "title": "Match your columns - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 96px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Continue to review",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Back to imports",
+    "cls": "btn ghost",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgba(0, 0, 0, 0)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "imports/preview.css"
+  ],
+  "inlineStyles": 0,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "33-import-bank-preview-after-mapping-1280": {
+  "url": "/imports/d5ef5285-5c17-4fdf-8410-68c0a775b877/preview/",
+  "title": "Review your import - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 1048,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Save tags",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Import 10 rows",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Fix the file and upload ",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Enter expenses by hand",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Cancel and delete file",
+    "cls": "btn ghost",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgba(0, 0, 0, 0)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [
+   "OPTION.:Arial",
+   "OPTION.:Arial",
+   "OPTION.:Arial",
+   "OPTION.:Arial",
+   "OPTION.:Arial"
+  ],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [
+   {
+    "cls": "counts",
+    "ml": "0px",
+    "disp": "grid"
+   },
+   {
+    "cls": "counts",
+    "ml": "0px",
+    "disp": "grid"
+   }
+  ],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "imports/preview.css"
+  ],
+  "inlineStyles": 2,
+  "unstyledInputs": [],
+  "under44": [
+   "Change column matche:19"
+  ]
+ },
+ "33-import-bank-preview-after-mapping-390": {
+  "url": "/imports/d5ef5285-5c17-4fdf-8410-68c0a775b877/preview/",
+  "title": "Review your import - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 96px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Save tags",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Import 10 rows",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Fix the file and upload ",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Enter expenses by hand",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Cancel and delete file",
+    "cls": "btn ghost",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgba(0, 0, 0, 0)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [
+   "OPTION.:Arial",
+   "OPTION.:Arial",
+   "OPTION.:Arial",
+   "OPTION.:Arial",
+   "OPTION.:Arial"
+  ],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [
+   {
+    "cls": "counts",
+    "ml": "0px",
+    "disp": "grid"
+   },
+   {
+    "cls": "counts",
+    "ml": "0px",
+    "disp": "grid"
+   }
+  ],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "imports/preview.css"
+  ],
+  "inlineStyles": 2,
+  "unstyledInputs": [],
+  "under44": [
+   "Change column matche:19"
+  ]
+ },
+ "34-import-bank-done-1280": {
+  "url": "/imports/",
+  "title": "Imports - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 1048,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Check file",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [
+   "file#statement"
+  ],
+  "under44": [
+   "kind:13",
+   "kind:13",
+   "template:21",
+   "kind:13",
+   "template:21",
+   "statement:21"
+  ]
+ },
+ "34-import-bank-done-390": {
+  "url": "/imports/",
+  "title": "Imports - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 96px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Check file",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [
+   "file#statement"
+  ],
+  "under44": [
+   "kind:13",
+   "kind:13",
+   "template:21",
+   "kind:13",
+   "template:21",
+   "statement:21"
+  ]
+ },
+ "35-import-holdings-review-1280": {
+  "url": "/imports/7d6427dc-9191-4e11-b6b2-e725c518cdf9/holdings/",
+  "title": "Review your holdings import - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 1048,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Import 3 holdings",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Fix the file and upload ",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Cancel and delete file",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [
+   {
+    "cls": "counts",
+    "ml": "0px",
+    "disp": "grid"
+   }
+  ],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "imports/preview.css"
+  ],
+  "inlineStyles": 3,
+  "unstyledInputs": [
+   "date#as_of_date"
+  ],
+  "under44": [
+   "as_of_date:21"
+  ]
+ },
+ "35-import-holdings-review-390": {
+  "url": "/imports/7d6427dc-9191-4e11-b6b2-e725c518cdf9/holdings/",
+  "title": "Review your holdings import - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 96px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Import 3 holdings",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Fix the file and upload ",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Cancel and delete file",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [
+   {
+    "cls": "counts",
+    "ml": "0px",
+    "disp": "grid"
+   }
+  ],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "imports/preview.css"
+  ],
+  "inlineStyles": 3,
+  "unstyledInputs": [
+   "date#as_of_date"
+  ],
+  "under44": [
+   "as_of_date:21"
+  ]
+ },
+ "36-import-holdings-done-1280": {
+  "url": "/investments/",
+  "title": "Investments - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 1048,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card kpi",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card inv-group",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Upload SIP file",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Upload stock file",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "dashboard/dashboard.css"
+  ],
+  "inlineStyles": 0,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "36-import-holdings-done-390": {
+  "url": "/investments/",
+  "title": "Investments - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 96px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card kpi",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card inv-group",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Upload SIP file",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Upload stock file",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "dashboard/dashboard.css"
+  ],
+  "inlineStyles": 0,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "37-dashboard-data-1280": {
+  "url": "/",
+  "title": "Dashboard - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 1048,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card dash-empty",
+    "w": 560,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card dash-inv",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card dash-trend",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Add your data",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Add an expense",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Dec 2026",
+    "cls": "btn sm secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 48,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "All time",
+    "cls": "btn sm active",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 48,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "dashboard/dashboard.css"
+  ],
+  "inlineStyles": 2,
+  "unstyledInputs": [],
+  "under44": [
+   "See SIPs and stocks :19"
+  ]
+ },
+ "37-dashboard-data-390": {
+  "url": "/",
+  "title": "Dashboard - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 96px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card dash-empty",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card dash-inv",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card dash-trend",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Add your data",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Add an expense",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Dec 2026",
+    "cls": "btn sm secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "All time",
+    "cls": "btn sm active",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "dashboard/dashboard.css"
+  ],
+  "inlineStyles": 2,
+  "unstyledInputs": [],
+  "under44": [
+   "See SIPs and stocks :19"
+  ]
+ },
+ "38-investments-data-1280": {
+  "url": "/investments/",
+  "title": "Investments - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 1048,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card kpi",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card inv-group",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Upload SIP file",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Upload stock file",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "dashboard/dashboard.css"
+  ],
+  "inlineStyles": 0,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "38-investments-data-390": {
+  "url": "/investments/",
+  "title": "Investments - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 96px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card kpi",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card inv-group",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Upload SIP file",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Upload stock file",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "dashboard/dashboard.css"
+  ],
+  "inlineStyles": 0,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "39-expenses-data-imported-1280": {
+  "url": "/expenses/",
+  "title": "Expenses - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 1048,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 569,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 407,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "‹",
+    "cls": "btn secondary sm",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 36,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Add expense",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "ledger/ledger.css"
+  ],
+  "inlineStyles": 0,
+  "unstyledInputs": [],
+  "under44": [
+   "‹:36"
+  ]
+ },
+ "39-expenses-data-imported-390": {
+  "url": "/expenses/",
+  "title": "Expenses - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 96px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "‹",
+    "cls": "btn secondary sm",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Add expense",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "ledger/ledger.css"
+  ],
+  "inlineStyles": 0,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "40-imports-confirmed-list-1280": {
+  "url": "/imports/",
+  "title": "Imports - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 1048,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Check file",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [
+   "file#statement"
+  ],
+  "under44": [
+   "kind:13",
+   "kind:13",
+   "template:21",
+   "kind:13",
+   "template:21",
+   "statement:21"
+  ]
+ },
+ "40-imports-confirmed-list-390": {
+  "url": "/imports/",
+  "title": "Imports - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 96px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Check file",
+    "cls": "btn",
+    "bg": "rgb(31, 58, 95)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [
+   "file#statement"
+  ],
+  "under44": [
+   "kind:13",
+   "kind:13",
+   "template:21",
+   "kind:13",
+   "template:21",
+   "statement:21"
+  ]
+ },
+ "41-account-final-1280": {
+  "url": "/account/",
+  "title": "Account - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 1048,
+  "mainPad": "32px 24px 64px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card danger-zone",
+    "w": 1000,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(233, 167, 160)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Delete slip",
+    "cls": "btn ghost sm",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgba(0, 0, 0, 0)",
+    "col": "rgb(31, 58, 95)",
+    "h": 36,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Delete everything…",
+    "cls": "btn danger-o",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(180, 35, 24)",
+    "col": "rgb(180, 35, 24)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [
+   {
+    "cls": "kv",
+    "ml": "40px",
+    "disp": "block"
+   }
+  ],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "privacy/privacy.css"
+  ],
+  "inlineStyles": 2,
+  "unstyledInputs": [],
+  "under44": [
+   "Download your slip:24",
+   "Delete slip:36",
+   "Read the privacy not:22"
+  ]
+ },
+ "41-account-final-390": {
+  "url": "/account/",
+  "title": "Account - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 96px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   },
+   {
+    "cls": "card danger-zone",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(233, 167, 160)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Delete slip",
+    "cls": "btn ghost sm",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "2px rgba(0, 0, 0, 0)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "14px",
+    "rad": "8px"
+   },
+   {
+    "t": "Delete everything…",
+    "cls": "btn danger-o",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(180, 35, 24)",
+    "col": "rgb(180, 35, 24)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [
+   {
+    "cls": "kv",
+    "ml": "40px",
+    "disp": "block"
+   }
+  ],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "privacy/privacy.css"
+  ],
+  "inlineStyles": 2,
+  "unstyledInputs": [],
+  "under44": [
+   "Download your slip:24",
+   "Read the privacy not:22"
+  ]
+ },
+ "42-413-1280": {
+  "url": "/imports/",
+  "title": "File too large - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 576,
+  "mainPad": "0px 16px",
+  "h1": {
+   "fs": "28px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [],
+  "btns": [
+   {
+    "t": "Go back",
+    "cls": "btn secondary",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "0px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 22,
+    "fw": "700",
+    "fs": "16px",
+    "rad": "0px"
+   },
+   {
+    "t": "Back to dashboard",
+    "cls": "btn secondary",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "0px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 22,
+    "fw": "700",
+    "fs": "16px",
+    "rad": "0px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [],
+  "under44": [
+   "Go back:22",
+   "Back to dashboard:22"
+  ]
+ },
+ "42-413-390": {
+  "url": "/imports/",
+  "title": "File too large - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "0px 16px",
+  "h1": {
+   "fs": "24px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [],
+  "btns": [
+   {
+    "t": "Go back",
+    "cls": "btn secondary",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "0px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 22,
+    "fw": "700",
+    "fs": "16px",
+    "rad": "0px"
+   },
+   {
+    "t": "Back to dashboard",
+    "cls": "btn secondary",
+    "bg": "rgba(0, 0, 0, 0)",
+    "bd": "0px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 22,
+    "fw": "700",
+    "fs": "16px",
+    "rad": "0px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [],
+  "under44": [
+   "Go back:22",
+   "Back to dashboard:22"
+  ]
+ }
+}

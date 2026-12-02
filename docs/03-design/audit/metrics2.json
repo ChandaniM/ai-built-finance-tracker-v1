@@ -1,0 +1,200 @@
+{
+ "76-delete-all-error-1280": {
+  "url": "/account/delete-all/",
+  "title": "Delete everything - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 1048,
+  "mainPad": "32px 24px 64px",
+  "h1": null,
+  "cards": [
+   {
+    "cls": "card confirm-card",
+    "w": 520,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Delete all my data",
+    "cls": "btn danger",
+    "bg": "rgb(180, 35, 24)",
+    "bd": "2px rgb(180, 35, 24)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Keep my data",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "privacy/privacy.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "76-delete-all-error-390": {
+  "url": "/account/delete-all/",
+  "title": "Delete everything - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "20px 16px 96px",
+  "h1": null,
+  "cards": [
+   {
+    "cls": "card confirm-card",
+    "w": 358,
+    "pad": "24px",
+    "rad": "12px",
+    "bd": "1px rgb(213, 220, 228)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Delete all my data",
+    "cls": "btn danger",
+    "bg": "rgb(180, 35, 24)",
+    "bd": "2px rgb(180, 35, 24)",
+    "col": "rgb(255, 255, 255)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   },
+   {
+    "t": "Keep my data",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css",
+   "css/onboarding.css",
+   "privacy/privacy.css"
+  ],
+  "inlineStyles": 1,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "77-deleted-receipt-1280": {
+  "url": "/account/deleted/",
+  "title": "Your data has been deleted - Finance Tracker",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "mainW": 516,
+  "mainPad": "48px",
+  "h1": {
+   "fs": "26px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [
+   {
+    "cls": "auth-art on-dark",
+    "w": 640,
+    "pad": "48px",
+    "rad": "0px",
+    "bd": "0px rgb(255, 255, 255)"
+   }
+  ],
+  "btns": [
+   {
+    "t": "Start fresh",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css"
+  ],
+  "inlineStyles": 0,
+  "unstyledInputs": [],
+  "under44": []
+ },
+ "77-deleted-receipt-390": {
+  "url": "/account/deleted/",
+  "title": "Your data has been deleted - Finance Tracker",
+  "scrollW": 390,
+  "innerW": 390,
+  "mainW": 390,
+  "mainPad": "24px 20px",
+  "h1": {
+   "fs": "26px",
+   "fw": "800",
+   "ff": "Manrope, system-ui, "
+  },
+  "cards": [],
+  "btns": [
+   {
+    "t": "Start fresh",
+    "cls": "btn secondary",
+    "bg": "rgb(255, 255, 255)",
+    "bd": "2px rgb(31, 58, 95)",
+    "col": "rgb(31, 58, 95)",
+    "h": 44,
+    "fw": "700",
+    "fs": "15px",
+    "rad": "8px"
+   }
+  ],
+  "nonManrope": [],
+  "bodyFont": "Manrope, system-ui, -appl",
+  "dl": [],
+  "stylesheets": [
+   "css/fonts.css",
+   "css/tokens.css",
+   "css/base.css",
+   "css/forms.css"
+  ],
+  "inlineStyles": 0,
+  "unstyledInputs": [],
+  "under44": []
+ }
+}
