@@ -2,6 +2,6 @@
 {% block title %}Check your email - Finance Tracker{% endblock %}
 {% block content %}
 <h1>Check your email</h1>
-<div class="callout ok" role="status"><div>If an account exists for <b style="display:inline">{{ email }}</b>, a reset link is on its way. It works once, for {{ minutes }} minutes.</div></div>
-<a class="btn secondary" href="{% url 'accounts:login' %}">Back to sign in</a>
+<div class="alert alert--success mt-4" role="status">{% include "_icon.html" with kind="success" %}<div>If an account exists for <b class="wrap b-inline">{{ email }}</b>, a reset link is on its way. It works once, for {{ minutes }} minutes.</div></div>
+<div class="mt-4"><a class="btn btn--secondary" href="{% url 'accounts:login' %}">Back to sign in</a></div>
 {% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Something went wrong - Finance Tracker{% endblock %}
+{% block page_class %} page--narrow{% endblock %}
+{% block content %}
+<section class="card"><div class="empty-state">
+  <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 6l19 33H5z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M24 19v10M24 34v1" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+  <h1>Something went wrong on our side</h1>
+  <p>Your data was not changed by this error. Please try again in a moment.</p>
+  <div class="btn-row btn-row--center"><a class="btn" href="/">Back to dashboard</a></div>
+</div></section>
+{% endblock %}

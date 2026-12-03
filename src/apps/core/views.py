@@ -58,6 +58,19 @@ def make_section(key: str):
     return view
 
 
+def server_error(request: HttpRequest) -> HttpResponse:
+    """Styled 500 page. Django's default 500 view renders without a request, so there is no signed-in
+    shell. This one tries the shell version (sidebar when signed in) and falls back to a standalone page
+    if rendering the shell itself fails (for example the database is down)."""
+    from django.template.loader import render_to_string
+
+    try:
+        html = render_to_string("500.html", request=request)
+    except Exception:
+        html = render_to_string("500_plain.html")
+    return HttpResponse(html, status=500)
+
+
 def health(request: HttpRequest) -> JsonResponse:
     """Liveness plus database check. Returns no user data."""
     try:

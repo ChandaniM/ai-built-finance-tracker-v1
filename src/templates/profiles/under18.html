@@ -1,13 +1,13 @@
 {% extends "base.html" %}
 {% block title %}You must be 18 or older - Finance Tracker{% endblock %}
+{% block page_class %} page--narrow{% endblock %}
 {% block content %}
-<div class="card narrow-card" role="alert">
-  <p class="micro">Step 1 of 2</p>
-  <h1 style="margin:6px 0 12px">You must be 18 or older</h1>
+<div class="page-head"><div><p class="micro">Step 1 of 2</p><h1>You must be 18 or older</h1></div></div>
+<div class="card" role="alert">
   <p>Finance Tracker is for adults only. <b>Nothing you entered has been saved</b>, and the form has been cleared.</p>
-  <div class="btn-row" style="margin-top:20px">
+  <div class="btn-row mt-5">
     <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn" type="submit">Sign out</button></form>
-    <a class="btn secondary" href="{% url 'profiles:step1' %}">I entered the wrong age</a>
+    <a class="btn btn--secondary" href="{% url 'profiles:step1' %}">I entered the wrong age</a>
   </div>
 </div>
 {% endblock %}

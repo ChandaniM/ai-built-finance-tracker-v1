@@ -3,7 +3,7 @@
   <label for="{{ id }}">{{ label }}</label>
   {% if password %}<div class="pwd">{% endif %}
   <input class="input" id="{{ id }}" name="{{ name }}" type="{{ type }}"{% if autocomplete %} autocomplete="{{ autocomplete }}"{% endif %}{% if value %} value="{{ value }}"{% endif %}{% if errors %} aria-invalid="true"{% endif %}{% if hint or errors %} aria-describedby="{% if hint %}{{ id }}-h{% endif %}{% if hint and errors %} {% endif %}{% if errors %}{{ id }}-e{% endif %}"{% endif %}{% if type == "email" %} autocapitalize="none" spellcheck="false"{% endif %}>
-  {% if password %}<button type="button" class="btn ghost sm" data-showpw="{{ id }}" aria-pressed="false" hidden>Show</button></div>{% endif %}
+  {% if password %}<button type="button" class="btn btn--link btn--sm" data-showpw="{{ id }}" aria-pressed="false" hidden>Show</button></div>{% endif %}
   {% if hint %}<div class="hint" id="{{ id }}-h">{{ hint }}</div>{% endif %}
   {% if errors %}<div class="err" id="{{ id }}-e"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5v4M8 10.8v.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>{{ errors.0 }}</span></div>{% endif %}
 </div>

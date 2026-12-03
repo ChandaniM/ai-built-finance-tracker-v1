@@ -6,6 +6,6 @@
 <form method="post" novalidate>
   {% csrf_token %}
   {% include "accounts/_field.html" with id="password" name="password" label="New password" type="password" password=True errors=form.password.errors autocomplete="new-password" %}
-  <button class="btn" style="width:100%">Save new password</button>
+  <button class="btn btn--block" type="submit">Save new password</button>
 </form>
 {% endblock %}

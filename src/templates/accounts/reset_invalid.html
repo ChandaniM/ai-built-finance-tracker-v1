@@ -2,6 +2,6 @@
 {% block title %}Link not valid - Finance Tracker{% endblock %}
 {% block content %}
 <h1>This link no longer works</h1>
-<div class="callout warn" role="status"><div>Reset links work once and expire after {{ minutes|default:30 }} minutes. Ask for a new one.</div></div>
-<a class="btn" href="{% url 'accounts:reset' %}" style="width:100%">Send a new link</a>
+<div class="alert alert--warn mt-4" role="status">{% include "_icon.html" with kind="warn" %}<div>Reset links work once and expire after {{ minutes|default:30 }} minutes. Ask for a new one.</div></div>
+<a class="btn btn--block mt-4" href="{% url 'accounts:reset' %}">Send a new link</a>
 {% endblock %}

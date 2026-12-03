@@ -3,17 +3,17 @@
 {% block content %}
 <h1>Welcome back</h1>
 <p class="muted">Sign in to see your dashboard.</p>
-{% if messages %}{% for m in messages %}<div class="callout ok" role="status"><div>{{ m }}</div></div>{% endfor %}{% endif %}
+{% if messages %}<div class="alerts mt-4">{% for m in messages %}<div class="alert alert--success" role="status">{% include "_icon.html" with kind="success" %}<div>{{ m }}</div></div>{% endfor %}</div>{% endif %}
 <form method="post" novalidate>
   {% csrf_token %}
   {% if lockout_message or form.non_field_errors %}
-  <div class="callout err-c" role="alert" id="errsum" tabindex="-1"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.5l8 14H2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 8v4M10 14v.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><div><b>{% if lockout_message %}{{ lockout_message }}{% else %}{{ form.non_field_errors.0 }}{% endif %}</b></div></div>
+  <div class="alert alert--error" role="alert" id="errsum" tabindex="-1">{% include "_icon.html" with kind="error" %}<div><b>{% if lockout_message %}{{ lockout_message }}{% else %}{{ form.non_field_errors.0 }}{% endif %}</b></div></div>
   {% endif %}
   {% include "accounts/_field.html" with id="email" name="username" label="Email" type="email" value=form.username.value errors=form.username.errors autocomplete="email" %}
   {% include "accounts/_field.html" with id="password" name="password" label="Password" type="password" password=True errors=form.password.errors autocomplete="current-password" %}
-  <p class="small" style="margin:-8px 0 20px"><a href="{% url 'accounts:reset' %}">Forgot your password?</a></p>
-  <button class="btn" style="width:100%">Sign in</button>
+  <p class="small"><a class="lnk" href="{% url 'accounts:reset' %}">Forgot your password?</a></p>
+  <button class="btn btn--block" type="submit">Sign in</button>
   {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
 </form>
-<p class="switch">New here? <a href="{% url 'accounts:signup' %}">Create an account</a></p>
+<p class="switch">New here? <a class="lnk" href="{% url 'accounts:signup' %}">Create an account</a></p>
 {% endblock %}

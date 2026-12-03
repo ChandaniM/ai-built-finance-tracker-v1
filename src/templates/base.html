@@ -6,9 +6,7 @@
   <title>{% block title %}Finance Tracker{% endblock %}</title>
   <link rel="stylesheet" href="{% static 'css/fonts.css' %}">
   <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
-  <link rel="stylesheet" href="{% static 'css/base.css' %}">
-  <link rel="stylesheet" href="{% static 'css/forms.css' %}">
-  <link rel="stylesheet" href="{% static 'css/onboarding.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
   {% block head %}{% endblock %}
 </head>
 <body>
@@ -36,9 +34,11 @@
   </aside>{% endif %}
   <div class="content">
     <header class="topbar on-dark"><a class="brand" href="/"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect width="28" height="28" rx="8" fill="#fff"/><path d="M7 20V15M12 20V11M17 20V13M22 20V8" stroke="#1F3A5F" stroke-width="3" stroke-linecap="round"/></svg>Finance Tracker</a>{% if flat and user.is_authenticated %}<div class="who"><span class="em" title="{{ user.email }}">{{ user.email }}</span><form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="signout" type="submit">Sign out</button></form></div>{% endif %}</header>
-    <main id="main" tabindex="-1">
-{% if messages %}<ul class="msgs" aria-label="Notices">{% for m in messages %}<li><div class="callout {% if m.level_tag == 'success' %}ok{% elif m.level_tag == 'warning' %}warn{% else %}info{% endif %} nomargin" role="status"><div>{{ m }}</div></div></li>{% endfor %}</ul>{% endif %}
-{% if user.is_authenticated and not user.is_email_verified %}<div class="callout info nomargin" role="status"><div><b>Confirm your email</b>We sent a link to {{ user.email }}.</div><form method="post" action="{% url 'accounts:resend' %}">{% csrf_token %}<button class="btn secondary sm" type="submit">Send a new link</button></form></div>{% endif %}
+    <main id="main" class="page{% block page_class %}{% endblock %}" tabindex="-1">
+{% if messages or user.is_authenticated and not user.is_email_verified %}<div class="alerts">
+{% for m in messages %}{% if m.level_tag == 'success' %}<div class="alert alert--success" role="status">{% include "_icon.html" with kind="success" %}<div>{{ m }}</div></div>{% elif m.level_tag == 'warning' %}<div class="alert alert--warn" role="status">{% include "_icon.html" with kind="warn" %}<div>{{ m }}</div></div>{% elif m.level_tag == 'error' %}<div class="alert alert--error" role="alert">{% include "_icon.html" with kind="error" %}<div>{{ m }}</div></div>{% else %}<div class="alert alert--info" role="status">{% include "_icon.html" with kind="info" %}<div>{{ m }}</div></div>{% endif %}{% endfor %}
+{% if user.is_authenticated and not user.is_email_verified %}<div class="alert alert--info" role="status">{% include "_icon.html" with kind="info" %}<div><b>Confirm your email</b>We sent a link to {{ user.email }}.<form method="post" action="{% url 'accounts:resend' %}">{% csrf_token %}<button class="btn btn--secondary btn--sm" type="submit">Send a new link</button></form></div></div>{% endif %}
+</div>{% endif %}
 {% block content %}{% endblock %}
     </main>
   </div>

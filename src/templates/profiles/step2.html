@@ -1,22 +1,27 @@
 {% extends "base.html" %}
 {% block title %}Add your data - Finance Tracker{% endblock %}
+{% block page_class %} page--narrow{% endblock %}
 {% block content %}
-<div class="narrow-card">
-<ol class="stepper" aria-label="Setup progress"><li class="done"><span class="dot">✓</span>Your details<span class="sr"> (done)</span></li><li aria-current="step"><span class="dot">2</span>Add your data<span class="sr"> (current step)</span></li></ol>
 <div class="page-head"><div><h1>Add your data</h1><p>Everything here is optional. Skip now and finish later; your progress is saved.</p></div><span class="saved">Step 1 saved</span></div>
+<ol class="stepper" aria-label="Setup progress"><li class="done"><span class="dot">✓</span>Your details<span class="sr"> (done)</span></li><li aria-current="step"><span class="dot">2</span>Add your data<span class="sr"> (current step)</span></li></ol>
+<div class="grid">
 <section class="card" aria-labelledby="up-h">
   <h2 id="up-h">Upload files</h2>
   <p class="muted small">CSV or XLSX. We read the file, you check it, and only then it is saved. Then the file is deleted.</p>
   <ul class="list">
-    <li><div class="grow"><h3>Bank statement</h3><p class="small muted">Money in and out of your account.</p></div><span class="pill neutral">Not added</span><span class="btn secondary sm" aria-disabled="true">Available in a later update</span></li>
-    <li><div class="grow"><h3>SIP holdings</h3><p class="small muted">Your mutual fund SIPs.</p></div><span class="pill neutral">Not added</span><span class="btn secondary sm" aria-disabled="true">Available in a later update</span></li>
-    <li><div class="grow"><h3>Stock holdings</h3><p class="small muted">Shares you hold.</p></div><span class="pill neutral">Not added</span><span class="btn secondary sm" aria-disabled="true">Available in a later update</span></li>
+    <li><div class="grow"><h3>Bank statement</h3><p class="small muted">Money in and out of your account.</p></div><span class="pill pill--neutral">Not added</span><a class="btn btn--secondary btn--sm" href="{% url 'imports:index' %}">Upload<span class="sr"> a bank statement</span></a></li>
+    <li><div class="grow"><h3>SIP holdings</h3><p class="small muted">Your mutual fund SIPs.</p></div><span class="pill pill--neutral">Not added</span><a class="btn btn--secondary btn--sm" href="{% url 'imports:index' %}">Upload<span class="sr"> SIP holdings</span></a></li>
+    <li><div class="grow"><h3>Stock holdings</h3><p class="small muted">Shares you hold.</p></div><span class="pill pill--neutral">Not added</span><a class="btn btn--secondary btn--sm" href="{% url 'imports:index' %}">Upload<span class="sr"> stock holdings</span></a></li>
   </ul>
 </section>
-<section class="card" style="margin-top:16px" aria-labelledby="ex-h"><h2 id="ex-h">Add a cash expense</h2><p class="muted small">Available in a later update.</p></section>
-<form method="post" class="btn-row" style="margin-top:24px;justify-content:space-between">
+<section class="card" aria-labelledby="ex-h">
+  <h2 id="ex-h">Add a cash expense</h2>
+  <p class="muted small">Type in something you paid for in cash. You can edit or delete it later.</p>
+  <div class="btn-row mt-4"><a class="btn btn--secondary btn--sm" href="{% url 'ledger:index' %}">Add an expense</a></div>
+</section>
+<form method="post" class="btn-row btn-row--split">
   {% csrf_token %}
-  <button class="btn ghost" type="submit" name="action" value="skip">Skip for now</button>
+  <button class="btn btn--link" type="submit" name="action" value="skip">Skip for now</button>
   <button class="btn" type="submit" name="action" value="finish">Go to dashboard</button>
 </form>
 </div>

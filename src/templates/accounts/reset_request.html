@@ -6,7 +6,7 @@
 <form method="post" novalidate>
   {% csrf_token %}
   {% include "accounts/_field.html" with id="email" name="email" label="Email" type="email" value=form.email.value errors=form.email.errors autocomplete="email" %}
-  <button class="btn" style="width:100%">Send reset link</button>
+  <button class="btn btn--block" type="submit">Send reset link</button>
 </form>
-<p class="switch"><a href="{% url 'accounts:login' %}">Back to sign in</a></p>
+<p class="switch"><a class="lnk" href="{% url 'accounts:login' %}">Back to sign in</a></p>
 {% endblock %}

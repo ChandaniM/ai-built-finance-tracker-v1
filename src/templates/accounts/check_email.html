@@ -2,6 +2,6 @@
 {% block title %}Check your email - Finance Tracker{% endblock %}
 {% block content %}
 <h1>Check your email to continue</h1>
-<div class="callout ok" role="status"><div>If this email can be used to create an account, we sent a link to it. Open the link to confirm your email, then sign in. If you already have an account, we sent a note about that instead.</div></div>
-<a class="btn secondary" href="{% url 'accounts:login' %}">Go to sign in</a>
+<div class="alert alert--success mt-4" role="status">{% include "_icon.html" with kind="success" %}<div>If this email can be used to create an account, we sent a link to it. Open the link to confirm your email, then sign in. If you already have an account, we sent a note about that instead.</div></div>
+<div class="mt-4"><a class="btn btn--secondary" href="{% url 'accounts:login' %}">Go to sign in</a></div>
 {% endblock %}

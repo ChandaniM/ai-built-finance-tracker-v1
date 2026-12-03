@@ -1,13 +1,14 @@
 {% extends "base.html" %}
 {% block title %}No problem - Finance Tracker{% endblock %}
+{% block page_class %} page--narrow{% endblock %}
 {% block content %}
-<div class="card" style="text-align:center">
+<section class="card"><div class="empty-state">
   <h1>No problem</h1>
   <p>Without your agreement we can't store anything, so we haven't. You can come back and agree later.</p>
-  <div class="btn-row" style="justify-content:center">
+  <div class="btn-row btn-row--center">
     <a class="btn" href="{% url 'profiles:consent' %}">Go back</a>
-    <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn secondary" type="submit">Sign out</button></form>
+    <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn btn--secondary" type="submit">Sign out</button></form>
   </div>
-  <p class="small muted" style="margin-top:16px">Prefer not to keep this account? <a href="{% url 'privacy:delete_all' %}">Delete this account</a></p>
-</div>
+  <p class="small muted mt-4">Prefer not to keep this account? <a class="lnk" href="{% url 'privacy:delete_all' %}">Delete this account</a></p>
+</div></section>
 {% endblock %}
