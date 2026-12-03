@@ -113,7 +113,7 @@ def test_net_savings_never_combined_with_investment_pl(client, user):
         )  # fmt: skip
     hold(user, "A", "10000", "11500")
     html = client.get("/dashboard/").content.decode()
-    hero = re.search(r'<p class="hero-fig num">(.*?)</p>', html).group(1)
+    hero = re.search(r'<p class="dash-hero__fig">(.*?)</p>', html).group(1)
     assert hero == "₹27,040.00"  # 85,000 - 57,960, no investment P/L added
     assert "₹28,540" not in html  # 27,040 + 1,500 must never appear
 
@@ -142,7 +142,8 @@ def test_holdings_table_row_per_holding_with_dd_mm_yyyy(client, user):
     hold(user, "Alpha Fund", "10000", "11500", when=date(2026, 11, 28))
     hold(user, "Beta Fund", "10000", "9000", when=date(2026, 1, 5))
     html = client.get("/dashboard/").content.decode()
-    assert html.count('<th scope="row" class="nm">') == 2
+    rows = re.search(r"<tbody>(.*?)</tbody>", html, re.S).group(1)
+    assert rows.count('<th scope="row" class="nm">') == 2  # tfoot has its own Total row header
     assert "28/11/2026" in html and "05/01/2026" in html
     assert "2026-11-28" not in html
     assert "<caption" in html and 'scope="col"' in html
@@ -176,7 +177,8 @@ def test_no_holdings_shows_guidance_and_no_zero_facts(client, user):
     t = text(html)
     assert "No investments yet" in t and "Import a SIP or stock file" in t
     assert "Total invested" not in t and "Gain / loss" not in t
-    card = re.search(r'<section class="card dash-inv".*?</section>', html, re.S).group(0)
+    pattern = r'<section class="card" aria-labelledby="ivc-h">.*?</section>'
+    card = re.search(pattern, html, re.S).group(0)
     assert "₹" not in card and "%" not in card  # no investment zeros shown as facts
 
 

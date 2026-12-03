@@ -122,7 +122,7 @@ def test_ctc_warning_shown_server_side_with_indian_commas_and_does_not_block(cli
     html = bad.content.decode()
     assert "CTC looks low for this salary" in html
     assert "12 × your monthly salary is ₹10,20,000, but CTC is ₹9,00,000" in html
-    assert 'id="ctc-warning" style="margin-top:-8px" hidden' not in html
+    assert 'id="ctc-warning" hidden' not in html
     ok = post(client, data)  # warning does not block the save
     assert ok.status_code == 302 and ok.url == reverse(STEP2)
     p = get_profile(Profile.objects.unscoped().first().user)
@@ -135,13 +135,13 @@ def test_warning_absent_on_empty_get_and_hidden_rule_wins_over_callout_display(c
     from django.conf import settings
 
     html = client.get(reverse(STEP1)).content.decode()
-    assert 'id="ctc-warning"' in html and 'style="margin-top:-8px" hidden>' in html
+    assert 'id="ctc-warning"' in html and 'id="ctc-warning" hidden>' in html
     assert "12 × your monthly salary" not in html  # no warning text rendered
     assert 'id="ctc-warning-text"></span>' in html
-    # the Owner-reported bug: .callout{display:flex} overrode [hidden]; the fix must stay
-    css = (Path(settings.BASE_DIR) / "static/css/onboarding.css").read_text()
-    assert "[hidden]" in css and "display:none !important" in css
-    assert "onboarding.css" in html  # loaded after forms.css
+    # the Owner-reported bug: .alert{display:flex} overrode [hidden]; the fix must stay
+    css = (Path(settings.BASE_DIR) / "static/css/app.css").read_text()
+    assert "[hidden] { display: none !important; }" in css
+    assert "css/app.css" in html
 
 
 @pytest.mark.parametrize(
@@ -159,12 +159,12 @@ def test_warning_absent_on_empty_get_and_hidden_rule_wins_over_callout_display(c
 def test_warning_only_when_both_valid_and_ctc_low(client, salary, ctc, shown):
     html = post(client, {**VALID, "name": "", "salary": salary, "ctc": ctc}).content.decode()
     assert ("12 × your monthly salary is" in html) is shown
-    assert ('style="margin-top:-8px" hidden>' in html) is not shown
+    assert ('id="ctc-warning" hidden>' in html) is not shown
 
 
 def test_no_warning_when_ctc_is_enough(client):
     html = post(client, {**VALID, "name": ""}).content.decode()
-    assert 'id="ctc-warning" style="margin-top:-8px" hidden' in html
+    assert 'id="ctc-warning" hidden' in html
 
 
 def test_ctc_message_appears_on_step2_after_save(client):
@@ -312,12 +312,15 @@ def test_home_sends_new_user_to_step1_and_saved_user_to_hub(client):
     assert client.get("/").url == reverse(STEP2)  # step 1 saved, step 2 not left: resume at hub
 
 
-def test_hub_content_and_disabled_uploads(client):
+def test_hub_content_and_live_upload_links(client):
     post(client)
     html = client.get(reverse(STEP2)).content.decode()
     assert "Add your data" in html and "Step 1 saved" in html
     assert "Skip for now" in html and "Go to dashboard" in html
-    assert html.count("Available in a later update") >= 3  # stubs, labelled
+    assert "Available in a later update" not in html  # features exist now (audit row 23)
+    assert html.count('href="/imports/"') >= 3  # bank, SIP, stock rows link to Imports
+    assert f'href="{reverse("ledger:index")}"' in html  # cash expense link
+    assert 'aria-disabled="true"' not in html
 
 
 def test_skip_keeps_progress_then_home_shows_banner_and_finish_setup_returns(client, user):

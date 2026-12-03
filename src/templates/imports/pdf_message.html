@@ -2,17 +2,18 @@
 {% block title %}PDF statements - Finance Tracker{% endblock %}
 {% block content %}
 <div class="page-head"><div><h1>Bank statement</h1><p>Transactions in and out of your account. CSV or XLSX, up to 10 MB or about 20,000 rows. PDF statements are coming later.</p></div></div>
-
-<div class="callout err-c" role="alert" id="pdf-msg"><div><b>{{ title }}</b>{{ message }}</div></div>
+<div class="grid">
+<div class="alert alert--error" role="alert" id="pdf-msg">{% include "_icon.html" with kind="error" %}<div><b>{{ title }}</b>{{ message }}</div></div>
 
 <section class="card" aria-labelledby="pdf-h">
   <h2 id="pdf-h">What you can do</h2>
   <p>Nothing from your PDF was stored.</p>
-  <div class="btn-row" style="margin-top:16px">
+  <div class="btn-row mt-4">
     <a class="btn" href="{% url 'imports:template_download' %}" download>Download the bank template</a>
-    <a class="btn secondary" href="{% url 'imports:template' %}">See how the template works</a>
-    <a class="btn secondary" href="{% url 'imports:index' %}">Upload a CSV or XLSX</a>
+    <a class="btn btn--secondary" href="{% url 'imports:template' %}">See how the template works</a>
+    <a class="btn btn--secondary" href="{% url 'imports:index' %}">Upload a CSV or XLSX</a>
+    <a class="btn btn--secondary" href="{% url 'ledger:index' %}">Enter expenses by hand</a>
   </div>
-  <p class="muted small">No file? <a href="{% url 'ledger:index' %}">Enter expenses by hand</a> instead.</p>
 </section>
+</div>
 {% endblock %}

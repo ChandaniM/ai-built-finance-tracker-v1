@@ -179,7 +179,7 @@ def test_ignored_column_is_a_note_not_a_problem_b4():
     data = b"Date,Description,Debit,Credit,Mystery\n01/10/2026,A,10.00,,zzz\n"
     _, url = staged(client, "x.csv", data)
     html = client.get(url).content.decode()
-    assert 'Rows with problems</dt><dd class="num">0' in html
+    assert 'Rows with problems</dt><dd class="kpi__v num">0' in html
     assert "Rows and columns we could not read" not in html
     assert 'id="ignored-note"' in html and "Mystery" in html
 

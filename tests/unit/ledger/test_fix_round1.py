@@ -13,7 +13,7 @@ from apps.ledger.models import Category, Transaction
 
 User = get_user_model()
 ROOT = Path(__file__).resolve().parents[3]
-CSS = (ROOT / "src/static/ledger/ledger.css").read_text()
+CSS = (ROOT / "src/static/css/app.css").read_text()
 TOKENS = (ROOT / "src/static/css/tokens.css").read_text()
 
 
@@ -61,17 +61,20 @@ def _ratio(fg, bg):
 
 
 def test_delete_link_uses_loss_token_with_aa_contrast():
-    assert re.search(r"\.btn\.ghost\.danger-t\{color:var\(--c-loss\)\}", CSS)
+    # shared outline danger button: loss text, loss border, loss-bg hover
+    assert re.search(r"\.btn--danger-outline\s*\{[^}]*color:\s*var\(--c-loss\)", CSS)
+    assert re.search(r"\.btn--danger-outline:hover\s*\{[^}]*var\(--c-loss-bg\)", CSS)
     loss = re.search(r"--c-loss:\s*(#[0-9a-fA-F]{6})", TOKENS).group(1)
-    sunken = re.search(r"--c-sunken:\s*(#[0-9a-fA-F]{6})", TOKENS).group(1)
+    loss_bg = re.search(r"--c-loss-bg:\s*(#[0-9a-fA-F]{6})", TOKENS).group(1)
     assert _ratio(loss, "#ffffff") >= 4.5  # about 6.5
-    assert _ratio(loss, sunken) >= 4.5  # hover background
+    assert _ratio(loss, loss_bg) >= 4.5  # hover background
 
 
 def test_narrow_layout_cannot_force_horizontal_scroll():
-    assert "minmax(0,1fr)}" in CSS.split("@media (max-width:900px)")[1]
-    assert ".exp-grid>*{min-width:0}" in CSS
-    assert "overflow-wrap:anywhere" in CSS.split("@media (max-width:900px)")[1]
+    narrow = "".join(CSS.split("@media (max-width: 900px)")[1:])
+    assert "minmax(0, 1fr)" in narrow
+    assert ".grid > * { min-width: 0; }" in CSS
+    assert "overflow-wrap: anywhere" in narrow
 
 
 def test_note_maxlength_matches_server_limit():

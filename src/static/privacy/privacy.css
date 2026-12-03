@@ -1,9 +1,0 @@
-/* Account and privacy page (Sprint 7). Tokens come from css/tokens.css. */
-.slip-row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
-.slip-row form.inline { display: inline; margin: 0; }
-.danger-zone { border-color: #E9A7A0; margin-top: 16px; }
-.danger-zone p { margin: 6px 0 16px; }
-.confirm-card { max-width: 520px; }
-.confirm-card ul { margin: 0 0 16px; padding-left: 20px; }
-dialog.confirm-dialog { border: 0; border-radius: var(--r-card); padding: 28px; max-width: 520px; width: calc(100% - 32px); box-shadow: 0 12px 40px rgba(15, 27, 45, .3); }
-dialog.confirm-dialog::backdrop { background: rgba(15, 27, 45, .5); }

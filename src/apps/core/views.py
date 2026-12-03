@@ -59,9 +59,12 @@ def make_section(key: str):
 
 
 def server_error(request: HttpRequest) -> HttpResponse:
-    """Styled 500 page. Django's default 500 view renders without a request, so there is no signed-in
-    shell. This one tries the shell version (sidebar when signed in) and falls back to a standalone page
-    if rendering the shell itself fails (for example the database is down)."""
+    """Styled 500 page.
+
+    Django's default 500 view renders without a request, so there is no signed-in shell. This one
+    tries the shell version (sidebar when signed in) and falls back to a standalone page if
+    rendering the shell itself fails (for example the database is down).
+    """
     from django.template.loader import render_to_string
 
     try:

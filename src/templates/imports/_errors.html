@@ -1,15 +1,15 @@
 {# Row and column error list (FR-10). Rows count from 1 under the header. Values are auto-escaped. #}
-<table class="errlist" style="width:100%;border-collapse:collapse;margin-top:8px">
+<div class="table-wrap mt-3"><table class="table table--stack table--tight errlist">
   <caption class="sr">Rows and columns we could not read</caption>
-  <thead><tr><th scope="col" style="text-align:left;padding:6px">Row</th><th scope="col" style="text-align:left;padding:6px">Column</th><th scope="col" style="text-align:left;padding:6px">Problem</th></tr></thead>
+  <thead><tr><th scope="col">Row</th><th scope="col">Column</th><th scope="col">Problem</th></tr></thead>
   <tbody>
   {% for e in error_list %}
     {% if e.row %}
-    <tr><td style="padding:6px" class="num">{{ e.row }}</td><td style="padding:6px">{{ e.column }}</td><td style="padding:6px">{{ e.reason }}</td></tr>
+    <tr><td class="num" data-label="Row">{{ e.row }}</td><td data-label="Column">{{ e.column }}</td><td data-label="Problem">{{ e.reason }}</td></tr>
     {% else %}
-    <tr><td style="padding:6px">Header</td><td style="padding:6px">{{ e.column }}</td><td style="padding:6px">{{ e.reason }}</td></tr>
+    <tr><td data-label="Row">Header</td><td data-label="Column">{{ e.column }}</td><td data-label="Problem">{{ e.reason }}</td></tr>
     {% endif %}
   {% endfor %}
   </tbody>
-</table>
-<p class="muted small">Row 1 is the first row under the header.{% if error_count > errors_cap %} Showing the first {{ errors_cap }} of {{ error_count }} problems.{% endif %}</p>
+</table></div>
+<p class="muted small mt-3">Row 1 is the first row under the header.{% if error_count > errors_cap %} Showing the first {{ errors_cap }} of {{ error_count }} problems.{% endif %}</p>

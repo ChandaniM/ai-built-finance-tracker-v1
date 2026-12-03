@@ -39,7 +39,7 @@ PLACEHOLDER: tuple[str, ...] = ()  # none left: Investments became a real page (
 REAL = {
     "investments": ["No investments yet", "Import a SIP file"],  # empty-state holdings page
     "account": ["Your details", "Delete all my data", "Read the privacy notice"],  # Sprint 7 page
-    "expenses": ['class="monthnav"', "All your spending for the month"],  # expense list
+    "expenses": ['class="mp"', "All your spending for the month"],  # expense list
     "imports": ['type="file"', 'name="statement"', "Check file"],  # upload page
 }
 

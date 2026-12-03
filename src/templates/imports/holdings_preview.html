@@ -1,7 +1,6 @@
 {% extends "base.html" %}
-{% load static inr %}
+{% load static inr pl %}
 {% block title %}Review your holdings import - Finance Tracker{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'imports/preview.css' %}">{% endblock %}
 {% block content %}
 <div class="page-head"><div><h1>Review your holdings import</h1><p>{{ kind_label }}. Nothing has been saved yet. Check the rows below, then confirm or cancel. A holding you imported before is replaced by this file when its date is the same or later.</p></div></div>
 
@@ -11,58 +10,60 @@
   <li><span class="dot" aria-hidden="true">3</span>Done</li>
 </ol>
 
+<div class="grid">
 <section class="card" aria-labelledby="sum-h">
-  <h2 id="sum-h">What we found</h2>
-  <dl class="counts">
-    <div><dt>Holdings ready to import</dt><dd class="num">{{ batch.row_count }}</dd></div>
-    <div><dt>Rows with problems</dt><dd class="num">{{ skipped }}</dd></div>
-    <div><dt>Total invested</dt><dd class="num">{{ total_invested|inr }}</dd></div>
-    <div><dt>Total current value</dt><dd class="num">{{ total_current|inr }}</dd></div>
+  <h2 id="sum-h" class="mb-4">What we found</h2>
+  <dl class="grid grid--kpi">
+    <div class="card kpi"><dt class="micro">Holdings ready to import</dt><dd class="kpi__v num">{{ batch.row_count }}</dd></div>
+    <div class="card kpi"><dt class="micro">Rows with problems</dt><dd class="kpi__v num">{{ skipped }}</dd></div>
+    <div class="card kpi"><dt class="micro">Total invested</dt><dd class="kpi__v num">{{ total_invested|inr2 }}</dd></div>
+    <div class="card kpi"><dt class="micro">Total current value</dt><dd class="kpi__v num">{{ total_current|inr2 }}</dd></div>
   </dl>
 </section>
 
 {% if batch.row_errors %}
-<section class="card" aria-labelledby="prob-h" style="margin-top:16px">
+<section class="card" aria-labelledby="prob-h">
   <h2 id="prob-h">Rows and columns we could not read</h2>
   {% include "imports/_errors.html" with error_list=batch.row_errors error_count=batch.error_count %}
 </section>
 {% endif %}
 
-<section class="card" aria-labelledby="rows-h" style="margin-top:16px">
-  <h2 id="rows-h">Holdings ready to import</h2>
-  <div class="scroll">
-    <table class="tbl stack-m">
+<section class="card" aria-labelledby="rows-h">
+  <h2 id="rows-h" class="mb-4">Holdings ready to import</h2>
+  <div class="table-wrap">
+    <table class="table table--stack">
       <caption class="sr">Holdings ready to import</caption>
-      <thead><tr><th scope="col">Row</th><th scope="col">Name</th><th scope="col" class="r">Units or quantity</th><th scope="col" class="r">Invested</th><th scope="col" class="r">Current value</th><th scope="col" class="r">Profit or loss</th>{% if not needs_date %}<th scope="col">As of</th>{% endif %}</tr></thead>
+      <thead><tr><th scope="col">Row</th><th scope="col">Name</th><th scope="col" class="r">Units or quantity</th><th scope="col" class="r">Invested</th><th scope="col" class="r">Current value</th><th scope="col" class="r">Gain or loss</th>{% if not needs_date %}<th scope="col">As of</th>{% endif %}</tr></thead>
       <tbody>
       {% for r in rows %}
-        <tr><td class="num">{{ r.row }}</td><th scope="row">{{ r.name }}</th><td class="num r">{{ r.units }}</td><td class="num r">{{ r.invested|inr }}</td><td class="num r">{{ r.current|inr }}</td><td class="num r">{% if r.pl > 0 %}Profit {% elif r.pl < 0 %}Loss {% endif %}{{ r.pl|inr }}</td>{% if not needs_date %}<td class="num">{{ r.as_of }}</td>{% endif %}</tr>
+        <tr><td class="num" data-label="Row">{{ r.row }}</td><th scope="row" data-label="Name">{{ r.name }}</th><td class="num r" data-label="Units or quantity">{{ r.units }}</td><td class="num r" data-label="Invested">{{ r.invested|inr2 }}</td><td class="num r" data-label="Current value">{{ r.current|inr2 }}</td><td class="r" data-label="Gain or loss">{% if r.pl > 0 %}<span class="gl gain"><span aria-hidden="true">&#9650;</span> <span class="gl__word">Gain</span> <span class="num">{{ r.pl|signed_inr }}</span></span>{% elif r.pl < 0 %}<span class="gl loss"><span aria-hidden="true">&#9660;</span> <span class="gl__word">Loss</span> <span class="num">{{ r.pl|signed_inr }}</span></span>{% else %}<span class="gl flat"><span class="gl__word">No change</span> <span class="num">{{ r.pl|inr2 }}</span></span>{% endif %}</td>{% if not needs_date %}<td class="num" data-label="As of">{{ r.as_of }}</td>{% endif %}</tr>
       {% endfor %}
       </tbody>
     </table>
   </div>
-  {% if more %}<p class="muted small">Showing the first 200 rows; {{ more }} more will be imported too.</p>{% endif %}
+  {% if more %}<p class="muted small mt-3">Showing the first 200 rows; {{ more }} more will be imported too.</p>{% endif %}
 </section>
 
-<section class="card" aria-labelledby="go-h" style="margin-top:16px">
-  <h2 id="go-h">Import these holdings</h2>
+<section class="card" aria-labelledby="go-h">
+  <h2 id="go-h" class="mb-4">Import these holdings</h2>
   <form method="post" action="{% url 'imports:holdings_confirm' batch.id %}">
     {% csrf_token %}
     {% if needs_date %}
     <div class="field">
       <label for="as_of_date">These holdings are as of</label>
+      <input class="input" type="date" id="as_of_date" name="as_of_date" value="{{ today }}" max="{{ today }}" required aria-describedby="asof-h">
       <div class="hint" id="asof-h">The file has no date for every row. Pick the date of the statement.</div>
-      <input type="date" id="as_of_date" name="as_of_date" value="{{ today }}" max="{{ today }}" required aria-describedby="asof-h">
     </div>
     {% endif %}
     {% if skipped %}
-    <div class="field"><label><input type="checkbox" name="acknowledge_skip" value="1"> Import the {{ batch.row_count }} good row{{ batch.row_count|pluralize }} and skip the {{ skipped }} row{{ skipped|pluralize }} with problems</label></div>
+    <div class="field"><label class="check"><input type="checkbox" name="acknowledge_skip" value="1"><span>Import the {{ batch.row_count }} good row{{ batch.row_count|pluralize }} and skip the {{ skipped }} row{{ skipped|pluralize }} with problems</span></label></div>
     {% endif %}
     <div class="btn-row"><button class="btn" type="submit">Import {{ batch.row_count }} holding{{ batch.row_count|pluralize }}</button></div>
   </form>
-  <div class="btn-row" style="margin-top:12px">
-    <a class="btn secondary" href="{% url 'imports:index' %}">Fix the file and upload again</a>
-    <form method="post" action="{% url 'imports:cancel' batch.id %}">{% csrf_token %}<button class="btn secondary" type="submit">Cancel and delete file</button></form>
+  <div class="btn-row btn-row--sep mt-5">
+    <a class="btn btn--secondary" href="{% url 'imports:index' %}">Fix the file and upload again</a>
+    <form method="post" action="{% url 'imports:cancel' batch.id %}">{% csrf_token %}<button class="btn btn--link" type="submit">Cancel and delete file</button></form>
   </div>
 </section>
+</div>
 {% endblock %}

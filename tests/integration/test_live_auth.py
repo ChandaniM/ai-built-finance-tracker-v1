@@ -64,7 +64,7 @@ def test_signup_and_login_pages_return_200():
         status, html, _ = call(session()[0], APP + path)
         assert status == 200
         assert "csrfmiddlewaretoken" in html
-        assert "/static/css/forms.css" in html
+        assert "/static/css/app.css" in html
 
 
 def test_signup_sends_mail_to_mailpit_and_link_verifies_once():

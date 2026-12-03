@@ -57,7 +57,7 @@ def test_current_page_marked_and_collapse_toggle_has_aria(html):
 
 def test_tokens_and_assets_exist():
     tokens = finders.find("css/tokens.css")
-    assert tokens and finders.find("css/base.css") and finders.find("js/shell.js")
+    assert tokens and finders.find("css/app.css") and finders.find("js/shell.js")
     css = Path(tokens).read_text()
     expected = ["--c-canvas: #f4f6f8", "--c-brand: #1f3a5f", "--c-focus: #2b50aa", "--r-card: 12px"]
     for var in expected:

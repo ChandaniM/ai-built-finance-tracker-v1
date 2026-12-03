@@ -1,13 +1,11 @@
 {% extends "base.html" %}
-{% load static %}
 {% block title %}Bank statement template - Finance Tracker{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'imports/template.css' %}">{% endblock %}
 {% block content %}
 <div class="page-head"><div><h1>Bank statement template</h1><p>If your bank's file does not import cleanly, copy your rows into this simple layout and upload it.</p></div></div>
-
+<div class="grid">
 <section class="card" aria-labelledby="cols-h">
-  <h2 id="cols-h">Columns</h2>
-  <table class="tpl-table">
+  <h2 id="cols-h" class="mb-4">Columns</h2>
+  <div class="table-wrap"><table class="table table--stack table--tight">
     <caption class="sr">Columns in the bank statement template</caption>
     <thead><tr><th scope="col">Column</th><th scope="col">Required</th><th scope="col">What to put there</th><th scope="col">Example</th></tr></thead>
     <tbody>
@@ -15,13 +13,14 @@
       <tr><th scope="row">{{ name }}</th><td data-label="Required">{% if required %}Yes{% else %}One of Debit or Credit{% endif %}</td><td data-label="What to put there">{{ help }}</td><td data-label="Example" class="num">{{ example }}</td></tr>
     {% endfor %}
     </tbody>
-  </table>
-  <h3 style="margin-top:16px">Rules</h3>
-  <ul>{% for rule in rules %}<li>{{ rule }}</li>{% endfor %}</ul>
-  <div class="btn-row" style="margin-top:16px">
+  </table></div>
+  <h3 class="mt-5">Rules</h3>
+  <ul class="bullets mt-2">{% for rule in rules %}<li>{{ rule }}</li>{% endfor %}</ul>
+  <div class="btn-row mt-4">
     <a class="btn" href="{% url 'imports:template_download' %}" download="{{ filename }}">Download the template (CSV)</a>
-    <a class="btn secondary" href="{% url 'imports:index' %}">Back to imports</a>
+    <a class="btn btn--secondary" href="{% url 'imports:index' %}">Back to imports</a>
   </div>
-  <p class="muted small">The file holds the column headings only, with no sample rows.</p>
+  <p class="muted small mt-4">The file holds the column headings only, with no sample rows.</p>
 </section>
+</div>
 {% endblock %}

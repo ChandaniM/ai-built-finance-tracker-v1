@@ -1,7 +1,6 @@
 {% extends "base.html" %}
 {% load static inr pl %}
 {% block title %}Review your import - Finance Tracker{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'imports/preview.css' %}">{% endblock %}
 {% block content %}
 <div class="page-head"><div><h1>Review your import</h1><p>Nothing has been saved yet. Check the rows below, then confirm or cancel.</p></div></div>
 
@@ -12,48 +11,49 @@
   <li><span class="dot" aria-hidden="true">4</span>Done</li>
 </ol>
 
+<div class="grid">
 <section class="card" aria-labelledby="sum-h">
-  <h2 id="sum-h">What we found</h2>
-  <dl class="counts">
-    <div><dt>Rows read</dt><dd class="num">{{ read_count }}</dd></div>
-    <div><dt>Ready to import</dt><dd class="num">{{ ready }}</dd></div>
-    <div><dt>Rows with problems</dt><dd class="num">{{ skipped }}</dd></div>
-    <div><dt>Money out (debits)</dt><dd class="num">{{ total_out|inr2 }}</dd></div>
-    <div><dt>Money in (credits)</dt><dd class="num">{{ total_in|inr2 }}</dd></div>
+  <h2 id="sum-h" class="mb-4">What we found</h2>
+  <dl class="grid grid--kpi">
+    <div class="card kpi"><dt class="micro">Rows read</dt><dd class="kpi__v num">{{ read_count }}</dd></div>
+    <div class="card kpi"><dt class="micro">Ready to import</dt><dd class="kpi__v num">{{ ready }}</dd></div>
+    <div class="card kpi"><dt class="micro">Rows with problems</dt><dd class="kpi__v num">{{ skipped }}</dd></div>
+    <div class="card kpi"><dt class="micro">Money out (debits)</dt><dd class="kpi__v num">{{ total_out|inr2 }}</dd></div>
+    <div class="card kpi"><dt class="micro">Money in (credits)</dt><dd class="kpi__v num">{{ total_in|inr2 }}</dd></div>
   </dl>
-  <h3 class="small">How it will be counted</h3>
-  <dl class="counts" id="tag-totals">
-    <div><dt>Spending</dt><dd class="num">{{ spending|inr2 }}</dd></div>
-    <div><dt>Income</dt><dd class="num">{{ income|inr2 }}</dd></div>
-    <div><dt>Transfers (not counted)</dt><dd class="num">{{ transfer_total|inr2 }}</dd></div>
-    <div><dt>Investments (not counted as spending)</dt><dd class="num">{{ investment_total|inr2 }}</dd></div>
+  <h3 class="small mt-5 mb-4">How it will be counted</h3>
+  <dl class="grid grid--kpi" id="tag-totals">
+    <div class="card kpi"><dt class="micro">Spending</dt><dd class="kpi__v num">{{ spending|inr2 }}</dd></div>
+    <div class="card kpi"><dt class="micro">Income</dt><dd class="kpi__v num">{{ income|inr2 }}</dd></div>
+    <div class="card kpi"><dt class="micro">Transfers (not counted)</dt><dd class="kpi__v num">{{ transfer_total|inr2 }}</dd></div>
+    <div class="card kpi"><dt class="micro">Investments (not counted as spending)</dt><dd class="kpi__v num">{{ investment_total|inr2 }}</dd></div>
   </dl>
-  <p class="muted small">Account numbers in descriptions show only their last 4 digits. <a href="{% url 'imports:mapping' batch.id %}">Change column matches</a></p>
+  <p class="muted small mt-4">Account numbers in descriptions show only their last 4 digits. <a class="lnk" href="{% url 'imports:mapping' batch.id %}">Change column matches</a></p>
 </section>
 
 {% if ready == 0 %}
-<div class="callout err-c" role="alert" style="margin-top:16px"><div><b>We could not read any rows</b>Nothing can be imported from this file with these column matches. Change the matches, fix the file and upload it again, or enter your expenses by hand.</div></div>
+<div class="alert alert--error" role="alert">{% include "_icon.html" with kind="error" %}<div><b>We could not read any rows</b>Nothing can be imported from this file with these column matches. Change the matches, fix the file and upload it again, or enter your expenses by hand.</div></div>
 {% endif %}
 
 {% if ready %}
-<section class="card" aria-labelledby="rows-h" style="margin-top:16px">
+<section class="card" aria-labelledby="rows-h">
   <div class="sec-head">
     <h2 id="rows-h">Rows ready to import</h2>
     {% if skipped %}
     <nav aria-label="Filter rows" class="filter">
-      {% if show == "problems" %}<a href="?show=all">Show all rows</a>{% else %}<a href="?show=problems">Problems only</a>{% endif %}
+      {% if show == "problems" %}<a class="lnk" href="?show=all">Show all rows</a>{% else %}<a class="lnk" href="?show=problems">Problems only</a>{% endif %}
     </nav>
     {% endif %}
   </div>
   {% if show != "problems" %}
-  <p class="muted small" id="tag-help">Moving money between your own accounts, or buying an investment (for example a SIP)? Choose that for the row so it is not counted as spending. Press "Save tags" before you go to another page; "Import" also saves the choices you made on this page.</p>
+  <p class="muted small mt-2" id="tag-help">Moving money between your own accounts, or buying an investment (for example a SIP)? Choose that for the row so it is not counted as spending. Press "Save tags" before you go to another page; "Import" also saves the choices you made on this page.</p>
   {# One form for tags AND import: the controls point at it with form="tag-form", so what is picked is posted with Import (B-1). #}
   <form method="post" action="{% url 'imports:preview_tags' batch.id %}" id="tag-form">
   {% csrf_token %}
   <input type="hidden" name="page" value="{{ page_obj.number }}">
   </form>
-  <div class="scroll">
-    <table class="tbl stack-m">
+  <div class="table-wrap mt-3">
+    <table class="table table--stack">
       <caption class="sr">Rows ready to import, page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</caption>
       <thead><tr><th scope="col">Row</th><th scope="col">Date</th><th scope="col">Description</th><th scope="col">Direction</th><th scope="col" class="r">Amount</th><th scope="col">What is this?</th></tr></thead>
       <tbody>
@@ -62,11 +62,11 @@
           <td class="num" data-label="Row">{{ r.row }}</td>
           <td class="num" data-label="Date">{{ r.date }}</td>
           <td class="nm" data-label="Description">{{ r.description }}</td>
-          <td data-label="Direction">{% if r.direction == "out" %}<span class="dir out"><span aria-hidden="true">&#8595;</span> Debit (money out)</span>{% else %}<span class="dir in"><span aria-hidden="true">&#8593;</span> Credit (money in)</span>{% endif %}</td>
+          <td data-label="Direction">{% if r.direction == "out" %}<span class="imp-dir imp-dir--out"><span aria-hidden="true">&#8595;</span> Debit (money out)</span>{% else %}<span class="imp-dir imp-dir--in"><span aria-hidden="true">&#8593;</span> Credit (money in)</span>{% endif %}</td>
           <td class="num r" data-label="Amount">{{ r.amount|inr2 }}</td>
           <td data-label="What is this?">
             <label class="sr" for="{{ r.field }}">What is row {{ r.row }}, {{ r.description }}, {{ r.amount|inr2 }}?</label>
-            <select class="sel" form="tag-form" id="{{ r.field }}" name="{{ r.field }}" aria-describedby="tag-help">
+            <select class="input input--sm" form="tag-form" id="{{ r.field }}" name="{{ r.field }}" aria-describedby="tag-help">
               {% for value, label in tag_choices %}<option value="{{ value }}"{% if value == r.tag %} selected{% endif %}>{{ label }}</option>{% endfor %}
             </select>
           </td>
@@ -75,34 +75,34 @@
       </tbody>
     </table>
   </div>
-  <div class="btn-row"><button class="btn secondary" type="submit" form="tag-form">Save tags</button></div>
+  <div class="btn-row mt-4"><button class="btn btn--secondary" type="submit" form="tag-form">Save tags</button></div>
   {% if page_obj.paginator.num_pages > 1 %}
   <nav class="pager" aria-label="Pages of rows">
-    {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Previous</a>{% endif %}
+    {% if page_obj.has_previous %}<a class="btn btn--secondary btn--sm" href="?page={{ page_obj.previous_page_number }}">Previous</a>{% endif %}
     <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
-    {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next</a>{% endif %}
+    {% if page_obj.has_next %}<a class="btn btn--secondary btn--sm" href="?page={{ page_obj.next_page_number }}">Next</a>{% endif %}
   </nav>
   {% endif %}
   {% else %}
-  <p class="muted">Showing only rows with problems. Good rows are hidden.</p>
+  <p class="muted mt-3">Showing only rows with problems. Good rows are hidden.</p>
   {% endif %}
 </section>
 {% endif %}
 
 {% if row_problems or column_problems %}{# column_problems excludes ignored columns (B-4) #}
-<section class="card" aria-labelledby="prob-h" style="margin-top:16px">
+<section class="card" aria-labelledby="prob-h">
   <h2 id="prob-h">Rows and columns we could not read</h2>
-  <div class="scroll">
-    <table class="tbl problems stack-m">
+  <div class="table-wrap mt-3">
+    <table class="table table--stack problems">
       <caption class="sr">Problems found in your file</caption>
       <thead><tr><th scope="col">Row</th><th scope="col">Column</th><th scope="col">Problem</th></tr></thead>
       <tbody>
-      {% for e in column_problems %}<tr class="bad"><td data-label="Row">Header</td><td data-label="Column">{{ e.column }}</td><td data-label="Problem">{{ e.reason }}</td></tr>{% endfor %}
-      {% for e in row_problems %}<tr class="bad"><td class="num" data-label="Row">{{ e.row }}</td><td data-label="Column">{{ e.column }}</td><td data-label="Problem">{{ e.reason }}</td></tr>{% endfor %}
+      {% for e in column_problems %}<tr class="is-bad"><td data-label="Row">Header</td><td data-label="Column">{{ e.column }}</td><td data-label="Problem">{{ e.reason }}</td></tr>{% endfor %}
+      {% for e in row_problems %}<tr class="is-bad"><td class="num" data-label="Row">{{ e.row }}</td><td data-label="Column">{{ e.column }}</td><td data-label="Problem">{{ e.reason }}</td></tr>{% endfor %}
       </tbody>
     </table>
   </div>
-  <p class="muted small">Row 1 is the first row under the header.{% if batch.error_count > batch.row_errors|length %} Showing the first {{ batch.row_errors|length }} of {{ batch.error_count }} problems.{% endif %}</p>
+  <p class="muted small mt-3">Row 1 is the first row under the header.{% if batch.error_count > batch.row_errors|length %} Showing the first {{ batch.row_errors|length }} of {{ batch.error_count }} problems.{% endif %}</p>
 </section>
 {% endif %}
 
@@ -110,18 +110,20 @@
 <p class="muted small" id="ignored-note">Columns we ignored (not a problem, nothing is skipped): {% for e in ignored_columns %}{{ e.column }}{% if not forloop.last %}, {% endif %}{% endfor %}.</p>
 {% endif %}
 
-<section class="card" aria-labelledby="go-h" style="margin-top:16px">
-  <h2 id="go-h">{% if ready %}Confirm or cancel{% else %}What you can do{% endif %}</h2>
+<section class="card" aria-labelledby="go-h">
+  <h2 id="go-h" class="mb-4">{% if ready %}Confirm or cancel{% else %}What you can do{% endif %}</h2>
   {% if ready %}
   {% if show == "problems" %}<form method="post" action="{% url 'imports:preview_tags' batch.id %}" id="tag-form">{% csrf_token %}</form>{% endif %}
-  <div>
+  <div class="stack">
     {% if needs_ack %}
-    <div class="callout warn" role="note"><div><b>{{ skipped }} row{{ skipped|pluralize }} will be skipped</b>Rows with problems are not imported. You can fix the file and upload it again instead; your original file is kept until you decide.</div></div>
-    <div class="check">
-      <input type="checkbox" form="tag-form" id="ack" name="{{ ack_field }}" value="on" required aria-describedby="ack-h">
-      <label for="ack">I understand that {{ skipped }} row{{ skipped|pluralize }} will be skipped and not imported.</label>
+    <div class="alert alert--warn" role="note">{% include "_icon.html" with kind="warn" %}<div><b>{{ skipped }} row{{ skipped|pluralize }} will be skipped</b>Rows with problems are not imported. You can fix the file and upload it again instead; your original file is kept until you decide.</div></div>
+    <div>
+      <div class="check">
+        <input type="checkbox" form="tag-form" id="ack" name="{{ ack_field }}" value="on" required aria-describedby="ack-h">
+        <label for="ack">I understand that {{ skipped }} row{{ skipped|pluralize }} will be skipped and not imported.</label>
+      </div>
+      <p class="hint" id="ack-h">Required to import when something in the file is skipped.</p>
     </div>
-    <p class="hint muted small" id="ack-h">Required to import when something in the file is skipped.</p>
     <div class="btn-row"><button class="btn" type="submit" form="tag-form" name="import_now" value="1">Import {{ ready }} row{{ ready|pluralize }}, skip {{ skipped }}</button></div>
     {% else %}
     <p>All {{ ready }} row{{ ready|pluralize }} look fine. Confirming saves them and deletes your original file.</p>
@@ -129,11 +131,12 @@
     {% endif %}
   </div>
   {% endif %}
-  <div class="btn-row alt">
-    <a class="btn secondary" href="{% url 'imports:index' %}">Fix the file and upload again</a>
-    <a class="btn secondary" href="{% url 'ledger:index' %}">Enter expenses by hand</a>
-    {% if not ready %}<a class="btn secondary" href="{% url 'imports:template' %}">Download the CSV template</a>{% endif %}
-    <form method="post" action="{% url 'imports:cancel' batch.id %}">{% csrf_token %}<button class="btn ghost" type="submit">Cancel and delete file</button></form>
+  <div class="btn-row btn-row--sep mt-5">
+    <a class="btn btn--secondary" href="{% url 'imports:index' %}">Fix the file and upload again</a>
+    <a class="btn btn--secondary" href="{% url 'ledger:index' %}">Enter expenses by hand</a>
+    {% if not ready %}<a class="btn btn--secondary" href="{% url 'imports:template' %}">Download the CSV template</a>{% endif %}
+    <form method="post" action="{% url 'imports:cancel' batch.id %}">{% csrf_token %}<button class="btn btn--link" type="submit">Cancel and delete file</button></form>
   </div>
 </section>
+</div>
 {% endblock %}

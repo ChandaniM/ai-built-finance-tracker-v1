@@ -34,7 +34,8 @@ def test_drop_zone_markup_matches_prototype_copy(client):
     assert 'id="slip-drop"' in html
     assert "Drop your salary slip here" in html
     assert "or choose a file" in html and "PDF, JPG, PNG" in html and "max 10 MB" in html
-    assert re.search(r'<label class="btn secondary drop-btn" for="slip">Choose file</label>', html)
+    label = r'<label class="btn btn--secondary drop-btn" for="slip">Choose file</label>'
+    assert re.search(label, html)
     assert 'data-max-bytes="10485760"' in html
 
 
@@ -53,9 +54,9 @@ def test_drop_zone_works_without_js_native_input_is_not_hidden_in_markup(client)
     html = step1_html(client)
     assert 'class="drop" id="slip-drop"' in html  # .enhanced is added only by slip.js
     assert "enhanced" not in html
-    css = Path(finders.find("css/onboarding.css")).read_text()
-    assert ".drop.enhanced input[type=file]" in css  # the hiding rule needs the JS class
-    assert not re.search(r"^\.drop input\[type=file\]\{[^}]*(clip|display:none)", css, re.M)
+    css = Path(finders.find("css/app.css")).read_text()
+    assert '.drop.enhanced input[type="file"]' in css  # the hiding rule needs the JS class
+    assert not re.search(r'^\.drop input\[type="file"\] \{[^}]*(clip|display: none)', css, re.M)
 
 
 def test_server_error_is_tied_to_the_input_with_aria_describedby(client):
