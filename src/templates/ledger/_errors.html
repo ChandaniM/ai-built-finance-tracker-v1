@@ -1,3 +1,3 @@
 {% if error_items %}
-<div class="callout err-c" role="alert" id="errsum" tabindex="-1"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.5l8 14H2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 8v4M10 14v.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><div><b>{{ error_items|length }} thing{{ error_items|length|pluralize }} to fix</b><ul style="margin:6px 0 0;padding-left:18px">{% for key, msg in error_items %}<li><a href="#{{ key }}">{{ msg }}</a></li>{% endfor %}</ul></div></div>
+<div class="alert alert--error" role="alert" id="errsum" tabindex="-1">{% include "_icon.html" with kind="error" %}<div><b>{{ error_items|length }} thing{{ error_items|length|pluralize }} to fix</b><ul>{% for key, msg in error_items %}<li><a href="#{{ key }}">{{ msg }}</a></li>{% endfor %}</ul></div></div>
 {% endif %}

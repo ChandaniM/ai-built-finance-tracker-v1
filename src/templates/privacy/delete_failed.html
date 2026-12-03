@@ -1,9 +1,10 @@
 {% extends "base.html" %}
 {% block title %}Deletion not finished - Finance Tracker{% endblock %}
+{% block page_class %} page--narrow{% endblock %}
 {% block content %}
-<div class="card">
-  <h1>We could not finish deleting</h1>
-  <div class="callout err-c" role="alert"><div><b>Your account was kept.</b>We could not confirm that everything was removed, so we did not tell you it was. Nothing further has been shared. Please try again; if it keeps happening, contact support.</div></div>
-  <div class="btn-row"><a class="btn" href="{% url 'privacy:delete_all' %}">Try again</a><a class="btn secondary" href="{% url 'privacy:account' %}">Back to account</a></div>
+<div class="page-head"><div><h1>We could not finish deleting</h1></div></div>
+<div class="card stack">
+  <div class="alert alert--error" role="alert">{% include "_icon.html" with kind="error" %}<div><b>Your account was kept.</b>We could not confirm that everything was removed, so we did not tell you it was. Nothing further has been shared. Please try again; if it keeps happening, contact support.</div></div>
+  <div class="btn-row"><a class="btn" href="{% url 'privacy:delete_all' %}">Try again</a><a class="btn btn--secondary" href="{% url 'privacy:account' %}">Back to account</a></div>
 </div>
 {% endblock %}

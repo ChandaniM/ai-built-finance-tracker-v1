@@ -1,10 +1,10 @@
-{% load inr pl %}<div class="scroll"><table class="tbl hold">
+{% load inr pl %}<div class="table-wrap"><table class="table table--hold">
   <caption class="sr">{{ caption }}</caption>
-  <thead><tr><th scope="col">Holding</th><th scope="col" class="r">Invested</th><th scope="col" class="r">Value</th><th scope="col" class="r">Gain / loss</th><th scope="col" class="r">%</th><th scope="col" class="r">As of</th></tr></thead>
+  <thead><tr><th scope="col">Holding</th><th scope="col" class="r hide-m">Invested</th><th scope="col" class="r">Value</th><th scope="col" class="r">Gain / loss</th><th scope="col" class="r hide-m">%</th><th scope="col" class="r hide-m">As of</th></tr></thead>
   <tbody>
   {% for h, p in rows %}
-  <tr><th scope="row" class="nm">{{ h.name_or_symbol }}<span class="muted small"> {{ h.get_asset_type_display }}</span></th><td class="r num">{{ p.invested|inr2 }}</td><td class="r num">{{ p.current|inr2 }}</td><td class="r">{% include "dashboard/_gl.html" with pl=p %}</td><td class="r num">{{ p.pct|signed_pct }}</td><td class="r num">{{ h.as_of_date|date:"d/m/Y" }}</td></tr>
+  <tr><th scope="row" class="nm">{{ h.name_or_symbol }}<span class="muted small"> {{ h.get_asset_type_display }}</span></th><td class="r num hide-m">{{ p.invested|inr2 }}</td><td class="r num val">{{ p.current|inr2 }}</td><td class="r glc">{% include "dashboard/_gl.html" with pl=p %} <span class="pm num">{{ p.pct|signed_pct }}</span></td><td class="r num hide-m">{{ p.pct|signed_pct }}</td><td class="r num hide-m">{{ h.as_of_date|date:"d/m/Y" }}</td></tr>
   {% endfor %}
   </tbody>
-  <tfoot><tr><th scope="row">Total</th><td class="r num">{{ total.invested|inr2 }}</td><td class="r num">{{ total.current|inr2 }}</td><td class="r">{% include "dashboard/_gl.html" with pl=total %}</td><td class="r num">{{ total.pct|signed_pct }}</td><td></td></tr></tfoot>
+  <tfoot><tr><th scope="row" class="nm">Total</th><td class="r num hide-m">{{ total.invested|inr2 }}</td><td class="r num val">{{ total.current|inr2 }}</td><td class="r glc">{% include "dashboard/_gl.html" with pl=total %} <span class="pm num">{{ total.pct|signed_pct }}</span></td><td class="r num hide-m">{{ total.pct|signed_pct }}</td><td class="hide-m"></td></tr></tfoot>
 </table></div>

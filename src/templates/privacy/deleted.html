@@ -2,9 +2,9 @@
 {% block title %}Your data has been deleted - Finance Tracker{% endblock %}
 {% block content %}
 <h1>Your data has been deleted</h1>
-<div class="callout ok" role="status">
-  <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 10.2l2.4 2.4 4.6-4.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="alert alert--success mt-4" role="status">
+  {% include "_icon.html" with kind="success" %}
   <div><b>Deletion verified at {{ when|time:"h:i a" }}</b>Records found: <span class="num">{{ rows }}</span>. Files found: <span class="num">{{ files }}</span>. Your login no longer works.<br><br>Copies in encrypted backups are removed within 14 days, as the privacy notice says.</div>
 </div>
-<a class="btn secondary" href="{% url 'accounts:signup' %}">Start fresh</a>
+<div class="mt-4"><a class="btn btn--secondary" href="{% url 'accounts:signup' %}">Start fresh</a></div>
 {% endblock %}

@@ -1,17 +1,15 @@
 {% extends "base.html" %}
-{% load static inr %}
+{% load inr pl %}
 {% block title %}Delete expense - Finance Tracker{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'ledger/ledger.css' %}">{% endblock %}
+{% block page_class %} page--narrow{% endblock %}
 {% block content %}
-<div class="narrow-card">
 <div class="page-head"><div><h1>Delete this expense?</h1><p>This removes it for good. It cannot be undone.</p></div></div>
-<div class="card">
+<div class="card card--danger">
   <p class="exp-note">{% if expense.note %}{{ expense.note }}{% else %}{{ expense.category.name|default:"Expense" }}{% endif %}</p>
-  <p class="muted">{{ expense.txn_date|date:"d/m/Y" }}{% if expense.category %} &middot; {{ expense.category.name }}{% endif %} &middot; <span class="num">{{ expense.amount|inr }}</span></p>
-  <form method="post" action="{% url 'ledger:delete' expense.pk %}">
+  <p class="muted">{{ expense.txn_date|date:"d/m/Y" }}{% if expense.category %} &middot; {{ expense.category.name }}{% endif %} &middot; <span class="num">{{ expense.amount|inr2 }}</span></p>
+  <form method="post" action="{% url 'ledger:delete' expense.pk %}" class="mt-5">
     {% csrf_token %}
-    <div class="btn-row"><button class="btn danger" type="submit">Yes, delete expense</button><a class="btn secondary" href="{% url 'ledger:index' %}?month={{ expense.txn_date|date:'Y-m' }}">Keep it</a></div>
+    <div class="btn-row"><button class="btn btn--danger" type="submit">Yes, delete expense</button><a class="btn btn--secondary" href="{% url 'ledger:index' %}?month={{ expense.txn_date|date:'Y-m' }}">Keep it</a></div>
   </form>
-</div>
 </div>
 {% endblock %}

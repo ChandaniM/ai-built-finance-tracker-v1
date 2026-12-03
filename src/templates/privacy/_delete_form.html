@@ -2,8 +2,8 @@
 <form method="post" action="{% url 'privacy:delete_all' %}" novalidate>
   {% csrf_token %}
   <h2 id="{{ heading_id }}">Delete everything?</h2>
-  <p class="muted" style="margin:8px 0 12px">This permanently removes:</p>
-  <ul>
+  <p class="muted mt-2 mb-4">This permanently removes:</p>
+  <ul class="bullets">
     <li>Your login and profile</li>
     <li>Salary slip</li>
     <li>All expenses, transactions and holdings</li>
@@ -14,8 +14,8 @@
     {% if error %}<div class="err" id="conf-e{{ heading_id }}" role="alert"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M10 2.5l8 14H2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 8v4M10 14v.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>{{ error }}</span></div>{% endif %}
   </div>
   <div class="btn-row">
-    <button class="btn danger" type="submit">Delete all my data</button>
-    {% if as_dialog %}<button class="btn secondary" type="button" data-close-delete>Keep my data</button>
-    {% else %}<a class="btn secondary" href="{% url 'privacy:account' %}">Keep my data</a>{% endif %}
+    <button class="btn btn--danger" type="submit">Delete all my data</button>
+    {% if as_dialog %}<button class="btn btn--secondary" type="button" data-close-delete>Keep my data</button>
+    {% else %}<a class="btn btn--secondary" href="{% url 'privacy:account' %}">Keep my data</a>{% endif %}
   </div>
 </form>

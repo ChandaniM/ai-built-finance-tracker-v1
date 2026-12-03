@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% load static %}
 {% block title %}Delete everything - Finance Tracker{% endblock %}
-{% block head %}<link rel="stylesheet" href="{% static 'privacy/privacy.css' %}">{% endblock %}
+{% block page_class %} page--narrow{% endblock %}
 {% block content %}
-<div class="card confirm-card">
+<div class="page-head"><div><h1>Delete all my data</h1><p>This removes your account and everything you added. It cannot be undone.</p></div></div>
+<div class="card card--danger">
   {% include "privacy/_delete_form.html" with heading_id="dlg-h" as_dialog=False %}
 </div>
 {% endblock %}

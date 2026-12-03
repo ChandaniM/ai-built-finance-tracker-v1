@@ -28,4 +28,4 @@
     {% if errors.note %}<div class="err" id="note-e"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.5v4M8 10.8v.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>{{ errors.note }}</span></div>{% endif %}
   </div>
 </div>
-<div class="btn-row"><button class="btn" type="submit">{{ submit }}</button>{% if cancel_url %}<a class="btn secondary" href="{{ cancel_url }}">Cancel</a>{% endif %}</div>
+<div class="btn-row"><button class="btn" type="submit">{{ submit }}</button>{% if cancel_url %}<a class="btn btn--secondary" href="{{ cancel_url }}">Cancel</a>{% endif %}</div>
