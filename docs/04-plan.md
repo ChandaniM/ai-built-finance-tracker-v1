@@ -152,7 +152,7 @@ Columns: Est = focused hours (low to high). Design-dep: yes if the UI needs the 
 |---|---|---|---|---|---|---|---|---|
 | T-042 | SIP statement parser: fund name, units, invested amount, current value; template | E6 | 8 (6-12) | T-033 | FR-8; FR-10 | no | developer | Verified (by tester) |
 | T-043 | Stock holdings parser: symbol, quantity, buy price, current value or price; template | E6 | 8 (6-12) | T-033 | FR-9; FR-10 | no | developer | Verified (by tester) |
-| T-044 | SIP and stock import flow: mapping, preview, confirm (reuses E4 screens) | E6 | 8 (6-12) | T-042, T-043, T-036 | FR-8; FR-9; US-2 | yes | developer | In progress |
+| T-044 | SIP and stock import flow: mapping, preview, confirm (reuses E4 screens) | E6 | 8 (6-12) | T-042, T-043, T-036 | FR-8; FR-9; US-2 | yes | developer | Done (self-reported) |
 | T-045 | Investment P/L per holding and total: current minus invested in INR and %; guard for zero invested | E6 | 4 (3-6) | T-042 | FR-15; US-4 (+1,500 / +15.00%; -1,000 / -10.00%) | no | developer | Verified (by tester) |
 | T-046 | Parser unit tests with hand-calculated SIP and stock fixtures | E6 | 4 (3-6) | T-042, T-043, T-010 | Arch s.9 (unit); R-4 | no | developer | Verified (by tester) |
 | T-048 | Investment totals: total invested and current value; all-time view | E7 | 4 (3-6) | T-045 | FR-14; FR-25 (all-time investments) | no | developer | Verified (by tester) |

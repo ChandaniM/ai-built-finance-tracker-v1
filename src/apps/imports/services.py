@@ -84,12 +84,15 @@ def confirm_batch(user, batch_id) -> ImportBatch:
         if batch.row_count == 0:
             raise BatchStateError("There are no valid rows to import.")
         key = batch.storage_key
-        bank_commit.on_commit(batch)  # Track B hook (T-116 seam); raising rolls back everything
+        # Track B hook (T-116 seam); raising rolls back everything. Holdings batches give back
+        # created/replaced/skipped counts, kept on the instance (not saved) for the confirm view.
+        counts = bank_commit.on_commit(batch)
         batch.status = ImportBatch.COMMITTED
         batch.committed_at = timezone.now()
         batch.storage_key = ""
         batch.save(update_fields=["status", "committed_at", "storage_key"])
     _remove_file(batch.pk, key)
+    batch.commit_counts = counts
     return batch
 
 

@@ -147,6 +147,63 @@ def test_reimport_replaces_and_older_file_does_not_overwrite():
     assert (h.current_value, h.as_of_date) == (D("90.00"), date(2026, 12, 1))
 
 
+HEAD = b"Fund Name,Units,Invested Amount,Current Value,As of date\n"
+
+
+def _flash(client):
+    resp = client.get(reverse("dashboard:investments"))
+    return " ".join(str(m) for m in resp.context["messages"])
+
+
+def _seed_newer(client, user):
+    _, b = upload(client, user, "sip", data=HEAD + b"A,1,10.00,11.00,01/12/2026\n")
+    confirm(client, b)
+    _, b = upload(client, user, "sip", data=HEAD + b"B,1,10.00,11.00,01/12/2026\n")
+    confirm(client, b)
+    client.get(reverse("dashboard:investments"))  # drain seed messages
+
+
+def test_message_all_rows_skipped_is_plain_and_not_a_success():
+    client, user = make_client("allskip@example.com")
+    _seed_newer(client, user)
+    _, b = upload(
+        client,
+        user,
+        "sip",
+        data=HEAD + b"A,1,10.00,99.00,01/10/2026\nB,1,10.00,99.00,01/10/2026\n",
+    )
+    resp = confirm(client, b)
+    text = _flash(client)
+    assert resp.status_code == 302
+    assert "Nothing was imported" in text and "all 2 holdings" in text
+    assert "Imported" not in text
+    assert {h.current_value for h in Holding.objects.for_user(user)} == {D("11.00")}
+
+
+def test_message_some_rows_skipped_gives_counts():
+    client, user = make_client("someskip@example.com")
+    _seed_newer(client, user)
+    data = (
+        HEAD
+        + b"A,1,10.00,99.00,01/10/2026\nB,1,10.00,50.00,02/12/2026\nC,1,10.00,5.00,02/12/2026\n"
+    )
+    _, b = upload(client, user, "sip", data=data)
+    confirm(client, b)
+    text = _flash(client)
+    assert "1 updated, 1 added, 1 skipped because newer data already exists" in text
+    assert "Imported" not in text
+
+
+def test_message_none_skipped_has_no_skip_wording():
+    client, user = make_client("noneskip@example.com")
+    _, b = upload(
+        client, user, "sip", data=HEAD + b"A,1,10.00,11.00,01/12/2026\nB,1,1.00,2.00,01/12/2026\n"
+    )
+    confirm(client, b)
+    text = _flash(client)
+    assert "2 added" in text and "skipped" not in text
+
+
 def test_problem_rows_need_the_acknowledgement():
     client, user = make_client("ack@example.com")
     data = b"Symbol,Quantity,Buy Price,Current Price\nA,1,10.00,12.00\nB,x,10.00,12.00\n"

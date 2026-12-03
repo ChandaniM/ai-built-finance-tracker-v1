@@ -117,8 +117,31 @@ def holdings_confirm(request: HttpRequest, batch_id) -> HttpResponse:
     except BatchStateError as exc:
         messages.warning(request, str(exc))
         return redirect("imports:index")
-    text = f"Imported {done.row_count} holding{'s' if done.row_count != 1 else ''}."
-    if skipped:
-        text += f" Skipped {skipped} row{'s' if skipped != 1 else ''}."
-    messages.success(request, text + " The original file has been deleted.")
+    text, level = commit_summary(done.commit_counts or {}, skipped)
+    level(request, text + " The original file has been deleted.")
     return redirect("dashboard:investments")
+
+
+def commit_summary(counts: dict[str, int], bad_rows: int):
+    """Honest one-line summary from upsert_holding outcomes. Returns (text, messages level fn)."""
+    added, updated = counts.get("created", 0), counts.get("replaced", 0)
+    older = counts.get("skipped", 0)
+    if older and not (added or updated):
+        text = (
+            f"Nothing was imported: all {older} holding{'s' if older != 1 else ''} in this file "
+            "are older than the data you already have, so your data is unchanged."
+        )
+        level = messages.warning
+    else:
+        parts = []
+        if updated:
+            parts.append(f"{updated} updated")
+        if added:
+            parts.append(f"{added} added")
+        if older:
+            parts.append(f"{older} skipped because newer data already exists")
+        text = ", ".join(parts).capitalize() + "."
+        level = messages.success
+    if bad_rows:
+        text += f" {bad_rows} row{'s' if bad_rows != 1 else ''} with problems skipped."
+    return text, level
