@@ -44,7 +44,7 @@ Adjacent donut slices (navy vs blue is 2.1) are separated by white gaps and ever
 | Micro label | Manrope uppercase, +0.07em | 12/16 | 700 |
 | KPI value | Plex Mono | 26/32 (20/26 phone) | 600 |
 | Table figures | Plex Mono | 14 | 500 |
-Rule: Plex Mono is used for numbers (money, units, dates in tables) and never for sentences. Money format `₹1,23,456` (Indian grouping), dates dd/mm/yyyy. Fonts load from Google Fonts in the prototype only; production must self-host (privacy: no third-party requests).
+Rule: Plex Mono is used for numbers (money, units, dates in tables) and never for sentences. Money format `₹1,23,456` (Indian grouping), dates dd/mm/yyyy. Money policy (2026-12-03): amounts of transactions, holdings and KPIs use the `inr2` filter (always 2 decimals, `₹1,899.50`, `₹40,000.00`); the profile's annual inputs (monthly salary, CTC) use `inr` (whole rupees unless paise were typed, `₹85,000`). Fonts load from Google Fonts in the prototype only; production must self-host (privacy: no third-party requests).
 
 ## Spacing, radius, elevation, motion, breakpoints
 - Spacing (4 px base): 4, 8, 12, 16, 24, 32, 48, 64. Card padding 24 (20 phone). Grid gap 16. Page max width 1200, form pages 720-880.

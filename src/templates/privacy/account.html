@@ -23,7 +23,7 @@
         </div>
         {% empty %}No slip stored{% endfor %}
       </dd>
-      <dt>Privacy</dt><dd><a href="{% url 'profiles:consent' %}">Read the privacy notice</a></dd>
+      <dt>Privacy</dt><dd><a class="lnk" href="{% url 'profiles:consent' %}">Read the privacy notice</a></dd>
     </dl>
   </section>
   {% include "privacy/_delete_all.html" %}
