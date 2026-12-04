@@ -1,0 +1,8274 @@
+{
+ "01-login-1280": {
+  "url": "/accounts/login/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 640,
+  "mainLeft": 640,
+  "cardWidths": [],
+  "h1": {
+   "txt": "Welcome back",
+   "size": "26px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "01-login-1024": {
+  "url": "/accounts/login/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 512,
+  "mainLeft": 512,
+  "cardWidths": [],
+  "h1": {
+   "txt": "Welcome back",
+   "size": "26px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "01-login-768": {
+  "url": "/accounts/login/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 384,
+  "mainLeft": 384,
+  "cardWidths": [],
+  "h1": {
+   "txt": "Welcome back",
+   "size": "26px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "01-login-390": {
+  "url": "/accounts/login/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [],
+  "h1": {
+   "txt": "Welcome back",
+   "size": "26px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "01-login-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#email:username",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#password:password",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Show",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Forgot your passwo",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign in",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Create an account",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  }
+ ],
+ "02-login-error-1280": {
+  "url": "/accounts/login/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 640,
+  "mainLeft": 640,
+  "cardWidths": [],
+  "h1": {
+   "txt": "Welcome back",
+   "size": "26px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "02-login-error-1024": {
+  "url": "/accounts/login/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 512,
+  "mainLeft": 512,
+  "cardWidths": [],
+  "h1": {
+   "txt": "Welcome back",
+   "size": "26px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "02-login-error-768": {
+  "url": "/accounts/login/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 384,
+  "mainLeft": 384,
+  "cardWidths": [],
+  "h1": {
+   "txt": "Welcome back",
+   "size": "26px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "02-login-error-390": {
+  "url": "/accounts/login/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [],
+  "h1": {
+   "txt": "Welcome back",
+   "size": "26px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "02-login-error-focus": [
+  {
+   "el": "INPUT#email:username",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#password:password",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Show",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Forgot your passwo",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign in",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Create an account",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  }
+ ],
+ "03-signup-1280": {
+  "url": "/accounts/signup/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 640,
+  "mainLeft": 640,
+  "cardWidths": [],
+  "h1": {
+   "txt": "Create your account",
+   "size": "26px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "03-signup-1024": {
+  "url": "/accounts/signup/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 512,
+  "mainLeft": 512,
+  "cardWidths": [],
+  "h1": {
+   "txt": "Create your account",
+   "size": "26px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "03-signup-768": {
+  "url": "/accounts/signup/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 384,
+  "mainLeft": 384,
+  "cardWidths": [],
+  "h1": {
+   "txt": "Create your account",
+   "size": "26px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "03-signup-390": {
+  "url": "/accounts/signup/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [],
+  "h1": {
+   "txt": "Create your account",
+   "size": "26px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "03-signup-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#email:email",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#password:password",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Show",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Create account",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Sign in",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  }
+ ],
+ "04-signup-errors-1280": {
+  "url": "/accounts/signup/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 640,
+  "mainLeft": 640,
+  "cardWidths": [],
+  "h1": {
+   "txt": "Create your account",
+   "size": "26px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "04-signup-errors-1024": {
+  "url": "/accounts/signup/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 512,
+  "mainLeft": 512,
+  "cardWidths": [],
+  "h1": {
+   "txt": "Create your account",
+   "size": "26px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "04-signup-errors-768": {
+  "url": "/accounts/signup/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 384,
+  "mainLeft": 384,
+  "cardWidths": [],
+  "h1": {
+   "txt": "Create your account",
+   "size": "26px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "04-signup-errors-390": {
+  "url": "/accounts/signup/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [],
+  "h1": {
+   "txt": "Create your account",
+   "size": "26px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "04-signup-errors-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#email:email",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#password:password",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Show",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Create account",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Sign in",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  }
+ ],
+ "05-check-email-1280": {
+  "url": "/accounts/signup/check-email/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 640,
+  "mainLeft": 640,
+  "cardWidths": [],
+  "h1": {
+   "txt": "Check your email to continue",
+   "size": "26px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "05-check-email-1024": {
+  "url": "/accounts/signup/check-email/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 512,
+  "mainLeft": 512,
+  "cardWidths": [],
+  "h1": {
+   "txt": "Check your email to continue",
+   "size": "26px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "05-check-email-768": {
+  "url": "/accounts/signup/check-email/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 384,
+  "mainLeft": 384,
+  "cardWidths": [],
+  "h1": {
+   "txt": "Check your email to continue",
+   "size": "26px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "05-check-email-390": {
+  "url": "/accounts/signup/check-email/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [],
+  "h1": {
+   "txt": "Check your email to continue",
+   "size": "26px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "05-check-email-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Go to sign in",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Go to sign in",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  }
+ ],
+ "06-verify-result-1280": {
+  "url": "/accounts/verify/TOKEN-REDACTED/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 640,
+  "mainLeft": 640,
+  "cardWidths": [],
+  "h1": {
+   "txt": "Email confirmed",
+   "size": "26px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "06-verify-result-1024": {
+  "url": "/accounts/verify/TOKEN-REDACTED/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 512,
+  "mainLeft": 512,
+  "cardWidths": [],
+  "h1": {
+   "txt": "Email confirmed",
+   "size": "26px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "06-verify-result-768": {
+  "url": "/accounts/verify/TOKEN-REDACTED/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 384,
+  "mainLeft": 384,
+  "cardWidths": [],
+  "h1": {
+   "txt": "Email confirmed",
+   "size": "26px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "06-verify-result-390": {
+  "url": "/accounts/verify/TOKEN-REDACTED/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [],
+  "h1": {
+   "txt": "Email confirmed",
+   "size": "26px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "06-verify-result-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Continue",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Continue",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  }
+ ],
+ "07-consent-1280": {
+  "url": "/consent/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 280,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "How we handle your data",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "consent:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "07-consent-1024": {
+  "url": "/consent/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 152,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "How we handle your data",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "consent:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "07-consent-768": {
+  "url": "/consent/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 24,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "How we handle your data",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "consent:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "07-consent-390": {
+  "url": "/consent/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358
+  ],
+  "h1": {
+   "txt": "How we handle your data",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "consent:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "07-consent-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "SUMMARY:Read the full priv",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#consent:consent",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Agree and continue",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:No thanks",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  }
+ ],
+ "08-consent-error-1280": {
+  "url": "/consent/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 280,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "How we handle your data",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "consent:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "08-consent-error-1024": {
+  "url": "/consent/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 152,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "How we handle your data",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "consent:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "08-consent-error-768": {
+  "url": "/consent/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 24,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "How we handle your data",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "consent:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "08-consent-error-390": {
+  "url": "/consent/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358
+  ],
+  "h1": {
+   "txt": "How we handle your data",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "consent:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "08-consent-error-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "SUMMARY:Read the full priv",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#consent:consent",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Agree and continue",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:No thanks",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  }
+ ],
+ "09-consent-declined-1280": {
+  "url": "/consent/declined/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 280,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "No problem",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "09-consent-declined-1024": {
+  "url": "/consent/declined/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 152,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "No problem",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "09-consent-declined-768": {
+  "url": "/consent/declined/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 24,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "No problem",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "09-consent-declined-390": {
+  "url": "/consent/declined/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358
+  ],
+  "h1": {
+   "txt": "No problem",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "09-consent-declined-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Go back",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Delete this accoun",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "10-step1-empty-1280": {
+  "url": "/onboarding/step-1/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 280,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "About you",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "10-step1-empty-1024": {
+  "url": "/onboarding/step-1/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 152,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "About you",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "10-step1-empty-768": {
+  "url": "/onboarding/step-1/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 24,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "About you",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "10-step1-empty-390": {
+  "url": "/onboarding/step-1/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358
+  ],
+  "h1": {
+   "txt": "About you",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "10-step1-empty-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#name:name",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#age:age",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#salary:salary",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#ctc:ctc",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#slip:slip",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  }
+ ],
+ "11-step1-errors-1280": {
+  "url": "/onboarding/step-1/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 280,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "About you",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Enter your full name.:21",
+   "Enter your age.:21",
+   "Enter your monthly salar:21",
+   "Enter your annual CTC.:21",
+   "Add your salary slip (PD:21"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "11-step1-errors-1024": {
+  "url": "/onboarding/step-1/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 152,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "About you",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Enter your full name.:21",
+   "Enter your age.:21",
+   "Enter your monthly salar:21",
+   "Enter your annual CTC.:21",
+   "Add your salary slip (PD:21"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "11-step1-errors-768": {
+  "url": "/onboarding/step-1/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 24,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "About you",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Enter your full name.:21",
+   "Enter your age.:21",
+   "Enter your monthly salar:21",
+   "Enter your annual CTC.:21",
+   "Add your salary slip (PD:21"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "11-step1-errors-390": {
+  "url": "/onboarding/step-1/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358
+  ],
+  "h1": {
+   "txt": "About you",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "11-step1-errors-focus": [
+  {
+   "el": "A:Enter your full na",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Enter your age.",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Enter your monthly",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Enter your annual ",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Add your salary sl",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#name:name",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#age:age",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#salary:salary",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  }
+ ],
+ "12-step1-slip-chip-long-name-ctc-warning-1280": {
+  "url": "/onboarding/step-1/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 280,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "About you",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Remove selected file:36"
+  ],
+  "moneyWhole": [
+   "₹10,20,000,",
+   "₹5,00,000"
+  ],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "12-step1-slip-chip-long-name-ctc-warning-1024": {
+  "url": "/onboarding/step-1/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 152,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "About you",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Remove selected file:36"
+  ],
+  "moneyWhole": [
+   "₹10,20,000,",
+   "₹5,00,000"
+  ],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "12-step1-slip-chip-long-name-ctc-warning-768": {
+  "url": "/onboarding/step-1/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 24,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "About you",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Remove selected file:36"
+  ],
+  "moneyWhole": [
+   "₹10,20,000,",
+   "₹5,00,000"
+  ],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "12-step1-slip-chip-long-name-ctc-warning-390": {
+  "url": "/onboarding/step-1/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358
+  ],
+  "h1": {
+   "txt": "About you",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [
+   "₹10,20,000,",
+   "₹5,00,000"
+  ],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "12-step1-slip-chip-long-name-ctc-warning-focus": [
+  {
+   "el": "INPUT#slip:slip",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON#slip-remove:Remove selected fi",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Save and continue",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#name:name",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  }
+ ],
+ "chip-detail": {
+  "390": {
+   "hidden": false,
+   "chipW": 268,
+   "chipRight": 329,
+   "vw": 390,
+   "name": "Salary-slip-Oc…nt-copy-2.pdf",
+   "title": "Salary-slip-October-2026-final-version-signed-and-stamped-by-payroll-department-copy-2.pdf",
+   "size": "1 KB",
+   "removeH": 44,
+   "scrollW": 390
+  },
+  "768": {
+   "hidden": false,
+   "chipW": 570,
+   "chipRight": 669,
+   "vw": 768,
+   "name": "Salary-slip-Oc…nt-copy-2.pdf",
+   "title": "Salary-slip-October-2026-final-version-signed-and-stamped-by-payroll-department-copy-2.pdf",
+   "size": "1 KB",
+   "removeH": 36,
+   "scrollW": 768
+  },
+  "1024": {
+   "hidden": false,
+   "chipW": 570,
+   "chipRight": 797,
+   "vw": 1024,
+   "name": "Salary-slip-Oc…nt-copy-2.pdf",
+   "title": "Salary-slip-October-2026-final-version-signed-and-stamped-by-payroll-department-copy-2.pdf",
+   "size": "1 KB",
+   "removeH": 36,
+   "scrollW": 1024
+  },
+  "1280": {
+   "hidden": false,
+   "chipW": 570,
+   "chipRight": 925,
+   "vw": 1280,
+   "name": "Salary-slip-Oc…nt-copy-2.pdf",
+   "title": "Salary-slip-October-2026-final-version-signed-and-stamped-by-payroll-department-copy-2.pdf",
+   "size": "1 KB",
+   "removeH": 36,
+   "scrollW": 1280
+  }
+ },
+ "header390": {
+  "h": 56,
+  "txt": "Finance Tracker qa-v-1796408498342@example.com Sign out",
+  "items": [
+   {
+    "t": "Finance Tracker",
+    "top": 4,
+    "h": 48
+   },
+   {
+    "t": "Sign out",
+    "top": 6,
+    "h": 44
+   }
+  ]
+ },
+ "note-non-file-error": {
+  "count_again": 1,
+  "count_choose": 3,
+  "slipErr": false,
+  "noteEl": true
+ },
+ "13-step1-error-with-file-note-1280": {
+  "url": "/onboarding/step-1/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 280,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "About you",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Enter your age.:21"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "13-step1-error-with-file-note-1024": {
+  "url": "/onboarding/step-1/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 152,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "About you",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Enter your age.:21"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "13-step1-error-with-file-note-768": {
+  "url": "/onboarding/step-1/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 24,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "About you",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Enter your age.:21"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "13-step1-error-with-file-note-390": {
+  "url": "/onboarding/step-1/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358
+  ],
+  "h1": {
+   "txt": "About you",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "13-step1-error-with-file-note-focus": [
+  {
+   "el": "A:Enter your age.",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#name:name",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#age:age",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#salary:salary",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#ctc:ctc",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#slip:slip",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Save and continue",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  }
+ ],
+ "chip-bad-file-client": {
+  "ce": "That file is not a PDF, JPG or PNG. Only those three are accepted. Choose the file again.",
+  "ceHidden": false
+ },
+ "14-step1-bad-file-client-error-1280": {
+  "url": "/onboarding/step-1/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 280,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "About you",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "14-step1-bad-file-client-error-1024": {
+  "url": "/onboarding/step-1/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 152,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "About you",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "14-step1-bad-file-client-error-768": {
+  "url": "/onboarding/step-1/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 24,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "About you",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "14-step1-bad-file-client-error-390": {
+  "url": "/onboarding/step-1/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358
+  ],
+  "h1": {
+   "txt": "About you",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "14-step1-bad-file-client-error-focus": [
+  {
+   "el": "INPUT#slip:slip",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Save and continue",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#name:name",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#age:age",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  }
+ ],
+ "15-step2-1280": {
+  "url": "/onboarding/step-2/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 280,
+  "cardWidths": [
+   672,
+   672
+  ],
+  "h1": {
+   "txt": "Add your data",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Upload a bank statement:36",
+   "Upload SIP holdings:36",
+   "Upload stock holdings:36",
+   "Add an expense:36"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "15-step2-1024": {
+  "url": "/onboarding/step-2/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 152,
+  "cardWidths": [
+   672,
+   672
+  ],
+  "h1": {
+   "txt": "Add your data",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Upload a bank statement:36",
+   "Upload SIP holdings:36",
+   "Upload stock holdings:36",
+   "Add an expense:36"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "15-step2-768": {
+  "url": "/onboarding/step-2/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 24,
+  "cardWidths": [
+   672,
+   672
+  ],
+  "h1": {
+   "txt": "Add your data",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Upload a bank statement:36",
+   "Upload SIP holdings:36",
+   "Upload stock holdings:36",
+   "Add an expense:36"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "15-step2-390": {
+  "url": "/onboarding/step-2/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358,
+   358
+  ],
+  "h1": {
+   "txt": "Add your data",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "15-step2-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Upload a bank stat",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Upload SIP holding",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Upload stock holdi",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Add an expense",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Skip for now",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  }
+ ],
+ "16-dashboard-empty-1280": {
+  "url": "/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 1048,
+  "mainLeft": 232,
+  "cardWidths": [
+   1000
+  ],
+  "h1": {
+   "txt": "Good night, Asha",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "16-dashboard-empty-1024": {
+  "url": "/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 792,
+  "mainLeft": 232,
+  "cardWidths": [
+   744
+  ],
+  "h1": {
+   "txt": "Good night, Asha",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "16-dashboard-empty-768": {
+  "url": "/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648
+  ],
+  "h1": {
+   "txt": "Good night, Asha",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "16-dashboard-empty-390": {
+  "url": "/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358
+  ],
+  "h1": {
+   "txt": "Good night, Asha",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "16-dashboard-empty-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "greeting": "Good night, Asha",
+ "17-expenses-empty-1280": {
+  "url": "/expenses/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 1048,
+  "mainLeft": 232,
+  "cardWidths": [
+   569,
+   407
+  ],
+  "h1": {
+   "txt": "Expenses",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 1,
+  "csp": []
+ },
+ "17-expenses-empty-1024": {
+  "url": "/expenses/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 792,
+  "mainLeft": 232,
+  "cardWidths": [
+   420,
+   300
+  ],
+  "h1": {
+   "txt": "Expenses",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 1,
+  "csp": []
+ },
+ "17-expenses-empty-768": {
+  "url": "/expenses/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648,
+   648
+  ],
+  "h1": {
+   "txt": "Expenses",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 1,
+  "csp": []
+ },
+ "17-expenses-empty-390": {
+  "url": "/expenses/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358,
+   358
+  ],
+  "h1": {
+   "txt": "Expenses",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 1,
+  "csp": []
+ },
+ "17-expenses-empty-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "18-investments-empty-1280": {
+  "url": "/investments/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 1048,
+  "mainLeft": 232,
+  "cardWidths": [
+   1000
+  ],
+  "h1": {
+   "txt": "Investments",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "18-investments-empty-1024": {
+  "url": "/investments/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 792,
+  "mainLeft": 232,
+  "cardWidths": [
+   744
+  ],
+  "h1": {
+   "txt": "Investments",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "18-investments-empty-768": {
+  "url": "/investments/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648
+  ],
+  "h1": {
+   "txt": "Investments",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "18-investments-empty-390": {
+  "url": "/investments/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358
+  ],
+  "h1": {
+   "txt": "Investments",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "18-investments-empty-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "19-imports-upload-1280": {
+  "url": "/imports/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 1048,
+  "mainLeft": 232,
+  "cardWidths": [
+   1000,
+   1000
+  ],
+  "h1": {
+   "txt": "Imports",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "kind:24",
+   "kind:24",
+   "kind:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "19-imports-upload-1024": {
+  "url": "/imports/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 792,
+  "mainLeft": 232,
+  "cardWidths": [
+   744,
+   744
+  ],
+  "h1": {
+   "txt": "Imports",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "kind:24",
+   "kind:24",
+   "kind:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "19-imports-upload-768": {
+  "url": "/imports/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648,
+   648
+  ],
+  "h1": {
+   "txt": "Imports",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "kind:24",
+   "kind:24",
+   "kind:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "19-imports-upload-390": {
+  "url": "/imports/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358,
+   358
+  ],
+  "h1": {
+   "txt": "Imports",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "kind:24",
+   "kind:24",
+   "kind:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "19-imports-upload-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "20-imports-template-1280": {
+  "url": "/imports/template/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 1048,
+  "mainLeft": 232,
+  "cardWidths": [
+   1000
+  ],
+  "h1": {
+   "txt": "Bank statement template",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "20-imports-template-1024": {
+  "url": "/imports/template/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 792,
+  "mainLeft": 232,
+  "cardWidths": [
+   744
+  ],
+  "h1": {
+   "txt": "Bank statement template",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "20-imports-template-768": {
+  "url": "/imports/template/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648
+  ],
+  "h1": {
+   "txt": "Bank statement template",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "20-imports-template-390": {
+  "url": "/imports/template/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358
+  ],
+  "h1": {
+   "txt": "Bank statement template",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "20-imports-template-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "21-imports-pdf-1280": {
+  "url": "/imports/pdf/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 1048,
+  "mainLeft": 232,
+  "cardWidths": [
+   1000
+  ],
+  "h1": {
+   "txt": "Bank statement",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "21-imports-pdf-1024": {
+  "url": "/imports/pdf/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 792,
+  "mainLeft": 232,
+  "cardWidths": [
+   744
+  ],
+  "h1": {
+   "txt": "Bank statement",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "21-imports-pdf-768": {
+  "url": "/imports/pdf/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648
+  ],
+  "h1": {
+   "txt": "Bank statement",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "21-imports-pdf-390": {
+  "url": "/imports/pdf/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358
+  ],
+  "h1": {
+   "txt": "Bank statement",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "21-imports-pdf-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "22-account-1280": {
+  "url": "/account/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 1048,
+  "mainLeft": 232,
+  "cardWidths": [
+   1000,
+   1000
+  ],
+  "h1": {
+   "txt": "Account",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Download your slip:36",
+   "Delete slip:36"
+  ],
+  "moneyWhole": [
+   "₹85,000",
+   "₹12,00,000"
+  ],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "22-account-1024": {
+  "url": "/account/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 792,
+  "mainLeft": 232,
+  "cardWidths": [
+   744,
+   744
+  ],
+  "h1": {
+   "txt": "Account",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Download your slip:36",
+   "Delete slip:36"
+  ],
+  "moneyWhole": [
+   "₹85,000",
+   "₹12,00,000"
+  ],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "22-account-768": {
+  "url": "/account/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648,
+   648
+  ],
+  "h1": {
+   "txt": "Account",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Download your slip:36",
+   "Delete slip:36"
+  ],
+  "moneyWhole": [
+   "₹85,000",
+   "₹12,00,000"
+  ],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "22-account-390": {
+  "url": "/account/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358,
+   358
+  ],
+  "h1": {
+   "txt": "Account",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [
+   "₹85,000",
+   "₹12,00,000"
+  ],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "22-account-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "23-delete-all-page-1280": {
+  "url": "/account/delete-all/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 396,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "Delete all my data",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "23-delete-all-page-1024": {
+  "url": "/account/delete-all/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 268,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "Delete all my data",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "23-delete-all-page-768": {
+  "url": "/account/delete-all/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648
+  ],
+  "h1": {
+   "txt": "Delete all my data",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "23-delete-all-page-390": {
+  "url": "/account/delete-all/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358
+  ],
+  "h1": {
+   "txt": "Delete all my data",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "23-delete-all-page-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "24-expenses-add-errors-1280": {
+  "url": "/expenses/?month=2026-12",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 1048,
+  "mainLeft": 232,
+  "cardWidths": [
+   569,
+   407
+  ],
+  "h1": {
+   "txt": "Expenses",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Amount must be a number :21"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 1,
+  "csp": []
+ },
+ "24-expenses-add-errors-1024": {
+  "url": "/expenses/?month=2026-12",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 792,
+  "mainLeft": 232,
+  "cardWidths": [
+   420,
+   300
+  ],
+  "h1": {
+   "txt": "Expenses",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Amount must be a number :21"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 1,
+  "csp": []
+ },
+ "24-expenses-add-errors-768": {
+  "url": "/expenses/?month=2026-12",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648,
+   648
+  ],
+  "h1": {
+   "txt": "Expenses",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Amount must be a number :21"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 1,
+  "csp": []
+ },
+ "24-expenses-add-errors-390": {
+  "url": "/expenses/?month=2026-12",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358,
+   358
+  ],
+  "h1": {
+   "txt": "Expenses",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 1,
+  "csp": []
+ },
+ "24-expenses-add-errors-focus": [
+  {
+   "el": "A:Amount must be a n",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Upload a statement",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#date:date",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#amount:amount",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "SELECT#category:FoodHousingTranspo",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#note:note",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Add expense",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  }
+ ],
+ "25-expenses-list-after-add-1280": {
+  "url": "/expenses/?month=2026-12",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 1048,
+  "mainLeft": 232,
+  "cardWidths": [
+   569,
+   407
+  ],
+  "h1": {
+   "txt": "Expenses",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Edit expense of ₹1,899.5:36",
+   "Delete expense of ₹1,899:36"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 4,
+  "csp": []
+ },
+ "25-expenses-list-after-add-1024": {
+  "url": "/expenses/?month=2026-12",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 792,
+  "mainLeft": 232,
+  "cardWidths": [
+   420,
+   300
+  ],
+  "h1": {
+   "txt": "Expenses",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Edit expense of ₹1,899.5:36",
+   "Delete expense of ₹1,899:36"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 4,
+  "csp": []
+ },
+ "25-expenses-list-after-add-768": {
+  "url": "/expenses/?month=2026-12",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648,
+   648
+  ],
+  "h1": {
+   "txt": "Expenses",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Edit expense of ₹1,899.5:36",
+   "Delete expense of ₹1,899:36"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 4,
+  "csp": []
+ },
+ "25-expenses-list-after-add-390": {
+  "url": "/expenses/?month=2026-12",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358,
+   358
+  ],
+  "h1": {
+   "txt": "Expenses",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 4,
+  "csp": []
+ },
+ "25-expenses-list-after-add-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "26-expense-edit-1280": {
+  "url": "/expenses/73b2100f-9695-4a82-8b0d-799b2a70df16/edit/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 396,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "Edit expense",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "26-expense-edit-1024": {
+  "url": "/expenses/73b2100f-9695-4a82-8b0d-799b2a70df16/edit/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 268,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "Edit expense",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "26-expense-edit-768": {
+  "url": "/expenses/73b2100f-9695-4a82-8b0d-799b2a70df16/edit/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648
+  ],
+  "h1": {
+   "txt": "Edit expense",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "26-expense-edit-390": {
+  "url": "/expenses/73b2100f-9695-4a82-8b0d-799b2a70df16/edit/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358
+  ],
+  "h1": {
+   "txt": "Edit expense",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "26-expense-edit-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "27-expense-edit-error-1280": {
+  "url": "/expenses/73b2100f-9695-4a82-8b0d-799b2a70df16/edit/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 396,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "Edit expense",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Amount must be a number :21"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "27-expense-edit-error-1024": {
+  "url": "/expenses/73b2100f-9695-4a82-8b0d-799b2a70df16/edit/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 268,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "Edit expense",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Amount must be a number :21"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "27-expense-edit-error-768": {
+  "url": "/expenses/73b2100f-9695-4a82-8b0d-799b2a70df16/edit/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648
+  ],
+  "h1": {
+   "txt": "Edit expense",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Amount must be a number :21"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "27-expense-edit-error-390": {
+  "url": "/expenses/73b2100f-9695-4a82-8b0d-799b2a70df16/edit/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358
+  ],
+  "h1": {
+   "txt": "Edit expense",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "27-expense-edit-error-focus": [
+  {
+   "el": "A:Amount must be a n",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#date:date",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#amount:amount",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "SELECT#category:FoodHousingTranspo",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "INPUT#note:note",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Save changes",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Cancel",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  }
+ ],
+ "28-expense-delete-confirm-1280": {
+  "url": "/expenses/73b2100f-9695-4a82-8b0d-799b2a70df16/delete/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 396,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "Delete this expense?",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 1,
+  "csp": []
+ },
+ "28-expense-delete-confirm-1024": {
+  "url": "/expenses/73b2100f-9695-4a82-8b0d-799b2a70df16/delete/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 268,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "Delete this expense?",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 1,
+  "csp": []
+ },
+ "28-expense-delete-confirm-768": {
+  "url": "/expenses/73b2100f-9695-4a82-8b0d-799b2a70df16/delete/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648
+  ],
+  "h1": {
+   "txt": "Delete this expense?",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 1,
+  "csp": []
+ },
+ "28-expense-delete-confirm-390": {
+  "url": "/expenses/73b2100f-9695-4a82-8b0d-799b2a70df16/delete/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358
+  ],
+  "h1": {
+   "txt": "Delete this expense?",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 1,
+  "csp": []
+ },
+ "28-expense-delete-confirm-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "29-expense-deleted-list-1280": {
+  "url": "/expenses/?month=2026-12",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 1048,
+  "mainLeft": 232,
+  "cardWidths": [
+   569,
+   407
+  ],
+  "h1": {
+   "txt": "Expenses",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 1,
+  "csp": []
+ },
+ "29-expense-deleted-list-1024": {
+  "url": "/expenses/?month=2026-12",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 792,
+  "mainLeft": 232,
+  "cardWidths": [
+   420,
+   300
+  ],
+  "h1": {
+   "txt": "Expenses",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 1,
+  "csp": []
+ },
+ "29-expense-deleted-list-768": {
+  "url": "/expenses/?month=2026-12",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648,
+   648
+  ],
+  "h1": {
+   "txt": "Expenses",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 1,
+  "csp": []
+ },
+ "29-expense-deleted-list-390": {
+  "url": "/expenses/?month=2026-12",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358,
+   358
+  ],
+  "h1": {
+   "txt": "Expenses",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 1,
+  "csp": []
+ },
+ "29-expense-deleted-list-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "30-imports-upload-error-1280": {
+  "url": "/imports/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 1048,
+  "mainLeft": 232,
+  "cardWidths": [
+   1000,
+   1000
+  ],
+  "h1": {
+   "txt": "Imports",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "kind:24",
+   "kind:24",
+   "kind:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "30-imports-upload-error-1024": {
+  "url": "/imports/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 792,
+  "mainLeft": 232,
+  "cardWidths": [
+   744,
+   744
+  ],
+  "h1": {
+   "txt": "Imports",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "kind:24",
+   "kind:24",
+   "kind:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "30-imports-upload-error-768": {
+  "url": "/imports/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648,
+   648
+  ],
+  "h1": {
+   "txt": "Imports",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "kind:24",
+   "kind:24",
+   "kind:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "30-imports-upload-error-390": {
+  "url": "/imports/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358,
+   358
+  ],
+  "h1": {
+   "txt": "Imports",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "kind:24",
+   "kind:24",
+   "kind:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "30-imports-upload-error-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "imports-upload-error-text": {
+  "count_choose_again": 0,
+  "text": "Imports Upload a bank statement, a SIP statement or your stock holdings as CSV or XLSX. We check it and list any rows or columns we cannot read. Nothing is saved until you confirm. That file was not accepted That file is not a text or spreadsheet file. Upload a CSV or XLSX file. Nothing was stored. "
+ },
+ "31-imports-mapping-1280": {
+  "url": "/imports/a03cf6da-046e-4ae8-b16c-db05e9e80abb/mapping/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 1048,
+  "mainLeft": 232,
+  "cardWidths": [
+   1000
+  ],
+  "h1": {
+   "txt": "Match your columns",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Choose a field DateDescr:36",
+   "Choose a field DateDescr:36",
+   "Choose a field DateDescr:36",
+   "Choose a field DateDescr:36"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "31-imports-mapping-1024": {
+  "url": "/imports/a03cf6da-046e-4ae8-b16c-db05e9e80abb/mapping/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 792,
+  "mainLeft": 232,
+  "cardWidths": [
+   744
+  ],
+  "h1": {
+   "txt": "Match your columns",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Choose a field DateDescr:36",
+   "Choose a field DateDescr:36",
+   "Choose a field DateDescr:36",
+   "Choose a field DateDescr:36"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "31-imports-mapping-768": {
+  "url": "/imports/a03cf6da-046e-4ae8-b16c-db05e9e80abb/mapping/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648
+  ],
+  "h1": {
+   "txt": "Match your columns",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Choose a field DateDescr:36",
+   "Choose a field DateDescr:36",
+   "Choose a field DateDescr:36",
+   "Choose a field DateDescr:36"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "31-imports-mapping-390": {
+  "url": "/imports/a03cf6da-046e-4ae8-b16c-db05e9e80abb/mapping/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358
+  ],
+  "h1": {
+   "txt": "Match your columns",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "31-imports-mapping-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "32-imports-with-waiting-batch-1280": {
+  "url": "/imports/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 1048,
+  "mainLeft": 232,
+  "cardWidths": [
+   1000,
+   1000,
+   1000
+  ],
+  "h1": {
+   "txt": "Imports",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "kind:24",
+   "kind:24",
+   "kind:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "32-imports-with-waiting-batch-1024": {
+  "url": "/imports/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 792,
+  "mainLeft": 232,
+  "cardWidths": [
+   744,
+   744,
+   744
+  ],
+  "h1": {
+   "txt": "Imports",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "kind:24",
+   "kind:24",
+   "kind:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "32-imports-with-waiting-batch-768": {
+  "url": "/imports/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648,
+   648,
+   648
+  ],
+  "h1": {
+   "txt": "Imports",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "kind:24",
+   "kind:24",
+   "kind:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "32-imports-with-waiting-batch-390": {
+  "url": "/imports/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358,
+   358,
+   358
+  ],
+  "h1": {
+   "txt": "Imports",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "kind:24",
+   "kind:24",
+   "kind:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "32-imports-with-waiting-batch-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "33-imports-mapping-badrows-1280": {
+  "url": "/imports/e2e6aea9-11da-4421-94d6-7465e4f00985/mapping/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 1048,
+  "mainLeft": 232,
+  "cardWidths": [
+   1000
+  ],
+  "h1": {
+   "txt": "Match your columns",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Choose a field DateDescr:36",
+   "Choose a field DateDescr:36",
+   "Choose a field DateDescr:36",
+   "Choose a field DateDescr:36",
+   "Choose a field DateDescr:36"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "33-imports-mapping-badrows-1024": {
+  "url": "/imports/e2e6aea9-11da-4421-94d6-7465e4f00985/mapping/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 792,
+  "mainLeft": 232,
+  "cardWidths": [
+   744
+  ],
+  "h1": {
+   "txt": "Match your columns",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Choose a field DateDescr:36",
+   "Choose a field DateDescr:36",
+   "Choose a field DateDescr:36",
+   "Choose a field DateDescr:36",
+   "Choose a field DateDescr:36"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "33-imports-mapping-badrows-768": {
+  "url": "/imports/e2e6aea9-11da-4421-94d6-7465e4f00985/mapping/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648
+  ],
+  "h1": {
+   "txt": "Match your columns",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Choose a field DateDescr:36",
+   "Choose a field DateDescr:36",
+   "Choose a field DateDescr:36",
+   "Choose a field DateDescr:36",
+   "Choose a field DateDescr:36"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "33-imports-mapping-badrows-390": {
+  "url": "/imports/e2e6aea9-11da-4421-94d6-7465e4f00985/mapping/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358
+  ],
+  "h1": {
+   "txt": "Match your columns",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "33-imports-mapping-badrows-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "34-imports-preview-problems-1280": {
+  "url": "/imports/e2e6aea9-11da-4421-94d6-7465e4f00985/preview/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 1048,
+  "mainLeft": 232,
+  "cardWidths": [
+   1000,
+   1000,
+   1000,
+   1000
+  ],
+  "h1": {
+   "txt": "Review your import",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "acknowledge_skip:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 12,
+  "csp": []
+ },
+ "34-imports-preview-problems-1024": {
+  "url": "/imports/e2e6aea9-11da-4421-94d6-7465e4f00985/preview/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 792,
+  "mainLeft": 232,
+  "cardWidths": [
+   744,
+   744,
+   744,
+   744
+  ],
+  "h1": {
+   "txt": "Review your import",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "acknowledge_skip:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 12,
+  "csp": []
+ },
+ "34-imports-preview-problems-768": {
+  "url": "/imports/e2e6aea9-11da-4421-94d6-7465e4f00985/preview/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648,
+   648,
+   648,
+   648
+  ],
+  "h1": {
+   "txt": "Review your import",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "acknowledge_skip:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 12,
+  "csp": []
+ },
+ "34-imports-preview-problems-390": {
+  "url": "/imports/e2e6aea9-11da-4421-94d6-7465e4f00985/preview/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358,
+   358,
+   358,
+   358
+  ],
+  "h1": {
+   "txt": "Review your import",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "acknowledge_skip:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 12,
+  "csp": []
+ },
+ "34-imports-preview-problems-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "35-imports-preview-bank-1280": {
+  "url": "/imports/2529dfaf-bf80-422e-93a0-33fa67c7d030/preview/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 1048,
+  "mainLeft": 232,
+  "cardWidths": [
+   1000,
+   1000,
+   1000
+  ],
+  "h1": {
+   "txt": "Review your import",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 26,
+  "csp": []
+ },
+ "35-imports-preview-bank-1024": {
+  "url": "/imports/2529dfaf-bf80-422e-93a0-33fa67c7d030/preview/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 792,
+  "mainLeft": 232,
+  "cardWidths": [
+   744,
+   744,
+   744
+  ],
+  "h1": {
+   "txt": "Review your import",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 26,
+  "csp": []
+ },
+ "35-imports-preview-bank-768": {
+  "url": "/imports/2529dfaf-bf80-422e-93a0-33fa67c7d030/preview/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648,
+   648,
+   648
+  ],
+  "h1": {
+   "txt": "Review your import",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36",
+   "Spending/IncomeTransfer :36"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 26,
+  "csp": []
+ },
+ "35-imports-preview-bank-390": {
+  "url": "/imports/2529dfaf-bf80-422e-93a0-33fa67c7d030/preview/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358,
+   358,
+   358
+  ],
+  "h1": {
+   "txt": "Review your import",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 26,
+  "csp": []
+ },
+ "35-imports-preview-bank-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "36-imports-bank-done-1280": {
+  "url": "/imports/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 1048,
+  "mainLeft": 232,
+  "cardWidths": [
+   1000,
+   1000
+  ],
+  "h1": {
+   "txt": "Imports",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "kind:24",
+   "kind:24",
+   "kind:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "36-imports-bank-done-1024": {
+  "url": "/imports/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 792,
+  "mainLeft": 232,
+  "cardWidths": [
+   744,
+   744
+  ],
+  "h1": {
+   "txt": "Imports",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "kind:24",
+   "kind:24",
+   "kind:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "36-imports-bank-done-768": {
+  "url": "/imports/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648,
+   648
+  ],
+  "h1": {
+   "txt": "Imports",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "kind:24",
+   "kind:24",
+   "kind:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "36-imports-bank-done-390": {
+  "url": "/imports/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358,
+   358
+  ],
+  "h1": {
+   "txt": "Imports",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "kind:24",
+   "kind:24",
+   "kind:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "36-imports-bank-done-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "37-imports-holdings-review-1280": {
+  "url": "/imports/3c265c39-316b-44d5-a818-a3f7d47d92b6/holdings/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 1048,
+  "mainLeft": 232,
+  "cardWidths": [
+   1000,
+   1000,
+   1000
+  ],
+  "h1": {
+   "txt": "Review your holdings import",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 11,
+  "csp": []
+ },
+ "37-imports-holdings-review-1024": {
+  "url": "/imports/3c265c39-316b-44d5-a818-a3f7d47d92b6/holdings/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 792,
+  "mainLeft": 232,
+  "cardWidths": [
+   744,
+   744,
+   744
+  ],
+  "h1": {
+   "txt": "Review your holdings import",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 11,
+  "csp": []
+ },
+ "37-imports-holdings-review-768": {
+  "url": "/imports/3c265c39-316b-44d5-a818-a3f7d47d92b6/holdings/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648,
+   648,
+   648
+  ],
+  "h1": {
+   "txt": "Review your holdings import",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 11,
+  "csp": []
+ },
+ "37-imports-holdings-review-390": {
+  "url": "/imports/3c265c39-316b-44d5-a818-a3f7d47d92b6/holdings/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358,
+   358,
+   358
+  ],
+  "h1": {
+   "txt": "Review your holdings import",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 11,
+  "csp": []
+ },
+ "37-imports-holdings-review-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "sip-flash": "3 added. The original file has been deleted. Investments Values come from your uploaded files, latest file dated 04/12/2026. No live prices. Upload SIP file Upload stock file ALL HOLDINGS Invested ₹40,000.00 · Value ₹42,500.00 · ▲ GAIN +₹2,500.00 +6.25% SIPs and mutual funds SIPs and mutual funds HOLDING INVESTED VALUE GAIN / LOSS % AS OF Fictional Growth Fund A Mutual fund (SIP) ₹10,000.00 ₹11,500.00 ▲ GAIN +₹1,500.00 +15.00% 04/12/2026 Fictional Index Fund C Mutual fund (SIP) ₹20,000.00 ₹22,000.00 ▲ GAIN +₹2,000.00 +10.00% 04/12/2026 Fictional Value Fund B Mutual fund (SIP) ₹10,000.00 ₹9,000.00 ▼ LOSS -₹1,000.00 -10.00% 04/12/2026 Total ₹40,000.00 ₹42,500.00 ▲ GAIN +₹2,500.00 +6.25% ",
+ "38-investments-after-sip-1280": {
+  "url": "/investments/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 1048,
+  "mainLeft": 232,
+  "cardWidths": [
+   1000,
+   1000
+  ],
+  "h1": {
+   "txt": "Investments",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 15,
+  "csp": []
+ },
+ "38-investments-after-sip-1024": {
+  "url": "/investments/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 792,
+  "mainLeft": 232,
+  "cardWidths": [
+   744,
+   744
+  ],
+  "h1": {
+   "txt": "Investments",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 15,
+  "csp": []
+ },
+ "38-investments-after-sip-768": {
+  "url": "/investments/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648,
+   648
+  ],
+  "h1": {
+   "txt": "Investments",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 15,
+  "csp": []
+ },
+ "38-investments-after-sip-390": {
+  "url": "/investments/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358,
+   358
+  ],
+  "h1": {
+   "txt": "Investments",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 11,
+  "csp": []
+ },
+ "38-investments-after-sip-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "39-imports-holdings-review-stock-1280": {
+  "url": "/imports/4e21b222-c701-4ef6-a605-271ad7613253/holdings/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 1048,
+  "mainLeft": 232,
+  "cardWidths": [
+   1000,
+   1000,
+   1000
+  ],
+  "h1": {
+   "txt": "Review your holdings import",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 11,
+  "csp": []
+ },
+ "39-imports-holdings-review-stock-1024": {
+  "url": "/imports/4e21b222-c701-4ef6-a605-271ad7613253/holdings/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 792,
+  "mainLeft": 232,
+  "cardWidths": [
+   744,
+   744,
+   744
+  ],
+  "h1": {
+   "txt": "Review your holdings import",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 11,
+  "csp": []
+ },
+ "39-imports-holdings-review-stock-768": {
+  "url": "/imports/4e21b222-c701-4ef6-a605-271ad7613253/holdings/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648,
+   648,
+   648
+  ],
+  "h1": {
+   "txt": "Review your holdings import",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 11,
+  "csp": []
+ },
+ "39-imports-holdings-review-stock-390": {
+  "url": "/imports/4e21b222-c701-4ef6-a605-271ad7613253/holdings/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358,
+   358,
+   358
+  ],
+  "h1": {
+   "txt": "Review your holdings import",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 11,
+  "csp": []
+ },
+ "39-imports-holdings-review-stock-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "stock-flash": "3 added. The original file has been deleted. Investments Values come from your uploaded files, latest file dated 04/12/2026. No live prices. Upload SIP file Upload stock file ALL HOLDINGS Invested ₹59,641.50 · Value ₹61,751.75 · ▲ GAIN +₹2,110.25 +3.54% SIPs and mutual funds SIPs and mutual funds HOLDING INVESTED VALUE GAIN / LOSS % AS OF Fictional Growth Fund A Mutual fund (SIP) ₹10,000.00 ₹11,500.00 ▲ GAIN +₹1,500.00 +15.00% 04/12/2026 Fictional Index Fund C Mutual fund (SIP) ₹20,000.00 ₹22,000.00 ▲ GAIN +₹2,000.00 +10.00% 04/12/2026 Fictional Value Fund B Mutual fund (SIP) ₹10,000.00 ₹9,000.00 ▼ LOSS -₹1,000.00 -10.00% 04/12/2026 Total ₹40,000.00 ₹42,500.00 ▲ GAIN +₹2,500.00 +6.25% Stocks Stocks HOLDING INVESTED VALUE GAIN / LOSS % AS OF FAKEA Stock ₹1,000.00 ₹1,150.00 ▲ GAIN +₹150.00 +15.00% 04/12/2026 FAKEB Stock ₹10,000.00 ₹9,000.00 ▼ LOSS -₹1,000.00 -10.00% 04/12/2026 FAKEC Stock ₹8,641.50 ₹9,101.75 ▲ GAIN +₹460.25 +5.33% 04/12/2026 Total ₹19,641.50 ₹19,251.75 ▼ LOSS -₹389.75 -1.98% ",
+ "T044-older-all-skipped": {
+  "url": "/investments/",
+  "text": "Nothing was imported: all 3 holdings in this file are older than the data you already have, so your data is unchanged. The original file has been deleted. Investments Values come from your uploaded files, latest file dated 04/12/2026. No live prices. Upload SIP file Upload stock file ALL HOLDINGS Invested ₹59,641.50 · Value ₹61,751.75 · ▲ GAIN +₹2,110.25 +3.54% SIPs and mutual funds SIPs and mutua"
+ },
+ "40-t044-older-file-message-1280": {
+  "url": "/investments/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 1048,
+  "mainLeft": 232,
+  "cardWidths": [
+   1000,
+   1000,
+   1000
+  ],
+  "h1": {
+   "txt": "Investments",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 27,
+  "csp": []
+ },
+ "40-t044-older-file-message-1024": {
+  "url": "/investments/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 792,
+  "mainLeft": 232,
+  "cardWidths": [
+   744,
+   744,
+   744
+  ],
+  "h1": {
+   "txt": "Investments",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 27,
+  "csp": []
+ },
+ "40-t044-older-file-message-768": {
+  "url": "/investments/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648,
+   648,
+   648
+  ],
+  "h1": {
+   "txt": "Investments",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 27,
+  "csp": []
+ },
+ "40-t044-older-file-message-390": {
+  "url": "/investments/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358,
+   358,
+   358
+  ],
+  "h1": {
+   "txt": "Investments",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 19,
+  "csp": []
+ },
+ "40-t044-older-file-message-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "T044-future": {
+  "url": "/imports/0dedda38-3370-4609-9137-91986c161d2d/holdings/",
+  "text": "Choose the date these holdings are as of (not in the future). Review your holdings import SIP statement. Nothing has been saved yet. Check the rows below, then confirm or cancel. A holding you imported before is replaced by this file when its date is the same or later. ✓ Upload 2 Review 3 Done What "
+ },
+ "41-dashboard-data-1280": {
+  "url": "/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 2,
+  "mainW": 1048,
+  "mainLeft": 232,
+  "cardWidths": [
+   1000,
+   1000,
+   1000
+  ],
+  "h1": {
+   "txt": "Good night, Asha",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 27,
+  "csp": []
+ },
+ "41-dashboard-data-1024": {
+  "url": "/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 2,
+  "mainW": 792,
+  "mainLeft": 232,
+  "cardWidths": [
+   744,
+   744,
+   744
+  ],
+  "h1": {
+   "txt": "Good night, Asha",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Dec 2026:40",
+   "All time:40"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 27,
+  "csp": []
+ },
+ "41-dashboard-data-768": {
+  "url": "/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 2,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648,
+   648,
+   648
+  ],
+  "h1": {
+   "txt": "Good night, Asha",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Dec 2026:40",
+   "All time:40"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 27,
+  "csp": []
+ },
+ "41-dashboard-data-390": {
+  "url": "/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 2,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358,
+   358,
+   358
+  ],
+  "h1": {
+   "txt": "Good night, Asha",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 20,
+  "csp": []
+ },
+ "41-dashboard-data-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "42-dashboard-month-data-1280": {
+  "url": "/?month=2026-10",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 3,
+  "mainW": 1048,
+  "mainLeft": 232,
+  "cardWidths": [
+   410,
+   279,
+   279,
+   279,
+   279,
+   1000,
+   1000
+  ],
+  "h1": {
+   "txt": "Good night, Asha",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 35,
+  "csp": []
+ },
+ "42-dashboard-month-data-1024": {
+  "url": "/?month=2026-10",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 3,
+  "mainW": 792,
+  "mainLeft": 232,
+  "cardWidths": [
+   303,
+   204,
+   204,
+   204,
+   204,
+   744,
+   744
+  ],
+  "h1": {
+   "txt": "Good night, Asha",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Oct 2026:40",
+   "All time:40"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 35,
+  "csp": []
+ },
+ "42-dashboard-month-data-768": {
+  "url": "/?month=2026-10",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 3,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648,
+   316,
+   316,
+   316,
+   316,
+   648,
+   648
+  ],
+  "h1": {
+   "txt": "Good night, Asha",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Oct 2026:40",
+   "All time:40"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 35,
+  "csp": []
+ },
+ "42-dashboard-month-data-390": {
+  "url": "/?month=2026-10",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 3,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358,
+   171,
+   171,
+   171,
+   171,
+   358,
+   358
+  ],
+  "h1": {
+   "txt": "Good night, Asha",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 28,
+  "csp": []
+ },
+ "42-dashboard-month-data-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "43-investments-data-1280": {
+  "url": "/investments/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 1048,
+  "mainLeft": 232,
+  "cardWidths": [
+   1000,
+   1000,
+   1000
+  ],
+  "h1": {
+   "txt": "Investments",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 27,
+  "csp": []
+ },
+ "43-investments-data-1024": {
+  "url": "/investments/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 792,
+  "mainLeft": 232,
+  "cardWidths": [
+   744,
+   744,
+   744
+  ],
+  "h1": {
+   "txt": "Investments",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 27,
+  "csp": []
+ },
+ "43-investments-data-768": {
+  "url": "/investments/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648,
+   648,
+   648
+  ],
+  "h1": {
+   "txt": "Investments",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 27,
+  "csp": []
+ },
+ "43-investments-data-390": {
+  "url": "/investments/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358,
+   358,
+   358
+  ],
+  "h1": {
+   "txt": "Investments",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 19,
+  "csp": []
+ },
+ "43-investments-data-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "44-expenses-imported-1280": {
+  "url": "/expenses/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 1048,
+  "mainLeft": 232,
+  "cardWidths": [
+   569,
+   407
+  ],
+  "h1": {
+   "txt": "Expenses",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 1,
+  "csp": []
+ },
+ "44-expenses-imported-1024": {
+  "url": "/expenses/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 792,
+  "mainLeft": 232,
+  "cardWidths": [
+   420,
+   300
+  ],
+  "h1": {
+   "txt": "Expenses",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 1,
+  "csp": []
+ },
+ "44-expenses-imported-768": {
+  "url": "/expenses/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648,
+   648
+  ],
+  "h1": {
+   "txt": "Expenses",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 1,
+  "csp": []
+ },
+ "44-expenses-imported-390": {
+  "url": "/expenses/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358,
+   358
+  ],
+  "h1": {
+   "txt": "Expenses",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 1,
+  "csp": []
+ },
+ "44-expenses-imported-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "45-imports-confirmed-list-1280": {
+  "url": "/imports/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 1048,
+  "mainLeft": 232,
+  "cardWidths": [
+   1000,
+   1000
+  ],
+  "h1": {
+   "txt": "Imports",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "kind:24",
+   "kind:24",
+   "kind:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "45-imports-confirmed-list-1024": {
+  "url": "/imports/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 792,
+  "mainLeft": 232,
+  "cardWidths": [
+   744,
+   744
+  ],
+  "h1": {
+   "txt": "Imports",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "kind:24",
+   "kind:24",
+   "kind:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "45-imports-confirmed-list-768": {
+  "url": "/imports/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648,
+   648
+  ],
+  "h1": {
+   "txt": "Imports",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "kind:24",
+   "kind:24",
+   "kind:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "45-imports-confirmed-list-390": {
+  "url": "/imports/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358,
+   358
+  ],
+  "h1": {
+   "txt": "Imports",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "kind:24",
+   "kind:24",
+   "kind:24"
+  ],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "45-imports-confirmed-list-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "46-account-with-slip-1280": {
+  "url": "/account/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 1048,
+  "mainLeft": 232,
+  "cardWidths": [
+   1000,
+   1000
+  ],
+  "h1": {
+   "txt": "Account",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Download your slip:36",
+   "Delete slip:36"
+  ],
+  "moneyWhole": [
+   "₹85,000",
+   "₹12,00,000"
+  ],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "46-account-with-slip-1024": {
+  "url": "/account/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 792,
+  "mainLeft": 232,
+  "cardWidths": [
+   744,
+   744
+  ],
+  "h1": {
+   "txt": "Account",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Download your slip:36",
+   "Delete slip:36"
+  ],
+  "moneyWhole": [
+   "₹85,000",
+   "₹12,00,000"
+  ],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "46-account-with-slip-768": {
+  "url": "/account/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648,
+   648
+  ],
+  "h1": {
+   "txt": "Account",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [
+   "Download your slip:36",
+   "Delete slip:36"
+  ],
+  "moneyWhole": [
+   "₹85,000",
+   "₹12,00,000"
+  ],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "46-account-with-slip-390": {
+  "url": "/account/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358,
+   358
+  ],
+  "h1": {
+   "txt": "Account",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [
+   "₹85,000",
+   "₹12,00,000"
+  ],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "46-account-with-slip-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Dashboard",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Expenses",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Investments",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Imports",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Account",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "BUTTON:Sign out",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  }
+ ],
+ "413-status": "http://localhost:8000/imports/",
+ "47-413-1280": {
+  "url": "/imports/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 280,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "That file is too large",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "47-413-1024": {
+  "url": "/imports/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 152,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "That file is too large",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "47-413-768": {
+  "url": "/imports/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 24,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "That file is too large",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "47-413-390": {
+  "url": "/imports/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358
+  ],
+  "h1": {
+   "txt": "That file is too large",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "47-413-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Back to dashboard",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Go back",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Back to dashboard",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Go back",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  }
+ ],
+ "404-status": {
+  "anon": 404,
+  "user": 404,
+  "userHasSidebar": true,
+  "anonSidebar": true,
+  "debugPage": false
+ },
+ "404-anon-1280": {
+  "url": "/imports/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 396,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "We could not find that page",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "404-anon-1024": {
+  "url": "/imports/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 268,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "We could not find that page",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "404-anon-768": {
+  "url": "/imports/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648
+  ],
+  "h1": {
+   "txt": "We could not find that page",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "404-anon-390": {
+  "url": "/imports/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358
+  ],
+  "h1": {
+   "txt": "We could not find that page",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "404-user-1280": {
+  "url": "/imports/",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 396,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "We could not find that page",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "404-user-1024": {
+  "url": "/imports/",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 720,
+  "mainLeft": 268,
+  "cardWidths": [
+   672
+  ],
+  "h1": {
+   "txt": "We could not find that page",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "404-user-768": {
+  "url": "/imports/",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 696,
+  "mainLeft": 72,
+  "cardWidths": [
+   648
+  ],
+  "h1": {
+   "txt": "We could not find that page",
+   "size": "28px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "404-user-390": {
+  "url": "/imports/",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [
+   358
+  ],
+  "h1": {
+   "txt": "We could not find that page",
+   "size": "24px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "48-deleted-receipt-1280": {
+  "url": "/account/deleted/?r=REDACTED",
+  "scrollW": 1280,
+  "innerW": 1280,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 640,
+  "mainLeft": 640,
+  "cardWidths": [],
+  "h1": {
+   "txt": "Your data has been deleted",
+   "size": "26px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "48-deleted-receipt-1024": {
+  "url": "/account/deleted/?r=REDACTED",
+  "scrollW": 1024,
+  "innerW": 1024,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 512,
+  "mainLeft": 512,
+  "cardWidths": [],
+  "h1": {
+   "txt": "Your data has been deleted",
+   "size": "26px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "48-deleted-receipt-768": {
+  "url": "/account/deleted/?r=REDACTED",
+  "scrollW": 768,
+  "innerW": 768,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 384,
+  "mainLeft": 384,
+  "cardWidths": [],
+  "h1": {
+   "txt": "Your data has been deleted",
+   "size": "26px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "48-deleted-receipt-390": {
+  "url": "/account/deleted/?r=REDACTED",
+  "scrollW": 390,
+  "innerW": 390,
+  "hOverflow": false,
+  "overElems": [],
+  "stylesheets": [
+   "fonts.css",
+   "tokens.css",
+   "app.css"
+  ],
+  "inlineStyles": 0,
+  "mainW": 390,
+  "mainLeft": 0,
+  "cardWidths": [],
+  "h1": {
+   "txt": "Your data has been deleted",
+   "size": "26px",
+   "weight": "800",
+   "ff": "Manrope"
+  },
+  "bodyFont": "Manrope",
+  "under44": [],
+  "moneyWhole": [],
+  "moneyDec": 0,
+  "csp": []
+ },
+ "48-deleted-receipt-focus": [
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Start fresh",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Finance Tracker",
+   "ol": "solid 3px rgb(255, 255, 255)",
+   "shadow": false
+  },
+  {
+   "el": "A:Start fresh",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  },
+  {
+   "el": "A:Skip to main conte",
+   "ol": "solid 3px rgb(43, 80, 170)",
+   "shadow": false
+  }
+ ],
+ "consoleErrors": [
+  "/accounts/login/ :: Failed to load resource: the server responded with a status of 404 (Not Found)",
+  "/accounts/login/ :: Failed to load resource: the server responded with a status of 400 (Bad Request)",
+  "/accounts/signup/ :: Failed to load resource: the server responded with a status of 400 (Bad Request)",
+  "/consent/ :: Failed to load resource: the server responded with a status of 400 (Bad Request)",
+  "/onboarding/step-1/ :: Failed to load resource: the server responded with a status of 400 (Bad Request)",
+  "/onboarding/step-1/ :: Failed to load resource: the server responded with a status of 400 (Bad Request)",
+  "/expenses/?month=2026-12 :: Failed to load resource: the server responded with a status of 400 (Bad Request)",
+  "/expenses/73b2100f-9695-4a82-8b0d-799b2a70df16/edit/ :: Failed to load resource: the server responded with a status of 400 (Bad Request)",
+  "/imports/ :: Failed to load resource: the server responded with a status of 400 (Bad Request)",
+  "/imports/ :: Failed to load resource: the server responded with a status of 413 (Content Too Large)"
+ ]
+}
