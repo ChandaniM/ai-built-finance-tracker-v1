@@ -13,6 +13,9 @@ SKIP_DIRS = {
     "audit",  # generated browser-audit output (docs/03-design/audit): dev-only one-time URLs
 }  # fmt: skip
 SUFFIXES = {".py", ".md", ".yml", ".yaml", ".toml", ".txt", ".json", ".html", ".css", ".js", ".ini"}
+# Generated QA output, never hand-written code: the accessibility scan results (T-061) and the
+# git-ignored e2e artifacts (T-062). Excluded by path prefix so tests/a11y code is still scanned.
+SKIP_PREFIXES = ("docs/qa/a11y/", "tests/e2e/artifacts/")
 NAMES = {"Dockerfile", ".env.example", ".dockerignore", ".gitignore"}
 
 
@@ -21,6 +24,8 @@ def scan_files() -> list[str]:
     for path in ROOT.rglob("*"):
         rel = path.relative_to(ROOT)
         if not path.is_file() or SKIP_DIRS & set(rel.parts):
+            continue
+        if rel.as_posix().startswith(SKIP_PREFIXES):
             continue
         if path.suffix in SUFFIXES or path.name in NAMES:
             found.append(str(rel))

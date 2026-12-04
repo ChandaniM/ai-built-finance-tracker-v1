@@ -11,7 +11,9 @@ const BASE = process.env.E2E_BASE || 'http://localhost:8000';
 const MAILPIT = process.env.E2E_MAILPIT || 'http://localhost:8025';
 const ARTIFACTS = path.join(__dirname, 'artifacts');
 const FIXTURES = path.join(ROOT, 'tests', 'fixtures');
-const PASSWORD = 'e2e-correct-horse-battery-9';
+// Generated per process, so no password literal lives in the repo (secret scan, T-060).
+const makeSecret = () => 'e2e-' + require('crypto').randomBytes(12).toString('hex');
+const PASSWORD = makeSecret();
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
