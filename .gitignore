@@ -19,6 +19,9 @@ docs/qa/**/*.tmp
 # OS
 .DS_Store
 
+# E2E failure screenshots and run results (T-062)
+tests/e2e/artifacts/
+
 # Generated large fixtures (T-010)
 tests/fixtures/generated/
 
