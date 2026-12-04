@@ -1,6 +1,6 @@
 # Plan: Finance Tracker
 
-Status: **v1.0 APPROVED by Owner 2026-11-30 (local-only build); v1.1 reorder approved by Owner 2026-11-30** (dashboard earnings and spending in S5 before SIP and stock import in S6; see section 2 rationale). Checkpoint C approved with defaults for all Open Questions (resolved table below). Local-only: no AWS, SES, GitHub push, server or deploy work until the Owner says "deploy" (group "Deploy" in section 3). Plan v1.3 approved by Owner 2026-12-01 (T-116 Sprint 4 seam, Track A/B ownership, T-117 S8 polish; T-039 criteria updated). Status as of 2026-12-01 (calculated by `docs/.pm/totals.py`): 33 of 73 MVP-local tasks Verified (45.2%). Sprint 0: 10 of 10 (T-010 Verified in round 2). Sprint 1: 8 of 8. Sprint 2: 7 of 7. Sprint 3: 8 of 8 (T-115 and T-028 to T-034 Verified; T-115 is counted in S3). Live status is in the latest `docs/reports/` manager report.
+Status: **v1.0 APPROVED by Owner 2026-11-30 (local-only build); v1.1 reorder approved by Owner 2026-11-30** (dashboard earnings and spending in S5 before SIP and stock import in S6; see section 2 rationale). Checkpoint C approved with defaults for all Open Questions (resolved table below). Local-only: no AWS, SES, GitHub push, server or deploy work until the Owner says "deploy" (group "Deploy" in section 3). Plan v1.3 approved by Owner 2026-12-01 (T-116 Sprint 4 seam, Track A/B ownership, T-117 S8 polish; T-039 criteria updated). Status as of 2026-12-04 (calculated by `docs/.pm/totals.py`, tasks Verified / total): 66 of 73 MVP-local tasks Verified (90.4%). S0 10/10, S1 8/8, S2 7/7, S3 8/8, S4 8/8, S5 6/6, S6 10/11, S7 5/5, S8 4/10. Not Verified: T-044, T-117, T-060, T-061, T-062, T-066, T-067. Status notes for changed cells are in "Status notes" at the end of section 3. Live status is in `docs/reports/2026-12-04-manager.md`.
 
 Sources: `docs/01-requirements.md` (MVP scope, FR-1 to FR-26, US-1 to US-5, Resolved Questions), `docs/02-architecture.md` (sections 3, 8, 9, 11). Design inputs (`docs/03-design/`): prototype approved 2026-11-30; tasks marked Design-dependent are unblocked, provisional until the tester fix-round re-check is in `docs/qa/`. Hours are focused developer hours, one developer per task, max 14 h per task (about 2 days).
 
@@ -36,8 +36,8 @@ Default sprint length is one week (CLAUDE.md). The estimates per sprint are larg
 | S2 | Onboarding step 1 with validation and salary slip | Enter step 1 (17 rejected, 18+ accepted), attach a PDF, resume step 2 | 7 | 2 | 36 | 25 to 52 | 1.2 |
 | S3 | Ledger and import core | Add and delete an expense; upload a CSV with a bad row and see the error report; commit a staged import | 8 | 1 | 48 | 35 to 70 | 1.6 |
 | S4 | Bank statement import (seam T-116 first) | Map columns, preview, confirm bank CSV; PDF message shown; original file gone after confirm | 8 | 4 | 41 | 30 to 58 | 1.4 |
-| S5 (NEXT) | Dashboard: earnings and spending (built on S3/S4 data) | Month picker; earnings, spending and net savings match hand calculation; empty state; no holdings needed | 6 | 2 | 27 | 19 to 40 | 0.9 |
-| S6 (THEN) | SIP and stock import, then investments on the dashboard | SIP and stock files imported; invested, current value, P/L (+1,500 / +15.00%; -1,000 / -10.00% in tests) and holdings table on the dashboard | 11 | 5 | 53 | 38 to 80 | 1.8 |
+| S5 | Dashboard: earnings and spending (built on S3/S4 data) | Month picker; earnings, spending and net savings match hand calculation; empty state; no holdings needed | 6 | 2 | 27 | 19 to 40 | 0.9 |
+| S6 | SIP and stock import, then investments on the dashboard | SIP and stock files imported; invested, current value, P/L (+1,500 / +15.00%; -1,000 / -10.00% in tests) and holdings table on the dashboard | 11 | 5 | 53 | 38 to 80 | 1.8 |
 | S7 | Privacy controls | Delete one slip; delete all data; delete account; admin access logged | 5 | 2 | 26 | 18 to 39 | 0.9 |
 | S8 | Hardening, polish and local release candidate | Security, a11y and E2E suites green locally; S2 polish; local RC; runbook; production deploy waits for Owner "deploy" | 10 | 2 | 56 | 41 to 81 | 1.9 |
 | **MVP-local total** | | | **73** | **25** | **372** | **263 to 544** | **12.4** |
@@ -46,7 +46,7 @@ Default sprint length is one week (CLAUDE.md). The estimates per sprint are larg
 
 Tasks per sprint (MVP-local): S0 = 10, S1 = 8, S2 = 7, S3 = 8 (includes T-115), S4 = 8 (includes T-116), S5 = 6, S6 = 11, S7 = 5, S8 = 10 (includes T-117). MVP-local total = 73 tasks, sum of estimates = 372 h. Hours by role (MVP-local): developer 346 h, devops 12 h, tester 14 h (sums to 372 h). T-115 (2 h), T-116 (1 h) and T-117 (3 h) are included; the approved +3 h for the minimal upload page (T-033, plan v1.2 Owner question 3) is NOT in these totals, as decided at approval. Totals recalculated by `docs/.pm/totals.py` on 2026-11-30 (re-run after any change to section 3). The earlier 359 h and 348 h figures were from before the T-108 to T-110 additions and the reorder; they are superseded.
 
-Progress 2026-12-01 (calculated by `docs/.pm/totals.py`): 33 of 73 MVP-local tasks Verified = 45.2% (was 46.5% of 71 before v1.3 added T-116 and T-117). Deploy group and deferred tasks are not counted. Sprint 0: 10 of 10 = 100%. Sprint 1: 8 of 8. Sprint 2: 7 of 7. Sprint 3: 8 of 8 = 100%. Sprints 4 to 8: 0 of 40. Estimate-weighted (secondary): 169 of 372 h = 45.4%. Earlier 29 of 71 figure was a script miscount: four status cells carried annotations; the script now rejects non-standard status words.
+Progress 2026-12-04 (calculated by `docs/.pm/totals.py`): 66 of 73 MVP-local tasks Verified = 90.4%. Per sprint: S0 10/10 (100%), S1 8/8, S2 7/7, S3 8/8, S4 8/8, S5 6/6, S6 10/11 (90.9%), S7 5/5, S8 4/10 (40.0%). Deploy group and deferred tasks are not counted. Not Verified (7): T-044 Done (self-reported), T-117 In progress, T-060, T-061, T-062, T-066, T-067 Not started. History: 33 of 73 on 2026-12-01 (Sprints 0 to 3 only). The 2026-12-01 figure was 45.2%. Earlier 29 of 71 figure was a script miscount: four status cells carried annotations; the script now rejects non-standard status words, and the three annotated S4 and S5 cells were normalised on 2026-12-04.
 
 ### Reorder rationale (Owner, 2026-11-30; logged in docs/decisions.md)
 
@@ -123,7 +123,7 @@ Columns: Est = focused hours (low to high). Design-dep: yes if the UI needs the 
 | T-116 | Sprint 4 seam: shared wiring for the bank import tracks. Create view modules and URL stubs `views_mapping.py`, `views_preview.py`, `views_template.py`, `views_pdf.py`, `views_bank.py`; register them in `src/apps/imports/urls.py`; no behaviour change. A-6 is NOT in this task (moved to T-117 by Owner choice) | E4, E5 | 1 (1-1) | T-115, T-034 | Plan v1.3 (Owner 2026-12-01); manager report 2026-12-01 section 9 | no | developer | Verified (by tester) |
 | T-035 | Column mapping screen: map date, amount, description, debit/credit to the template; unknown columns flagged | E4 | 8 (6-12) | T-033, T-011, T-116 | US-2 (unknown columns); FR-10; RQ-9 | yes | developer | Verified (by tester) |
 | T-036 | Preview screen: parsed rows, failed rows with reasons, confirm or cancel, "enter manually" option | E4 | 8 (6-12) | T-034, T-035, T-116 | US-2 (preview, confirm or cancel); FR-7; FR-10 | yes | developer | Verified (by tester) |
-| T-037 | Generic CSV template: documented columns, downloadable, help text | E4 | 3 (2-4) | T-033, T-011, T-116 | RQ-9; US-2 (CSV template offered) | yes | developer | Verified (by tester) (recheck 2026-12-02, docs/qa/test-report-recheck-s4s5.md) |
+| T-037 | Generic CSV template: documented columns, downloadable, help text | E4 | 3 (2-4) | T-033, T-011, T-116 | RQ-9; US-2 (CSV template offered) | yes | developer | Verified (by tester) |
 | T-038 | PDF statement message: "PDF statements are not supported yet" with CSV template offer | E5 | 2 (1-3) | T-032, T-037, T-116 | US-2 (PDF bank statement); RQ-8 | yes | developer | Verified (by tester) |
 | T-039 | Bank import commit: credits tagged income, debits spending, rows tagged transfer excluded from spending | E5 | 10 (8-14) | T-036, T-029, T-116 | FR-7; FR-12; Glossary (spending excludes transfers). Owner decision 2026-12-01 (decisions.md): (a) confirm with errors only as an explicit choice: "Import N rows, skip M" plus a required acknowledgement; skipped count shown after confirm; fix-and-reupload option; original file kept until the user decides (the choice UI is in T-036, Track A). Given a bank file with refund or bank interest rows, When confirmed, Then they count as income, not spending. T-029 added: writes spending rows to the ledger (Track A service). | no | developer | Verified (by tester) |
 | T-040 | Bank import integration tests: commit and rollback, no partial data, file deleted | E5 | 6 (4-8) | T-039 | NFR Reliability; FR-22; arch s.9 | no | developer | Verified (by tester) |
@@ -135,18 +135,18 @@ Columns: Est = focused hours (low to high). Design-dep: yes if the UI needs the 
 - **Track A** (developer A: T-035, T-036, T-041) owns: `src/apps/imports/mapping.py`, `views_mapping.py`, `src/templates/imports/mapping.html`, `tests/unit/imports/test_mapping.py`; `src/apps/imports/preview.py`, `views_preview.py`, `src/templates/imports/preview.html`, `src/static/imports/preview.css`, `tests/unit/imports/test_preview.py`; `src/apps/imports/masking.py`, `tests/unit/imports/test_masking.py`.
 - **Track B** (developer B: T-037, T-038, T-039, T-040) owns: `src/apps/imports/template_view.py`, `views_template.py`, `src/templates/imports/template.html`, `tests/unit/imports/test_template.py`; `src/apps/imports/pdf_message.py`, `views_pdf.py`, `src/templates/imports/pdf_message.html`, `tests/unit/imports/test_pdf_message.py`; `src/apps/imports/bank_commit.py`, `tags.py`, `views_bank.py`, `tests/unit/imports/test_bank_commit.py`; `tests/integration/test_bank_import.py`; and the `src/apps/ledger/` migration and `Transaction.import_batch` link (only Track B edits ledger in S4).
 
-### S5 (NEXT): dashboard, earnings and spending (built on S3 and S4 data)
+### S5 dashboard, earnings and spending (built on S3 and S4 data)
 
 | ID | Title | Epic | Est h (range) | Depends on | Acceptance criteria (ref) | Design-dep | Role | Status |
 |---|---|---|---|---|---|---|---|---|
 | T-047 | Dashboard calculation service: earnings, spending, net savings = earnings minus spending; investment purchases and transfers excluded | E7 | 8 (6-12) | T-029, T-039, T-021 | FR-12; FR-16; US-4 (matches hand calculation) | no | developer | Verified (by tester) |
-| T-049 | Month picker and period selection; spending total for the period | E7 | 5 (3-7) | T-047 | FR-25; FR-13 (total); RQ-11 | no | developer | Verified (by tester) (recheck 2026-12-02, docs/qa/test-report-recheck-s4s5.md) |
-| T-050 | Dashboard layout, earnings and spending part: earnings, spending and net savings as separate figures (investment figures moved to T-111, S6) | E7 | 5 (4-8) | T-049, T-011 | FR-12; FR-13 (total); FR-16; US-4 | yes | developer | Verified (by tester) (recheck 2026-12-02; open Medium S5-5 greeting uses UTC, Low S5-6; docs/qa/test-report-recheck-s4s5.md) |
+| T-049 | Month picker and period selection; spending total for the period | E7 | 5 (3-7) | T-047 | FR-25; FR-13 (total); RQ-11 | no | developer | Verified (by tester) |
+| T-050 | Dashboard layout, earnings and spending part: earnings, spending and net savings as separate figures (investment figures moved to T-111, S6) | E7 | 5 (4-8) | T-049, T-011 | FR-12; FR-13 (total); FR-16; US-4 | yes | developer | Verified (by tester) |
 | T-052 | Empty state, earnings and spending part: guidance when no data, no zeros shown as facts, prompt to finish step 2 (investment empty state moved to T-112, S6) | E7 | 3 (2-4) | T-050, T-027 | FR-17; US-2 (skip shows empty state) | yes | developer | Verified (by tester) |
 | T-053 | Dashboard performance: indexes on user and date; load under 2 s with 5,000 transactions | E7 | 4 (3-6) | T-047 | NFR Performance | no | developer | Verified (by tester) |
 | T-054 | Dashboard maths tests, earnings, spending and net savings with hand-calculated fixtures (investment P/L cases moved to T-113, S6) | E7 | 2 (1-3) | T-047, T-010 | US-4 (net savings); R-4; arch s.9 (unit) | no | developer | Verified (by tester) |
 
-### S6 (THEN): SIP and stock import, followed by investments on the dashboard
+### S6 SIP and stock import, followed by investments on the dashboard
 
 | ID | Title | Epic | Est h (range) | Depends on | Acceptance criteria (ref) | Design-dep | Role | Status |
 |---|---|---|---|---|---|---|---|---|
@@ -219,6 +219,24 @@ Nothing in this group starts, and no AWS, SES, GitHub or server account is reque
 
 Deploy group total (not in MVP-local totals): 7 tasks, see section 2 note.
 
+### Status notes (PM, 2026-12-04)
+
+Status cells hold only the fixed words. The notes that were in the cells before are kept here. Only the tester sets Verified. Sources are the tester reports named per line.
+
+- **T-037** (Verified). Sprint 4 tester: In progress (Failed), B-2 page scrolled sideways at 390 px (`docs/qa/test-report-sprint4.md`). Recheck 2026-12-02: Verified, no sideways scroll at 1280 or 390 (`docs/qa/test-report-recheck-s4s5.md`). The cell used to read "Verified (by tester) (recheck 2026-12-02, docs/qa/test-report-recheck-s4s5.md)".
+- **T-049** (Verified). Sprint 5 tester: Failed S5-1 (button sizes, joined month control), In progress (`docs/qa/test-report-sprint5.md`). Recheck 2026-12-02: Verified (`docs/qa/test-report-recheck-s4s5.md`).
+- **T-050** (Verified). Sprint 5 tester: Failed S5-2 (trend links under 44 px), In progress. Recheck 2026-12-02: Verified, with open Medium S5-5 (greeting used server UTC) and Low S5-6 (mixed decimals) (`docs/qa/test-report-recheck-s4s5.md`). The cell used to read "Verified (by tester) (recheck 2026-12-02; open Medium S5-5 greeting uses UTC, Low S5-6; ...)". Fixes logged in `docs/decisions.md` 2026-12-02 (Developer G). The IST greeting passed live in `docs/qa/test-report-s6-s8.md`. The S5-6 fix is not re-checked by the tester.
+- **T-036** (Verified): Sprint 4 Medium B-1 and Low B-3 to B-5 were fixed; recheck confirmed (`docs/qa/test-report-recheck-s4s5.md`).
+- **T-041** (Verified): Sprint 4 verdict accepted the 5 to 8 digit rule. The 2026-12-02 masking change (`docs/decisions.md`, Developer A) is not listed as tested in the recheck report.
+- **T-044** (Done (self-reported)). Tester S6/S8 set In progress: S6-1 Medium (older snapshot flash said "Imported 3 holdings") and S6-4 Low (title says mapping; no mapping screen, `docs/decisions.md` 2026-12-02) (`docs/qa/test-report-s6-s8.md`). Developer E round 2 fix claims the S6-1 fix (`docs/reports/2026-12-02-dev-E-t044.md`). The tester has not re-verified it. The same report records 8 failed tests in other files at that run (restyle in progress; 679 passed).
+- **T-117** (In progress). Tester S6/S8: In progress. S2-6 (390 px chip) not tested, visual pending restyle. S6-3 Low: `ruff check .` reported 2 E501 in `src/apps/core/views.py` (`docs/qa/test-report-s6-s8.md`). Developer G self-reported Done (`docs/reports/2026-12-02-dev-G.md`). `docs/decisions.md` 2026-12-03 attributes the E501 lines to commit 5de0e3f (Developer H, after G's report). `docs/incidents.md` row 2026-12-03 disputes this; see the manager report.
+- **T-051, T-111, T-112, T-114** (Verified): functional only. Tester S6/S8: "visual verdicts pending restyle". Visual conformance is not recorded (`docs/qa/test-report-s6-s8.md`). The 2026-12-02 Owner rule makes visual consistency part of every verification.
+- **T-042, T-043, T-045, T-046, T-048, T-113** (Verified): functional only, no UI in scope of the check.
+- **T-108, T-109, T-110** (Verified): Low notes in `docs/qa/test-report-s6-s8.md`: S6-2 (dev-only CSP console error on DEBUG 404). The per-IP sign-up limit (5 per hour) was not tested live (dev limit 200; unit tests only).
+- **T-063** (Verified): S6-5 Info (in-process timing, not HTTP) (`docs/qa/test-report-s6-s8.md`).
+- **T-055 to T-059** (Verified): Sprint 7 Low findings, none blocking (`docs/qa/test-report-sprint7.md`): delete-all page has no h1 (Low a11y); guard test only detects an FK named `user`; django-axes keeps email and IP after deletion when a login is attempted (retention to confirm in S8).
+- **Visual caveat for Sprint 4, 5 and 7 verdicts**: those reports predate restyle commits 5de0e3f and 730ff46 (2026-12-03). A visual check of those screens after the restyle is not recorded.
+
 ## 4. Requirement and story coverage
 
 | Item | Covered by | Status in plan |
@@ -251,9 +269,9 @@ Deploy group total (not in MVP-local totals): 7 tasks, see section 2 note.
 | NFR (security, privacy, a11y, performance, reliability, locale) | T-003, T-031, T-041, T-053, T-060, T-061, T-063, T-034, T-051 | Covered |
 | Arch s.8 environments and CI/CD, s.9 testing | Local: T-001 to T-006, T-009, T-062, T-063, T-066, T-067. Deploy group: T-007, T-008, T-064, T-065, T-068, T-069, T-070 | Local covered; deploy part not scheduled |
 
-## 5. Start now: Sprint 0 (local), in order
+## 5. Sprint 0 (local) build order (historical reference; Sprint 0 is complete, see section 3)
 
-Checkpoint C is approved, so Sprint 0 may start now. Order and dependencies (one developer, sequential where a dependency is listed):
+Order and dependencies (one developer, sequential where a dependency is listed):
 
 | Order | ID | Title (short) | Depends on | Ready now? |
 |---|---|---|---|---|
@@ -289,9 +307,9 @@ Sprint 0 local total: 10 tasks (see section 2 for hours). Later tasks with no de
 
 ## 8. Capacity note
 
-- MVP-local build estimate: 366 h (sum of point estimates, 70 tasks, script output). Range from the sums of low and high estimates: 259 h to 536 h. Deploy group (37 h, 26 to 58 h) is excluded.
-- Tester verification is not in the task estimates. Assumed at 25% of build hours (assumption AP-3): about 92 h.
-- At 30 productive hours per week (one developer, AP-1): point estimate 458 h incl. verification = about 15.2 weeks (build only 12.2 weeks).
+- MVP-local build estimate: 372 h (sum of point estimates, 73 tasks, `docs/.pm/totals.py` 2026-12-04). Range from the sums of low and high estimates: 263 h to 544 h. Deploy group (37 h, 26 to 58 h) is excluded.
+- Tester verification is not in the task estimates. Assumed at 25% of build hours (assumption AP-3): about 93 h.
+- At 30 productive hours per week (one developer, AP-1): point estimate 465 h incl. verification = about 15.5 weeks (build only 12.4 weeks). Progress on 2026-12-04: 323 of 372 build hours Verified (86.8%); 49 h remain (T-044, T-117, T-060, T-061, T-062, T-066, T-067).
 - Realistic range: about 9 weeks (low estimates, 35 h/week, 20% verification) to about 35 weeks (high estimates, 20 h/week, 30% verification). Calendar dates are not set (OQ 1).
 - The range is wide because the parsers (T-033, T-042, T-043) and the dashboard UI (T-050) are the least certain tasks, and the real statement formats are unknown (R-1, RQ-9). Re-estimate after Sprint 3.
 
@@ -366,6 +384,7 @@ Status: **RESOLVED by Owner 2026-11-30 ("go", all defaults).** Answers are in th
 
 ## Not done / not verified
 
+- 2026-12-04 PM tidy: status cells normalised (T-037, T-049, T-050); notes moved to "Status notes" in section 3; S5 and S6 headings no longer carry "(NEXT)" and "(THEN)". The Realistic range and Open Question 1 and 12 weeks figures in sections 8 and Open Questions were not recalculated and are stale; re-estimate after S8.
 - Design: prototype approved at Checkpoint B (2026-11-30). The tester fix-round re-check (labelled sidebar) is not recorded in this file; design-dependent tasks (21 MVP-local) are provisional until that check is in `docs/qa/`.
 - Estimates not checked with a developer or the tester; they are PM estimates with the ranges shown. Changes in this v1.0 edit: T-001 3 to 2 h, T-009 4 to 2 h (SES part moved to T-069, 3 h), T-066 and T-067 rescoped to local.
 - Deploy group (7 tasks, 37 h) not started. No AWS, SES, GitHub, server or production account requested. Starts only on Owner "deploy".
