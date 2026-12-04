@@ -116,6 +116,7 @@ def test_token_is_single_use(client, user):
     assert client.get(url).status_code == 410  # session token cleared
     assert client.get(link).status_code == 410  # token spent
     other = Client(enforce_csrf_checks=True)
+    # pragma: allowlist nextline secret
     assert post(other, url, {"password": "another long phrase here"}).status_code == 410
     user.refresh_from_db()
     assert user.check_password(NEW)

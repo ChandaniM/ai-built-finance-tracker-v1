@@ -17,7 +17,7 @@ class SignupForm(forms.Form):
     error_messages = {
         "email_invalid": "Enter a valid email, like asha@example.com.",
         "email_required": "Enter your email.",
-        "password_required": "Enter a password.",
+        "password_required": "Enter a password.",  # nosec B105  # pragma: allowlist secret
     }
 
     def clean_email(self):

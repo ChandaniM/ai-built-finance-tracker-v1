@@ -143,7 +143,8 @@ def reset_request(request: HttpRequest) -> HttpResponse:
 
 
 RESET_SESSION_KEY = "password_reset_token"
-RESET_SET_PASSWORD = "set-password"  # noqa: S105  token-free URL segment (same idea as Django's own views)
+# Token-free URL segment, same idea as Django's own views. Not a secret.
+RESET_SET_PASSWORD = "set-password"  # noqa: S105  # nosec B105  # pragma: allowlist secret
 
 
 def reset_confirm(request: HttpRequest, token: str) -> HttpResponse:

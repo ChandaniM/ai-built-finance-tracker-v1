@@ -40,6 +40,7 @@ def test_authenticate_by_email():
     request = RequestFactory().post("/accounts/login/")
     ok = authenticate(request, username="asha@example.com", password="a-long-passphrase-42")
     assert ok is not None
+    # pragma: allowlist nextline secret
     assert authenticate(request, username="asha@example.com", password="wrong") is None
 
 

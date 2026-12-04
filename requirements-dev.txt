@@ -2,3 +2,4 @@
 pytest>=9
 pytest-django>=4.11
 ruff>=0.14
+detect-secrets==1.5.0  # tests/security/test_secrets.py (same tool and baseline as CI)

@@ -176,7 +176,7 @@ Columns: Est = focused hours (low to high). Design-dep: yes if the UI needs the 
 
 | ID | Title | Epic | Est h (range) | Depends on | Acceptance criteria (ref) | Design-dep | Role | Status |
 |---|---|---|---|---|---|---|---|---|
-| T-060 | Security test suite: IDOR on all user objects, spoofed file type, zip-bomb XLSX, formula-injection fixtures; bandit and pip-audit clean | E9 | 10 (8-14) | T-032, T-034, T-058 | NFR Security; arch s.9 (security) | no | developer | Not started |
+| T-060 | Security test suite: IDOR on all user objects, spoofed file type, zip-bomb XLSX, formula-injection fixtures; bandit and pip-audit clean | E9 | 10 (8-14) | T-032, T-034, T-058 | NFR Security; arch s.9 (security) | no | developer | Done (self-reported) |
 | T-061 | Accessibility pass: axe via Playwright on all screens, keyboard-only pass, contrast, loss not colour-only | E9 | 8 (6-12) | T-050, T-051, T-057, T-036 | NFR Accessibility; US-4 | yes | developer | Not started |
 | T-062 | End-to-end Playwright suite: onboarding, upload-preview-confirm, dashboard, empty state, delete-all | E9 | 10 (8-14) | T-026, T-036, T-050, T-057 | US-1 to US-5; arch s.9 (E2E) | no | developer | Not started |
 | T-063 | Performance script: dashboard with 5,000 transactions and 1,000-row parse; results recorded | E9 | 4 (3-6) | T-053, T-033 | NFR Performance | no | developer | Verified (by tester) |

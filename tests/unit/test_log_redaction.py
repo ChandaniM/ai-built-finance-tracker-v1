@@ -12,7 +12,7 @@ from apps.core.logfilters import RedactTokensFilter, redact
 
 User = get_user_model()
 pytestmark = pytest.mark.django_db
-SECRET = "SECRETtoken_abc-123"
+SECRET = "SECRETtoken_abc-123"  # pragma: allowlist secret
 
 
 @pytest.fixture
@@ -56,6 +56,7 @@ def test_400_on_weak_password_logs_no_live_token(captured):
     r = c.get(f"/accounts/reset/{token}/")
     page = c.get(r.url)
     assert page.status_code == 200
+    # pragma: allowlist nextline secret
     c.post(r.url, {"password": "short"})  # 400 logged with the request path
     out = captured.getvalue()
     assert "Bad Request: /accounts/reset/set-password/" in out

@@ -146,7 +146,7 @@ def test_corrupt_zip_rejected():
 
 
 def test_rejection_messages_never_echo_file_name_or_content():
-    secret_name = "my-secret-account-9876.exe"
+    secret_name = "my-secret-account-9876.exe"  # pragma: allowlist secret
     with pytest.raises(UploadRejected) as exc:
         check_upload(SimpleUploadedFile(secret_name, b"MZ 9876543210"))
     assert "9876" not in str(exc.value)
