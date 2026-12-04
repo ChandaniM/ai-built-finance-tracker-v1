@@ -306,6 +306,7 @@ Sprint 0 local total: 10 tasks (see section 2 for hours). Later tasks with no de
 3. Tester has re-run the task and set `Verified (by tester)` with a file in `docs/qa/`.
 4. Docs updated where the task changes behaviour (runbook, decisions.md).
 5. Developer sets `Done (self-reported)` only. Developers never write Verified.
+6. Never quote password-like or secret-like values in documents (decisions.md 2026-12-05); describe them in words.
 
 ## 8. Capacity note
 
