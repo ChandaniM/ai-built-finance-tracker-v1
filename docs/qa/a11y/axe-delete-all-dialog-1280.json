@@ -1,0 +1,9 @@
+{
+  "screen": "delete-all-dialog",
+  "width": 1280,
+  "url": "/account/",
+  "axe": "4.10.2",
+  "violations": [],
+  "incomplete": [],
+  "passes": 23
+}

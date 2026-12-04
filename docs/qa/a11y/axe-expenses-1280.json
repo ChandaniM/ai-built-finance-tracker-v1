@@ -1,0 +1,31 @@
+{
+  "screen": "expenses",
+  "width": 1280,
+  "url": "/expenses/",
+  "axe": "4.10.2",
+  "violations": [],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": [
+        {
+          "target": [
+            ".affix > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">₹</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "#category"
+          ],
+          "html": "<select class=\"input\" id=\"category\" name=\"category\">",
+          "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        }
+      ]
+    }
+  ],
+  "passes": 41
+}

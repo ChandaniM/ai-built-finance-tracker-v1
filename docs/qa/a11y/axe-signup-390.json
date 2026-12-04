@@ -1,0 +1,9 @@
+{
+  "screen": "signup",
+  "width": 390,
+  "url": "/accounts/signup/",
+  "axe": "4.10.2",
+  "violations": [],
+  "incomplete": [],
+  "passes": 33
+}

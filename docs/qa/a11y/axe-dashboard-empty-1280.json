@@ -1,0 +1,9 @@
+{
+  "screen": "dashboard-empty",
+  "width": 1280,
+  "url": "/",
+  "axe": "4.10.2",
+  "violations": [],
+  "incomplete": [],
+  "passes": 31
+}

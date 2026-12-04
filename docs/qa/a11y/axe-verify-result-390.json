@@ -1,0 +1,9 @@
+{
+  "screen": "verify-result",
+  "width": 390,
+  "url": "/accounts/verify/<token>/",
+  "axe": "4.10.2",
+  "violations": [],
+  "incomplete": [],
+  "passes": 25
+}

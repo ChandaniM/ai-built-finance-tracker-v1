@@ -1,0 +1,45 @@
+{
+  "screen": "imports-holdings-preview",
+  "width": 1280,
+  "url": "/imports/c90a86f8-108d-4376-bbcf-13624b55671c/holdings/",
+  "axe": "4.10.2",
+  "violations": [],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": [
+        {
+          "target": [
+            ".done > .dot[aria-hidden=\"true\"]"
+          ],
+          "html": "<span class=\"dot\" aria-hidden=\"true\">✓</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "tr:nth-child(1) > td[data-label=\"Gain or loss\"] > .gain.gl > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">▲</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            ".loss > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">▼</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "tr:nth-child(3) > td[data-label=\"Gain or loss\"] > .gain.gl > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">▲</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        }
+      ]
+    }
+  ],
+  "passes": 41
+}

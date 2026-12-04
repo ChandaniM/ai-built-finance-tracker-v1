@@ -1,0 +1,9 @@
+{
+  "screen": "login",
+  "width": 1280,
+  "url": "/accounts/login/",
+  "axe": "4.10.2",
+  "violations": [],
+  "incomplete": [],
+  "passes": 34
+}

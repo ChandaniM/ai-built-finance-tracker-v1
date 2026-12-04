@@ -15,7 +15,7 @@ pytestmark = pytest.mark.django_db
 PW = "correct horse battery staple"
 
 # Routes that anonymous visitors may open. Everything else must be guarded.
-PUBLIC_PREFIXES = ("accounts/", "healthz/")
+PUBLIC_PREFIXES = ("accounts/", "healthz/", "favicon.ico")
 # Needs login only (the consent screen itself cannot require consent).
 # DELIBERATE (Sprint 7, T-057/T-058): "account/delete-all/" needs login but NOT consent, because
 # the consent "declined" page offers "Delete this account" and a user who declined must still be

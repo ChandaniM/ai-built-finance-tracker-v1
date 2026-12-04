@@ -1,0 +1,194 @@
+[
+  {
+    "screen": "login",
+    "width": 1280,
+    "focusables": 8,
+    "stops": 8,
+    "exitedOrWrapped": true,
+    "noFocusRing": [],
+    "offscreen": [],
+    "positiveTabindex": 0
+  },
+  {
+    "screen": "signup",
+    "width": 1280,
+    "focusables": 7,
+    "stops": 7,
+    "exitedOrWrapped": true,
+    "noFocusRing": [],
+    "offscreen": [],
+    "positiveTabindex": 0
+  },
+  {
+    "screen": "consent",
+    "width": 1280,
+    "focusables": 6,
+    "stops": 7,
+    "exitedOrWrapped": true,
+    "noFocusRing": [],
+    "offscreen": [],
+    "positiveTabindex": 0
+  },
+  {
+    "screen": "onboarding-step1",
+    "width": 1280,
+    "focusables": 9,
+    "stops": 9,
+    "exitedOrWrapped": true,
+    "noFocusRing": [],
+    "offscreen": [],
+    "positiveTabindex": 0
+  },
+  {
+    "screen": "onboarding-step2",
+    "width": 1280,
+    "focusables": 9,
+    "stops": 9,
+    "exitedOrWrapped": true,
+    "noFocusRing": [],
+    "offscreen": [],
+    "positiveTabindex": 0
+  },
+  {
+    "screen": "dashboard-empty",
+    "width": 1280,
+    "focusables": 11,
+    "stops": 11,
+    "exitedOrWrapped": true,
+    "noFocusRing": [],
+    "offscreen": [],
+    "positiveTabindex": 0
+  },
+  {
+    "screen": "imports-upload",
+    "width": 1280,
+    "focusables": 16,
+    "stops": 14,
+    "exitedOrWrapped": true,
+    "noFocusRing": [],
+    "offscreen": [],
+    "positiveTabindex": 0
+  },
+  {
+    "screen": "imports-mapping",
+    "width": 1280,
+    "focusables": 16,
+    "stops": 16,
+    "exitedOrWrapped": true,
+    "noFocusRing": [],
+    "offscreen": [],
+    "positiveTabindex": 0
+  },
+  {
+    "screen": "imports-preview",
+    "width": 1280,
+    "focusables": 25,
+    "stops": 25,
+    "exitedOrWrapped": true,
+    "noFocusRing": [],
+    "offscreen": [],
+    "positiveTabindex": 0
+  },
+  {
+    "screen": "imports-holdings-preview",
+    "width": 1280,
+    "focusables": 13,
+    "stops": 16,
+    "exitedOrWrapped": true,
+    "noFocusRing": [
+      "input:2026-12-05"
+    ],
+    "offscreen": [],
+    "positiveTabindex": 0
+  },
+  {
+    "screen": "dashboard-data",
+    "width": 1280,
+    "focusables": 21,
+    "stops": 21,
+    "exitedOrWrapped": true,
+    "noFocusRing": [],
+    "offscreen": [],
+    "positiveTabindex": 0
+  },
+  {
+    "screen": "dashboard-data",
+    "width": 390,
+    "focusables": 21,
+    "stops": 21,
+    "exitedOrWrapped": true,
+    "noFocusRing": [],
+    "offscreen": [],
+    "positiveTabindex": 0
+  },
+  {
+    "screen": "expenses",
+    "width": 1280,
+    "focusables": 16,
+    "stops": 16,
+    "exitedOrWrapped": true,
+    "noFocusRing": [],
+    "offscreen": [],
+    "positiveTabindex": 0
+  },
+  {
+    "screen": "investments",
+    "width": 1280,
+    "focusables": 11,
+    "stops": 11,
+    "exitedOrWrapped": true,
+    "noFocusRing": [],
+    "offscreen": [],
+    "positiveTabindex": 0
+  },
+  {
+    "screen": "account",
+    "width": 1280,
+    "focusables": 13,
+    "stops": 13,
+    "exitedOrWrapped": true,
+    "noFocusRing": [],
+    "offscreen": [],
+    "positiveTabindex": 0
+  },
+  {
+    "screen": "delete-all dialog",
+    "width": 1280,
+    "opened": true,
+    "initialFocus": "input:confdlg-h (confdlg-h)",
+    "focusStayedInDialogOrBrowserUi": true,
+    "tabbed": [
+      "button:Delete all my data",
+      "button:Keep my data",
+      "input:confdlg-h",
+      "button:Delete all my data",
+      "button:Keep my data",
+      "(browser UI / document)",
+      "input:confdlg-h",
+      "button:Delete all my data"
+    ],
+    "escapeClosed": true,
+    "focusReturnedAfterEscape": true,
+    "focusReturnedAfterKeepButton": true
+  },
+  {
+    "screen": "delete-all dialog",
+    "width": 390,
+    "opened": true,
+    "initialFocus": "input:confdlg-h (confdlg-h)",
+    "focusStayedInDialogOrBrowserUi": true,
+    "tabbed": [
+      "button:Delete all my data",
+      "button:Keep my data",
+      "(browser UI / document)",
+      "input:confdlg-h",
+      "button:Delete all my data",
+      "button:Keep my data",
+      "input:confdlg-h",
+      "button:Delete all my data"
+    ],
+    "escapeClosed": true,
+    "focusReturnedAfterEscape": true,
+    "focusReturnedAfterKeepButton": true
+  }
+]

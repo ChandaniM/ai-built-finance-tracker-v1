@@ -1,0 +1,9 @@
+{
+  "screen": "page-404-anon",
+  "width": 390,
+  "url": "/no-such-page-a11y/",
+  "axe": "4.10.2",
+  "violations": [],
+  "incomplete": [],
+  "passes": 24
+}

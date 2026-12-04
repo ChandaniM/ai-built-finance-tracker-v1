@@ -1,0 +1,9 @@
+{
+  "screen": "check-email",
+  "width": 1280,
+  "url": "/accounts/signup/check-email/",
+  "axe": "4.10.2",
+  "violations": [],
+  "incomplete": [],
+  "passes": 31
+}

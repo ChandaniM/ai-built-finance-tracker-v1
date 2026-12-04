@@ -1,0 +1,56 @@
+[
+  {
+    "screen": "imports-holdings-preview",
+    "count": 1,
+    "items": [
+      {
+        "text": "▼ LOSS -₹1,000.00",
+        "hasWord": true,
+        "hasMinus": true,
+        "hasGlyph": true
+      }
+    ]
+  },
+  {
+    "screen": "dashboard-data",
+    "count": 2,
+    "items": [
+      {
+        "text": "▼ LOSS -₹1,000.00",
+        "hasWord": true,
+        "hasMinus": true,
+        "hasGlyph": true
+      },
+      {
+        "text": "▼ LOSS -₹1,000.00",
+        "hasWord": true,
+        "hasMinus": true,
+        "hasGlyph": true
+      }
+    ]
+  },
+  {
+    "screen": "investments",
+    "count": 3,
+    "items": [
+      {
+        "text": "▼ LOSS -₹1,000.00",
+        "hasWord": true,
+        "hasMinus": true,
+        "hasGlyph": true
+      },
+      {
+        "text": "▼ LOSS -₹1,000.00",
+        "hasWord": true,
+        "hasMinus": true,
+        "hasGlyph": true
+      },
+      {
+        "text": "▼ LOSS -₹389.75",
+        "hasWord": true,
+        "hasMinus": true,
+        "hasGlyph": true
+      }
+    ]
+  }
+]

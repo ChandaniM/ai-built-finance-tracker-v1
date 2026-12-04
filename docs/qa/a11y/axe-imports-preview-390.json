@@ -1,0 +1,171 @@
+{
+  "screen": "imports-preview",
+  "width": 390,
+  "url": "/imports/cf2865ba-7183-45d0-aced-ff000aec61d3/preview/",
+  "axe": "4.10.2",
+  "violations": [],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": [
+        {
+          "target": [
+            ".done:nth-child(1) > .dot[aria-hidden=\"true\"]"
+          ],
+          "html": "<span class=\"dot\" aria-hidden=\"true\">✓</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            ".done:nth-child(2) > .dot[aria-hidden=\"true\"]"
+          ],
+          "html": "<span class=\"dot\" aria-hidden=\"true\">✓</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "tr:nth-child(1) > td[data-label=\"Direction\"] > .imp-dir--in.imp-dir > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">↑</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "#tag_1"
+          ],
+          "html": "<select class=\"input input--sm\" form=\"tag-form\" id=\"tag_1\" name=\"tag_1\" aria-describedby=\"tag-help\">",
+          "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        },
+        {
+          "target": [
+            "tr:nth-child(2) > td[data-label=\"Direction\"] > .imp-dir--out.imp-dir > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">↓</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "#tag_2"
+          ],
+          "html": "<select class=\"input input--sm\" form=\"tag-form\" id=\"tag_2\" name=\"tag_2\" aria-describedby=\"tag-help\">",
+          "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        },
+        {
+          "target": [
+            "tr:nth-child(3) > td[data-label=\"Direction\"] > .imp-dir--out.imp-dir > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">↓</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "#tag_3"
+          ],
+          "html": "<select class=\"input input--sm\" form=\"tag-form\" id=\"tag_3\" name=\"tag_3\" aria-describedby=\"tag-help\">",
+          "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        },
+        {
+          "target": [
+            "tr:nth-child(4) > td[data-label=\"Direction\"] > .imp-dir--out.imp-dir > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">↓</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "#tag_4"
+          ],
+          "html": "<select class=\"input input--sm\" form=\"tag-form\" id=\"tag_4\" name=\"tag_4\" aria-describedby=\"tag-help\">",
+          "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        },
+        {
+          "target": [
+            "tr:nth-child(5) > td[data-label=\"Direction\"] > .imp-dir--out.imp-dir > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">↓</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "#tag_5"
+          ],
+          "html": "<select class=\"input input--sm\" form=\"tag-form\" id=\"tag_5\" name=\"tag_5\" aria-describedby=\"tag-help\">",
+          "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        },
+        {
+          "target": [
+            "tr:nth-child(6) > td[data-label=\"Direction\"] > .imp-dir--out.imp-dir > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">↓</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "#tag_6"
+          ],
+          "html": "<select class=\"input input--sm\" form=\"tag-form\" id=\"tag_6\" name=\"tag_6\" aria-describedby=\"tag-help\">",
+          "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        },
+        {
+          "target": [
+            "tr:nth-child(7) > td[data-label=\"Direction\"] > .imp-dir--out.imp-dir > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">↓</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "#tag_7"
+          ],
+          "html": "<select class=\"input input--sm\" form=\"tag-form\" id=\"tag_7\" name=\"tag_7\" aria-describedby=\"tag-help\">",
+          "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        },
+        {
+          "target": [
+            "tr:nth-child(8) > td[data-label=\"Direction\"] > .imp-dir--out.imp-dir > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">↓</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "#tag_8"
+          ],
+          "html": "<select class=\"input input--sm\" form=\"tag-form\" id=\"tag_8\" name=\"tag_8\" aria-describedby=\"tag-help\">",
+          "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        },
+        {
+          "target": [
+            "tr:nth-child(9) > td[data-label=\"Direction\"] > .imp-dir--in.imp-dir > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">↑</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "#tag_9"
+          ],
+          "html": "<select class=\"input input--sm\" form=\"tag-form\" id=\"tag_9\" name=\"tag_9\" aria-describedby=\"tag-help\">",
+          "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        },
+        {
+          "target": [
+            "tr:nth-child(10) > td[data-label=\"Direction\"] > .imp-dir--in.imp-dir > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">↑</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "#tag_10"
+          ],
+          "html": "<select class=\"input input--sm\" form=\"tag-form\" id=\"tag_10\" name=\"tag_10\" aria-describedby=\"tag-help\">",
+          "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        }
+      ]
+    }
+  ],
+  "passes": 43
+}

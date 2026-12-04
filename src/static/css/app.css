@@ -61,6 +61,9 @@ main:focus-visible, #errsum:focus-visible { outline: none; }
 .topbar .who { margin-left: auto; display: flex; gap: 12px; align-items: center; font-size: 14px; color: var(--c-on-brand-muted); min-width: 0; }
 .topbar .who .em { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 36vw; }
 .topbar .who form { margin: 0; }
+.topbar .brand, .topbar .signout { white-space: nowrap; flex-shrink: 0; } /* B-1: one line at 390 */
+.topbar .who { gap: 8px; }
+@media (max-width: 480px) { .topbar .who .em { display: none; } .topbar .signout { padding: 0 10px; } }
 .topbar .signout { min-height: 44px; padding: 0 12px; border-radius: var(--r-ctl); border: 2px solid var(--c-on-brand-muted); background: transparent; color: var(--c-on-brand); font: 700 14px var(--f-ui); cursor: pointer; }
 .topbar .signout:hover { background: var(--nav-hover); }
 .app.flat { display: block; }
@@ -185,6 +188,10 @@ fieldset.choice legend { display: block; font-weight: 700; font-size: 15px; marg
 .drop-sub { font-size: 14px; color: var(--c-muted); margin: 2px 0 0; }
 .drop input[type="file"] { display: block; max-width: 100%; min-height: 44px; font: inherit; margin: 8px auto 0; }
 .drop input[type="file"]:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+.drop input[type="file"]::file-selector-button { min-height: 44px; padding: 0 20px; margin-right: 12px; border-radius: var(--r-ctl); border: 2px solid var(--c-brand); background: var(--c-surface); color: var(--c-brand); font: 700 15px var(--f-ui); cursor: pointer; } /* no-JS fallback styled like .btn--secondary (T-061, B-3) */
+.drop input[type="file"]::file-selector-button:hover { background: var(--c-sunken); }
+@media (min-width: 720px) and (max-width: 1023px) { .table--hold th[scope="row"] { min-width: 180px; } } /* B-5: names no longer wrap to 4 lines at 768 */
+.trend__row:has(.trend__none) { min-height: 32px; padding-top: 4px; padding-bottom: 4px; } /* B-6: empty months are compact */
 .drop .drop-btn { display: none; margin-top: 8px; cursor: pointer; }
 .drop.enhanced .drop-btn { display: inline-flex; }
 .drop.enhanced input[type="file"] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; min-height: 0; }
@@ -308,7 +315,7 @@ dialog.session-dialog { max-width: 420px; }
 
 /* ---------- consent ---------- */
 .consent-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-.consent-list h3 { margin: 0 0 2px; }
+.consent-list h2 { font-size: 16px; line-height: 24px; margin: 0 0 2px; } /* h2 for heading order, h3 look (T-061) */
 .notice-full { margin: 16px 0; }
 .notice-full summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
 .notice-full summary:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }

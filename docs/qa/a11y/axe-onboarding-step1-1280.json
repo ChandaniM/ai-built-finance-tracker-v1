@@ -1,0 +1,45 @@
+{
+  "screen": "onboarding-step1",
+  "width": 1280,
+  "url": "/onboarding/step-1/",
+  "axe": "4.10.2",
+  "violations": [],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": [
+        {
+          "target": [
+            ".field:nth-child(1) > .affix > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">₹</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            ".field:nth-child(2) > .affix > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">₹</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        }
+      ]
+    },
+    {
+      "id": "form-field-multiple-labels",
+      "impact": "moderate",
+      "help": "Form field must not have multiple label elements",
+      "nodes": [
+        {
+          "target": [
+            "#slip"
+          ],
+          "html": "<input class=\"native\" type=\"file\" id=\"slip\" name=\"slip\" accept=\".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png\" aria-describedby=\"slip-h\">",
+          "summary": "Fix all of the following:\n  Multiple label elements is not widely supported in assistive technologies. Ensure the first label contains all necessary information."
+        }
+      ]
+    }
+  ],
+  "passes": 37
+}

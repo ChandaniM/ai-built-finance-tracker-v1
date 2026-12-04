@@ -1,0 +1,87 @@
+{
+  "screen": "imports-mapping",
+  "width": 1280,
+  "url": "/imports/cf2865ba-7183-45d0-aced-ff000aec61d3/mapping/",
+  "axe": "4.10.2",
+  "violations": [],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": [
+        {
+          "target": [
+            ".done > .dot[aria-hidden=\"true\"]"
+          ],
+          "html": "<span class=\"dot\" aria-hidden=\"true\">✓</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "#col_0"
+          ],
+          "html": "<select class=\"input input--sm\" id=\"col_0\" name=\"col_0\">",
+          "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        },
+        {
+          "target": [
+            "tr:nth-child(1) > td[data-label=\"Status\"] > .pill--gain.pill > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">✓</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "#col_1"
+          ],
+          "html": "<select class=\"input input--sm\" id=\"col_1\" name=\"col_1\">",
+          "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        },
+        {
+          "target": [
+            "tr:nth-child(2) > td[data-label=\"Status\"] > .pill--gain.pill > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">✓</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "#col_2"
+          ],
+          "html": "<select class=\"input input--sm\" id=\"col_2\" name=\"col_2\">",
+          "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        },
+        {
+          "target": [
+            "tr:nth-child(3) > td[data-label=\"Status\"] > .pill--gain.pill > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">✓</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "#col_3"
+          ],
+          "html": "<select class=\"input input--sm\" id=\"col_3\" name=\"col_3\">",
+          "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        },
+        {
+          "target": [
+            "tr:nth-child(4) > td[data-label=\"Status\"] > .pill--gain.pill > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">✓</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "#col_4"
+          ],
+          "html": "<select class=\"input input--sm\" id=\"col_4\" name=\"col_4\">",
+          "summary": "Fix any of the following:\n  Element's background color could not be determined due to a background image"
+        }
+      ]
+    }
+  ],
+  "passes": 43
+}

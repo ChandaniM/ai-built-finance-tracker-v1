@@ -1,0 +1,80 @@
+{
+  "screen": "investments",
+  "width": 1280,
+  "url": "/investments/",
+  "axe": "4.10.2",
+  "violations": [],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": [
+        {
+          "target": [
+            "p > .gain.gl > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">▲</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "section[aria-labelledby=\"g1-h\"] > .table-wrap > table > tbody > tr:nth-child(1) > .glc > .gain.gl > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">▲</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "tr:nth-child(2) > .glc > .gain.gl > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">▲</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "tr:nth-child(3) > .glc > .loss.gl > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">▼</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "tfoot > tr > .glc > .gain.gl > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">▲</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "section[aria-labelledby=\"g2-h\"] > .table-wrap > table > tbody > tr:nth-child(1) > .glc > .gain.gl > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">▲</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "tr:nth-child(2) > .glc > .loss.gl > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">▼</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "tr:nth-child(3) > .glc > .gain.gl > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">▲</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "tfoot > tr > .glc > .loss.gl > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">▼</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        }
+      ]
+    }
+  ],
+  "passes": 36
+}

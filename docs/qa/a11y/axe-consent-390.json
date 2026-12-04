@@ -1,0 +1,9 @@
+{
+  "screen": "consent",
+  "width": 390,
+  "url": "/consent/",
+  "axe": "4.10.2",
+  "violations": [],
+  "incomplete": [],
+  "passes": 31
+}

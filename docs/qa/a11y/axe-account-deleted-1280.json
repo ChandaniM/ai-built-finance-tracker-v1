@@ -1,0 +1,9 @@
+{
+  "screen": "account-deleted",
+  "width": 1280,
+  "url": "/account/deleted/?r=<redacted>",
+  "axe": "4.10.2",
+  "violations": [],
+  "incomplete": [],
+  "passes": 31
+}

@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{% block title %}Finance Tracker{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
   <link rel="stylesheet" href="{% static 'css/fonts.css' %}">
   <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
@@ -11,8 +12,8 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<div class="app{% if flat %} flat{% endif %}" id="appshell">
-  {% if not flat %}<aside class="side on-dark">
+<div class="app{% if flat or not user.is_authenticated %} flat{% endif %}" id="appshell">{# signed-out visitors (404) get the minimal shell: no sidebar, no tab bar #}
+  {% if not flat and user.is_authenticated %}<aside class="side on-dark">
     <a class="brand" href="/" title="Finance Tracker"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><rect width="28" height="28" rx="8" fill="#fff"/><path d="M7 20V15M12 20V11M17 20V13M22 20V8" stroke="#1F3A5F" stroke-width="3" stroke-linecap="round"/></svg><span class="lbl">Finance Tracker</span></a>
     <nav aria-label="Main">
     <ul>
@@ -43,7 +44,7 @@
     </main>
   </div>
 </div>
-{% if not flat %}<nav class="tabbar on-dark" aria-label="Main (tab bar)">
+{% if not flat and user.is_authenticated %}<nav class="tabbar on-dark" aria-label="Main (tab bar)">
     <a href="/"{% if active == "dashboard" %} aria-current="page"{% endif %}><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="12" y="3" width="7" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="12" y="10" width="7" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3" y="14" width="7" height="5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Dashboard</span></a>
     <a href="{% url 'ledger:index' %}"{% if active == "expenses" %} aria-current="page"{% endif %}><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M4 5h14M4 11h14M4 17h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Expenses</span></a>
     <a href="{% url 'investments' %}"{% if active == "investments" %} aria-current="page"{% endif %}><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" focusable="false"><path d="M3 17l5-6 4 3 7-9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Investments</span></a>

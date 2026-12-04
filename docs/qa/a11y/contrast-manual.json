@@ -1,0 +1,101 @@
+[
+  {
+    "screen": "login",
+    "sel": ".muted",
+    "fg": "75,91,110",
+    "bg": "244,246,248",
+    "ratio": 6.42,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "screen": "signup",
+    "sel": ".hint",
+    "fg": "75,91,110",
+    "bg": "244,246,248",
+    "ratio": 6.42,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "screen": "consent",
+    "sel": ".muted",
+    "fg": "75,91,110",
+    "bg": "255,255,255",
+    "ratio": 6.95,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "screen": "consent",
+    "sel": ".micro",
+    "fg": "75,91,110",
+    "bg": "244,246,248",
+    "ratio": 6.42,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "screen": "onboarding-step1",
+    "sel": ".hint",
+    "fg": "75,91,110",
+    "bg": "255,255,255",
+    "ratio": 6.95,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "screen": "onboarding-step2",
+    "sel": ".pill--neutral",
+    "fg": "75,91,110",
+    "bg": "233,238,244",
+    "ratio": 5.96,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "screen": "imports-mapping",
+    "sel": "select.input",
+    "fg": "15,31,51",
+    "bg": "255,255,255",
+    "ratio": 16.61,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "screen": "imports-mapping",
+    "sel": ".pill--gain",
+    "fg": "23,112,61",
+    "bg": "234,245,238",
+    "ratio": 5.49,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "screen": "imports-preview",
+    "sel": ".micro",
+    "fg": "75,91,110",
+    "bg": "255,255,255",
+    "ratio": 6.95,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "screen": "imports-holdings-preview",
+    "sel": ".gl.gain",
+    "fg": "23,112,61",
+    "bg": "255,255,255",
+    "ratio": 6.14,
+    "need": 4.5,
+    "pass": true
+  },
+  {
+    "screen": "imports-holdings-preview",
+    "sel": ".gl.loss",
+    "fg": "180,35,24",
+    "bg": "255,255,255",
+    "ratio": 6.57,
+    "need": 4.5,
+    "pass": true
+  }
+]

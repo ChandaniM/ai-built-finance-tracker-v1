@@ -20,7 +20,7 @@
 </div>
 {% else %}
 <div class="page-head"><div><p class="micro">{{ month_label }}</p><h1>{{ greeting }}{% if first_name %}, {{ first_name }}{% endif %}</h1><p>Figures come only from the files and entries you added.</p></div>
-  <nav class="mp" aria-label="Choose month"><a class="mp__btn" href="?month={{ prev_key }}" aria-label="Previous month"><span aria-hidden="true">&lsaquo;</span></a><span class="mp__label" aria-live="polite">{{ month_label }}</span>{% if next_key %}<a class="mp__btn" href="?month={{ next_key }}" aria-label="Next month"><span aria-hidden="true">&rsaquo;</span></a>{% else %}<span class="mp__btn" aria-disabled="true" aria-label="Next month (this is the latest month)"><span aria-hidden="true">&rsaquo;</span></span>{% endif %}</nav>
+  <nav class="mp" aria-label="Choose month"><a class="mp__btn" href="?month={{ prev_key }}" aria-label="Previous month"><span aria-hidden="true">&lsaquo;</span></a><span class="mp__label" aria-live="polite">{{ month_label }}</span>{% if next_key %}<a class="mp__btn" href="?month={{ next_key }}" aria-label="Next month"><span aria-hidden="true">&rsaquo;</span></a>{% else %}<span class="mp__btn" role="link" aria-disabled="true" aria-label="Next month (this is the latest month)"><span aria-hidden="true">&rsaquo;</span></span>{% endif %}</nav>
 </div>
 <div class="grid">
 {% if skipped_step2 %}<div class="alert alert--info" role="status">{% include "_icon.html" with kind="info" %}<div><b>You skipped step 2 of setup</b>Add a file or an expense to see figures here.<div class="btn-row"><a class="btn btn--secondary btn--sm" href="{% url 'profiles:step2' %}">Finish setup</a></div></div></div>{% endif %}

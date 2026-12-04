@@ -1,0 +1,9 @@
+{
+  "screen": "imports-template",
+  "width": 1280,
+  "url": "/imports/template/",
+  "axe": "4.10.2",
+  "violations": [],
+  "incomplete": [],
+  "passes": 36
+}

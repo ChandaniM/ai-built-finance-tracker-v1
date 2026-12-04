@@ -1,0 +1,24 @@
+{
+  "screen": "onboarding-step2",
+  "width": 390,
+  "url": "/onboarding/step-2/",
+  "axe": "4.10.2",
+  "violations": [],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": [
+        {
+          "target": [
+            ".done > .dot"
+          ],
+          "html": "<span class=\"dot\">✓</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        }
+      ]
+    }
+  ],
+  "passes": 32
+}

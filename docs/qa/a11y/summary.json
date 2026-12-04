@@ -1,0 +1,414 @@
+{
+  "axe": "4.10.2",
+  "user": "a11y-1796409318894@example.test",
+  "userDeleted": true,
+  "screens": 46,
+  "totalViolations": 0,
+  "seriousCritical": 0,
+  "results": [
+    {
+      "screen": "login",
+      "width": 1280,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    },
+    {
+      "screen": "login",
+      "width": 390,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    },
+    {
+      "screen": "signup",
+      "width": 1280,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    },
+    {
+      "screen": "signup",
+      "width": 390,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    },
+    {
+      "screen": "check-email",
+      "width": 1280,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    },
+    {
+      "screen": "check-email",
+      "width": 390,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    },
+    {
+      "screen": "verify-result",
+      "width": 1280,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    },
+    {
+      "screen": "verify-result",
+      "width": 390,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    },
+    {
+      "screen": "consent",
+      "width": 1280,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    },
+    {
+      "screen": "consent",
+      "width": 390,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    },
+    {
+      "screen": "onboarding-step1",
+      "width": 1280,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": [
+        "color-contrast",
+        "form-field-multiple-labels"
+      ]
+    },
+    {
+      "screen": "onboarding-step1",
+      "width": 390,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": [
+        "color-contrast",
+        "form-field-multiple-labels"
+      ]
+    },
+    {
+      "screen": "onboarding-step2",
+      "width": 1280,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "screen": "onboarding-step2",
+      "width": 390,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "screen": "dashboard-empty",
+      "width": 1280,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    },
+    {
+      "screen": "dashboard-empty",
+      "width": 390,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    },
+    {
+      "screen": "investments-empty",
+      "width": 1280,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    },
+    {
+      "screen": "investments-empty",
+      "width": 390,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    },
+    {
+      "screen": "imports-upload",
+      "width": 1280,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    },
+    {
+      "screen": "imports-upload",
+      "width": 390,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    },
+    {
+      "screen": "imports-mapping",
+      "width": 1280,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "screen": "imports-mapping",
+      "width": 390,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "screen": "imports-preview",
+      "width": 1280,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "screen": "imports-preview",
+      "width": 390,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "screen": "imports-holdings-preview",
+      "width": 1280,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "screen": "imports-holdings-preview",
+      "width": 390,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "screen": "imports-template",
+      "width": 1280,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    },
+    {
+      "screen": "imports-template",
+      "width": 390,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    },
+    {
+      "screen": "dashboard-data",
+      "width": 1280,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "screen": "dashboard-data",
+      "width": 390,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "screen": "expenses",
+      "width": 1280,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "screen": "expenses",
+      "width": 390,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "screen": "investments",
+      "width": 1280,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "screen": "investments",
+      "width": 390,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "screen": "account",
+      "width": 1280,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    },
+    {
+      "screen": "account",
+      "width": 390,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    },
+    {
+      "screen": "delete-all-dialog",
+      "width": 1280,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    },
+    {
+      "screen": "delete-all-dialog",
+      "width": 390,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": [
+        "color-contrast"
+      ]
+    },
+    {
+      "screen": "delete-all-page",
+      "width": 1280,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    },
+    {
+      "screen": "delete-all-page",
+      "width": 390,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    },
+    {
+      "screen": "page-413",
+      "width": 1280,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    },
+    {
+      "screen": "page-413",
+      "width": 390,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    },
+    {
+      "screen": "account-deleted",
+      "width": 1280,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    },
+    {
+      "screen": "account-deleted",
+      "width": 390,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    },
+    {
+      "screen": "page-404-anon",
+      "width": 1280,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    },
+    {
+      "screen": "page-404-anon",
+      "width": 390,
+      "violations": 0,
+      "serious_critical": 0,
+      "ids": [],
+      "incomplete": []
+    }
+  ]
+}

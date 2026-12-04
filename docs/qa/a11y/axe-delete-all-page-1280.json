@@ -1,0 +1,9 @@
+{
+  "screen": "delete-all-page",
+  "width": 1280,
+  "url": "/account/delete-all/",
+  "axe": "4.10.2",
+  "violations": [],
+  "incomplete": [],
+  "passes": 35
+}

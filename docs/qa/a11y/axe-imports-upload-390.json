@@ -1,0 +1,9 @@
+{
+  "screen": "imports-upload",
+  "width": 390,
+  "url": "/imports/",
+  "axe": "4.10.2",
+  "violations": [],
+  "incomplete": [],
+  "passes": 33
+}

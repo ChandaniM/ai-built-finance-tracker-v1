@@ -3,7 +3,7 @@
 {% block title %}Expenses - Finance Tracker{% endblock %}
 {% block content %}
 <div class="page-head"><div><h1>Expenses</h1><p>All your spending for the month: entries you typed and rows from bank uploads.</p></div>
-  <nav class="mp" aria-label="Choose month"><a class="mp__btn" href="?month={{ prev_key }}" aria-label="Previous month"><span aria-hidden="true">&lsaquo;</span></a><span class="mp__label" aria-live="polite">{{ month_label }}</span>{% if next_key %}<a class="mp__btn" href="?month={{ next_key }}" aria-label="Next month"><span aria-hidden="true">&rsaquo;</span></a>{% else %}<span class="mp__btn" aria-disabled="true" aria-label="Next month (this is the latest month)"><span aria-hidden="true">&rsaquo;</span></span>{% endif %}</nav>
+  <nav class="mp" aria-label="Choose month"><a class="mp__btn" href="?month={{ prev_key }}" aria-label="Previous month"><span aria-hidden="true">&lsaquo;</span></a><span class="mp__label" aria-live="polite">{{ month_label }}</span>{% if next_key %}<a class="mp__btn" href="?month={{ next_key }}" aria-label="Next month"><span aria-hidden="true">&rsaquo;</span></a>{% else %}<span class="mp__btn" role="link" aria-disabled="true" aria-label="Next month (this is the latest month)"><span aria-hidden="true">&rsaquo;</span></span>{% endif %}</nav>
 </div>
 <div class="grid">
 {% include "ledger/_errors.html" %}

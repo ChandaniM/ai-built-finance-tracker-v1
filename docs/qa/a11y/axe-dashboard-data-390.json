@@ -1,0 +1,73 @@
+{
+  "screen": "dashboard-data",
+  "width": 390,
+  "url": "/dashboard/",
+  "axe": "4.10.2",
+  "violations": [],
+  "incomplete": [
+    {
+      "id": "color-contrast",
+      "impact": "serious",
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "nodes": [
+        {
+          "target": [
+            ".dash-inv-line > .gain.gl > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">▲</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "tbody > tr:nth-child(1) > .glc > .gain.gl > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">▲</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "tr:nth-child(2) > .glc > .gain.gl > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">▲</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "tr:nth-child(3) > .glc > .loss.gl > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">▼</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "tr:nth-child(4) > .glc > .gain.gl > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">▲</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "tr:nth-child(5) > .glc > .loss.gl > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">▼</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "tr:nth-child(6) > .glc > .gain.gl > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">▲</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        },
+        {
+          "target": [
+            "tfoot > tr > .glc > .gain.gl > span[aria-hidden=\"true\"]"
+          ],
+          "html": "<span aria-hidden=\"true\">▲</span>",
+          "summary": "Fix any of the following:\n  Element content contains only non-text characters"
+        }
+      ]
+    }
+  ],
+  "passes": 40
+}

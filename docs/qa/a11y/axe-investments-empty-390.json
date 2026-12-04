@@ -1,0 +1,9 @@
+{
+  "screen": "investments-empty",
+  "width": 390,
+  "url": "/investments/",
+  "axe": "4.10.2",
+  "violations": [],
+  "incomplete": [],
+  "passes": 32
+}
