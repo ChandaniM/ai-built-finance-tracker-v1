@@ -32,7 +32,7 @@ def parse(path):
             continue
         if line.startswith("### "):
             head = line[4:].strip()
-            if re.match(r"S\d\b", head):
+            if re.match(r"S\d+\b", head):
                 group = head.split()[0]
             elif head.startswith("Deferred"):
                 group = "Deferred"
