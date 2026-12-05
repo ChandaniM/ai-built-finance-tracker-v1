@@ -171,14 +171,24 @@ def get_spending_row(user: Any, pk: Any) -> Transaction:
     return obj
 
 
-def recategorise(user: Any, expense: Transaction, category_id: Any) -> str | None:
+def recategorise(
+    user: Any, expense: Transaction, category_id: Any, request: Any = None
+) -> str | None:
     """Change ONLY the category. Returns an error text, or None on success."""
     try:
         category = Category.objects.for_user(user).get(pk=category_id)
     except (Category.DoesNotExist, ValidationError, ValueError, TypeError):
         return "Choose a category from the list."
-    expense.category = category
-    expense.save(update_fields=["category"])
+    if expense.category_id == category.pk:
+        return None
+    from apps.privacy import audit
+    from apps.privacy.models import AuditEvent
+
+    with transaction.atomic():
+        expense.category = category
+        expense.save(update_fields=["category"])
+        # ids only: no amount, note or category name
+        audit.record(AuditEvent.CATEGORY_CHANGE, user=user, obj=expense, request=request)
     return None
 
 

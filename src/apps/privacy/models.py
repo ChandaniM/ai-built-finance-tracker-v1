@@ -20,6 +20,7 @@ class AuditEvent(models.Model):
     ACCOUNT_DELETE = "account_delete"
     ADMIN_VIEW = "admin_view"
     PROFILE_EDIT = "profile_edit"
+    CATEGORY_CHANGE = "category_change"
     ACTION_CHOICES = [
         (CONSENT_GIVEN, "Consent given"),
         (LOGIN, "Login"),
@@ -29,6 +30,7 @@ class AuditEvent(models.Model):
         (ACCOUNT_DELETE, "Account deleted"),
         (ADMIN_VIEW, "Admin viewed user data"),
         (PROFILE_EDIT, "Profile details edited"),
+        (CATEGORY_CHANGE, "Category changed"),
     ]
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)

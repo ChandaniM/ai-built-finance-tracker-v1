@@ -152,7 +152,7 @@ def recategorise(request: HttpRequest, pk: str) -> HttpResponse:
     key = _key(expense.txn_date.year, expense.txn_date.month)
     back = f"{_index_url()}?month={key}"
     if request.method == "POST":
-        error = services.recategorise(user, expense, request.POST.get("category"))
+        error = services.recategorise(user, expense, request.POST.get("category"), request)
         if error is None:
             messages.success(request, "Category changed.")
             return redirect(back)
