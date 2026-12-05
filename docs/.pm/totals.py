@@ -2,7 +2,8 @@
 """Recalculate task totals from docs/04-plan.md section 3.
 
 Reads only the plan file inside this project. Groups tasks by the nearest
-"### " heading: S0..S8 (MVP-local), Deferred (E10), Deploy (Deploy group).
+"### " heading: S0..Sn (MVP-local, every sprint heading found in the plan),
+Deferred (E10), Deploy (Deploy group).
 Prints per-sprint counts, hours (point, low, high), design-dependent counts,
 and verified progress = tasks with status "Verified (by tester)" / total.
 """
@@ -74,7 +75,9 @@ def main():
     if dupes:
         sys.exit(f"Duplicate IDs: {sorted(dupes)}")
 
-    sprints = [f"S{i}" for i in range(9)]
+    # Sprints are discovered from the plan (every "### S<n>" group present), not hard-coded.
+    sprints = sorted({t["group"] for t in tasks if t["group"] and re.fullmatch(r"S\d+", t["group"])},
+                     key=lambda s: int(s[1:]))
     print("Sprint | Tasks | Design-dep | Hours point | Low | High | Role split (dev/devops/tester)")
     mvp_rows = []
     for s in sprints:
