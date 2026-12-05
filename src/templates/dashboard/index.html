@@ -40,10 +40,11 @@
     {% if delta is not None %}<p class="dash-hero__delta"><span aria-hidden="true">{% if delta_up %}&#9650;{% else %}&#9660;{% endif %}</span> {{ delta|inr2 }} {% if delta_up %}more{% else %}less{% endif %} than {{ prev_name }}</p>{% endif %}
     <div class="dash-bar" role="img" aria-label="Kept {{ totals.kept_percent|default_if_none:'0' }} percent of earnings"><span style="width:{{ kept_bar }}%"></span></div>
     <p class="dash-hero__sum">Earnings <b class="num">{{ totals.earnings|inr2 }}</b> &minus; Spending <b class="num">{{ totals.spending|inr2 }}</b>{% if totals.kept_percent is not None %}<br>{% if totals.is_deficit %}Overspent by{% else %}Kept{% endif %} <b class="num">{{ totals.kept_percent|cut:"-" }}%</b> of earnings{% endif %}</p>
+    <a class="lnk dash-hero__lnk" href="{% url 'dashboard:rows' %}?kind=net&amp;month={{ month_key }}">See the rows<span class="sr"> behind net savings</span></a>
   </section>
   <div class="dash-kpis">
-    <section class="card kpi" aria-labelledby="earn-h"><h2 id="earn-h" class="micro">Earnings</h2><p class="kpi__v">{{ totals.earnings|inr2 }}</p><p class="kpi__sub">Salary and credits tagged as income</p></section>
-    <section class="card kpi" aria-labelledby="spend-h"><h2 id="spend-h" class="micro">Spending</h2><p class="kpi__v">{{ totals.spending|inr2 }}</p><p class="kpi__sub">Investment purchases and transfers are not counted</p></section>
+    <section class="card kpi" aria-labelledby="earn-h"><h2 id="earn-h" class="micro">Earnings</h2><p class="kpi__v">{{ totals.earnings|inr2 }}</p><p class="kpi__sub">Salary and credits tagged as income</p><a class="lnk" href="{% url 'dashboard:rows' %}?kind=earnings&amp;month={{ month_key }}">See the rows<span class="sr"> behind earnings</span></a></section>
+    <section class="card kpi" aria-labelledby="spend-h"><h2 id="spend-h" class="micro">Spending</h2><p class="kpi__v">{{ totals.spending|inr2 }}</p><p class="kpi__sub">Investment purchases and transfers are not counted</p><a class="lnk" href="{% url 'dashboard:rows' %}?kind=spending&amp;month={{ month_key }}">See the rows<span class="sr"> behind spending</span></a></section>
     {% if inv.has_holdings %}
     <section class="card kpi" aria-labelledby="inv-h"><h2 id="inv-h" class="micro">Total invested</h2><p class="kpi__v">{{ inv.all_time.invested|inr2 }}</p><p class="kpi__sub">From your SIP and stock files</p></section>
     <section class="card kpi" aria-labelledby="gl-h"><h2 id="gl-h" class="micro">Investment profit / loss</h2><p class="kpi__v kpi__v--gl">{% include "dashboard/_gl.html" with pl=inv.all_time %}</p><p class="kpi__sub num">{{ inv.all_time.pct|signed_pct }}{% if inv.all_time.pct is not None %} on {{ inv.all_time.invested|inr2 }}{% else %} (invested amount is zero){% endif %}</p></section>
@@ -52,6 +53,7 @@
     {% endif %}
   </div>
 </div>
+{% if state == "data" and slices %}{% include "dashboard/_donut.html" %}{% endif %}
 {% endif %}
 <section class="card" aria-labelledby="ivc-h">
   <div class="dash-inv-head"><div><h2 id="ivc-h">Investments</h2><p class="muted small">{% if inv.as_of %}Values as of your last uploaded file ({{ inv.as_of|date:"d/m/Y" }}). {% endif %}No live prices. Not added to your net savings.</p></div>
@@ -65,24 +67,7 @@
   <p class="small"><a class="lnk" href="{% url 'investments' %}">See SIPs and stocks separately</a></p>
   {% endif %}
 </section>
-<section class="card" aria-labelledby="trend-h">
-  <h2 id="trend-h">Last 6 months</h2>
-  <p class="muted">Spending against earnings. Select a month to jump to it.</p>
-  <ul class="trend">
-    {% for r in trend %}
-    <li><a class="trend__row" href="?month={{ r.key }}"{% if r.current %} aria-current="date"{% endif %}>
-      <span class="trend__mo">{{ r.name }}<span class="sr"> {{ r.full }}</span></span>
-      {% if r.has %}
-      <span class="trend__bars" aria-hidden="true"><span class="trend__bar trend__bar--earn" style="width:{{ r.earn_w }}%"></span><span class="trend__bar trend__bar--spend" style="width:{{ r.spend_w }}%"></span></span>
-      <span class="trend__text">Earned <span class="num">{{ r.totals.earnings|inr2 }}</span> &middot; Spent <span class="num">{{ r.totals.spending|inr2 }}</span></span>
-      <span class="trend__net"><span class="muted">{% if r.totals.is_deficit %}overspent{% else %}saved{% endif %}</span> <b>{{ r.totals.net_savings|inr2 }}</b></span>
-      {% else %}
-      <span class="trend__none">No data</span>
-      {% endif %}
-    </a></li>
-    {% endfor %}
-  </ul>
-</section>
+{% include "dashboard/_trend.html" %}
 </div>
 {% endif %}
 {% endblock %}

@@ -109,6 +109,10 @@ class TrendMonth:
     def key(self) -> str:
         return month_key(self.year, self.month)
 
+    @property
+    def month_abbr(self) -> str:
+        return date(self.year, self.month, 1).strftime("%b")
+
 
 def trend(user: Any, year: int, month: int, months: int = TREND_MONTHS) -> list[TrendMonth]:
     """The selected month and the months before it, oldest first, in ONE query.
@@ -175,3 +179,72 @@ def investments(user: Any, scope: str, year: int, month: int) -> InvestmentView:
         rows, scoped = all_rows, total
     as_of = max((h.as_of_date for h, _ in all_rows), default=None)
     return InvestmentView(rows, total, scoped, as_of, bool(all_rows))
+
+
+# ---- Category breakdown (T-103) and click-through source rows (T-102). ----
+# One rule for every figure: the same filter (user, half-open month range, type) feeds the
+# dashboard figure AND the list behind it, so the list total equals the figure by construction.
+
+KINDS = ("earnings", "spending", "net")
+UNCATEGORISED = "Uncategorised"
+
+
+@dataclass(frozen=True)
+class CategorySlice:
+    category_id: Any  # None = no category
+    name: str
+    amount: Decimal
+    percent: Decimal  # share of the month's spending, 1 decimal place
+
+
+def source_rows(user: Any, kind: str, year: int, month: int, category: Any = None) -> Any:
+    """The exact rows behind a dashboard figure, oldest first.
+
+    kind earnings = type income; spending = type expense (optionally one category; the string
+    "none" means rows with no category); net = both (earnings minus spending).
+    """
+    if kind not in KINDS:
+        raise ValueError(kind)
+    start, end = month_bounds(year, month)
+    types = {"earnings": ("income",), "spending": ("expense",), "net": ("income", "expense")}[kind]
+    qs = Transaction.objects.for_user(user).filter(
+        txn_date__gte=start, txn_date__lt=end, type__in=types
+    )
+    if category == "none":
+        qs = qs.filter(category__isnull=True)
+    elif category is not None:
+        qs = qs.filter(category_id=category)
+    return qs.select_related("category").order_by("txn_date", "created_at")
+
+
+def rows_total(rows: Any, kind: str) -> Decimal:
+    """Figure represented by `rows` (earnings, spending: sums; net: income minus expense)."""
+    total = ZERO
+    for r in rows:
+        total += -r.amount if kind == "net" and r.type == "expense" else r.amount
+    return total
+
+
+def category_breakdown(user: Any, year: int, month: int) -> list[CategorySlice]:
+    """Spending of the month per user category (re-categorised imports included), largest first.
+    Rows with no category are one slice "Uncategorised". Slice amounts add up to total spending."""
+    start, end = month_bounds(year, month)
+    rows = list(
+        Transaction.objects.for_user(user)
+        .filter(txn_date__gte=start, txn_date__lt=end, type="expense")
+        .values("category_id", "category__name")
+        .annotate(total=Sum("amount"))
+        .order_by()
+    )
+    grand = sum((r["total"] for r in rows), ZERO)
+    out = [
+        CategorySlice(
+            r["category_id"],
+            r["category__name"] or UNCATEGORISED,
+            r["total"],
+            (r["total"] / grand * 100).quantize(Decimal("0.1")) if grand else ZERO,
+        )
+        for r in rows
+    ]
+    out.sort(key=lambda s: (-s.amount, s.name))
+    return out

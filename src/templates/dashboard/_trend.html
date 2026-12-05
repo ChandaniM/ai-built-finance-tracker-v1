@@ -1,0 +1,46 @@
+{% load inr pl %}<section class="card" aria-labelledby="trend-h">
+  <div class="dash-inv-head"><div><h2 id="trend-h">Last {{ span }} months</h2><p class="muted small">Earnings against spending, and what you kept each month. The table below carries every figure.</p></div>
+  <div class="seg" role="group" aria-label="Months shown"><a href="?month={{ month_key }}&amp;range=6"{% if span == 6 %} aria-current="true"{% endif %}>6 months</a><a href="?month={{ month_key }}&amp;range=12"{% if span == 12 %} aria-current="true"{% endif %}>12 months</a></div></div>
+
+  <svg id="tr-es" class="chart" viewBox="0 0 {{ chart_es.w }} {{ chart_es.h }}" role="img" aria-labelledby="tr-es-t" focusable="false">
+    <title id="tr-es-t">Earnings and spending for each of the last {{ span }} months. Solid bars are earnings, hatched bars are spending. The table below lists the amounts.</title>
+    <defs><pattern id="hatch-es" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="chart__pbg"/><rect width="3" height="6" class="chart__pfg"/></pattern></defs>
+    {% for t in chart_es.ticks %}<line class="chart__grid" x1="{{ chart_es.left }}" x2="{{ chart_es.right }}" y1="{{ t.y }}" y2="{{ t.y }}"/><text class="chart__tick" x="{{ chart_es.left|add:'-8' }}" y="{{ t.y|add:'4' }}" text-anchor="end">{{ t.text }}</text>{% endfor %}
+    {% for b in chart_es.bars %}
+    {% if b.has %}<rect class="chart__earn" x="{{ b.earn.x }}" y="{{ b.earn.y }}" width="{{ b.earn.w }}" height="{{ b.earn.h }}"><title>{{ b.m.key }} earned {{ b.m.totals.earnings|inr2 }}</title></rect><rect class="chart__spend" fill="url(#hatch-es)" x="{{ b.spend.x }}" y="{{ b.spend.y }}" width="{{ b.spend.w }}" height="{{ b.spend.h }}"><title>{{ b.m.key }} spent {{ b.m.totals.spending|inr2 }}</title></rect>{% endif %}
+    <text class="chart__mo{% if b.m.key == month_key %} chart__mo--cur{% endif %}" x="{{ b.cx }}" y="{{ chart_es.label_y }}" text-anchor="middle">{{ b.m.month_abbr }}{% if span == 12 %}{% else %} {{ b.m.year }}{% endif %}</text>
+    {% endfor %}
+  </svg>
+  <p class="chart__key small"><span class="chart__k chart__k--earn" aria-hidden="true"></span> Earned (solid) <span class="chart__k chart__k--spend" aria-hidden="true"></span> Spent (hatched)</p>
+
+  <h3 class="chart__h">Net savings</h3>
+  <svg id="tr-net" class="chart" viewBox="0 0 {{ chart_net.w }} {{ chart_net.h }}" role="img" aria-labelledby="tr-net-t" focusable="false">
+    <title id="tr-net-t">Net savings for each of the last {{ span }} months. Bars above the line are savings. Hatched bars below the line, marked with a minus sign, are months you spent more than you earned.</title>
+    <defs><pattern id="hatch-net" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="chart__pbg"/><rect width="3" height="6" class="chart__ploss"/></pattern></defs>
+    {% for t in chart_net.ticks %}<line class="chart__grid" x1="{{ chart_net.left }}" x2="{{ chart_net.right }}" y1="{{ t.y }}" y2="{{ t.y }}"/><text class="chart__tick" x="{{ chart_net.left|add:'-8' }}" y="{{ t.y|add:'4' }}" text-anchor="end">{{ t.text }}</text>{% endfor %}
+    <line class="chart__zero" x1="{{ chart_net.left }}" x2="{{ chart_net.right }}" y1="{{ chart_net.zero }}" y2="{{ chart_net.zero }}"/>
+    {% for b in chart_net.bars %}
+    {% if b.has %}<rect class="{% if b.deficit %}chart__deficit{% else %}chart__saved{% endif %}"{% if b.deficit %} fill="url(#hatch-net)"{% endif %} x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}"><title>{{ b.m.key }} {% if b.deficit %}deficit{% else %}saved{% endif %} {{ b.m.totals.net_savings|inr2 }}</title></rect><text class="chart__val{% if b.deficit %} chart__val--loss{% endif %}" x="{{ b.cx }}" y="{{ b.label_y }}" text-anchor="middle">{% if b.deficit %}&#9660; {% endif %}{{ b.label }}</text>{% endif %}
+    <text class="chart__mo{% if b.m.key == month_key %} chart__mo--cur{% endif %}" x="{{ b.cx }}" y="{{ chart_net.label_y }}" text-anchor="middle">{{ b.m.month_abbr }}{% if span == 12 %}{% else %} {{ b.m.year }}{% endif %}</text>
+    {% endfor %}
+  </svg>
+
+  <div class="table-wrap"><table class="table">
+    <caption class="sr">Earnings, spending and net savings for each of the last {{ span }} months. Earned and spent amounts open the rows behind them.</caption>
+    <thead><tr><th scope="col">Month</th><th scope="col" class="r">Earned</th><th scope="col" class="r">Spent</th><th scope="col" class="r">Net savings</th><th scope="col">Result</th></tr></thead>
+    <tbody>
+    {% for r in trend %}
+    <tr{% if r.current %} aria-current="date"{% endif %}><th scope="row"><a class="lnk" href="?month={{ r.key }}&amp;range={{ span }}">{{ r.name }}<span class="sr"> {{ r.full }}, show this month</span></a></th>
+    {% if r.has %}
+    <td class="r num"><a href="{% url 'dashboard:rows' %}?kind=earnings&amp;month={{ r.key }}">{{ r.totals.earnings|inr2 }}<span class="sr"> earned in {{ r.full }}, see the rows</span></a></td>
+    <td class="r num"><a href="{% url 'dashboard:rows' %}?kind=spending&amp;month={{ r.key }}">{{ r.totals.spending|inr2 }}<span class="sr"> spent in {{ r.full }}, see the rows</span></a></td>
+    <td class="r num">{{ r.totals.net_savings|inr2 }}</td>
+    <td>{% if r.totals.is_deficit %}<b class="loss"><span aria-hidden="true">&#9660;</span> overspent</b>{% else %}saved{% endif %}</td>
+    {% else %}
+    <td class="muted" colspan="4">No data</td>
+    {% endif %}
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</section>

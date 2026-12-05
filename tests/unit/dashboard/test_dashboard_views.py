@@ -142,4 +142,5 @@ def test_5000_transactions_under_2_seconds(client, client_for):
     )
     assert response.status_code == 200
     assert elapsed < 2.0
-    assert len(ctx) <= 13  # no per-row or per-month loops (12 + 1 for investments, Sprint 6)
+    # no per-row or per-month loops (12 + 1 investments, Sprint 6; +1 category breakdown, T-103)
+    assert len(ctx) <= 14

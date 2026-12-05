@@ -1,0 +1,23 @@
+{% load inr pl %}<section class="card" aria-labelledby="cat-h">
+  <h2 id="cat-h">Where it went</h2>
+  <p class="muted small">{{ month_name }} spending by category. Each category links to the rows behind it.</p>
+  <div class="donut-wrap">
+    <svg class="donut" viewBox="0 0 42 42" role="img" aria-labelledby="donut-t" focusable="false">
+      <title id="donut-t">Spending by category for {{ month_label }}. The table beside this chart lists every amount.</title>
+      {% for s, g in slices %}<circle class="donut__seg donut__seg--{{ g.tone }}" r="15.9155" cx="21" cy="21" fill="none" stroke-width="7" stroke-dasharray="{{ g.dash }} {{ g.gap }}" stroke-dashoffset="{{ g.offset }}"/>{% endfor %}
+      {% for s, g in slices %}{% if g.label %}<text class="donut__n" x="{{ g.lx }}" y="{{ g.ly }}" text-anchor="middle">{{ g.n }}</text>{% endif %}{% endfor %}
+      <text class="donut__cap" x="21" y="20" text-anchor="middle">SPENT</text>
+      <text class="donut__tot donut__tot--{{ donut_size }}" x="21" y="25.2" text-anchor="middle">{{ slices_total|inr2 }}</text>
+    </svg>
+    <div class="table-wrap donut-table"><table class="table">
+      <caption class="sr">Spending by category in {{ month_label }}, with amount and share of spending</caption>
+      <thead><tr><th scope="col">Category</th><th scope="col" class="r">Amount</th><th scope="col" class="r">Share</th></tr></thead>
+      <tbody>
+        {% for s, g in slices %}
+        <tr><th scope="row"><a class="chip-key" href="{% url 'dashboard:rows' %}?kind=spending&amp;month={{ month_key }}&amp;cat={% if s.category_id %}{{ s.category_id }}{% else %}none{% endif %}"><i class="swatch swatch--{{ g.tone }}" aria-hidden="true">{{ g.n }}</i><span>{{ s.name }}<span class="sr">, see the rows</span></span></a></th><td class="r num">{{ s.amount|inr2 }}</td><td class="r num">{{ s.percent }}%</td></tr>
+        {% endfor %}
+      </tbody>
+      <tfoot><tr><th scope="row">Total spending</th><td class="r num">{{ slices_total|inr2 }}</td><td class="r num">100%</td></tr></tfoot>
+    </table></div>
+  </div>
+</section>
