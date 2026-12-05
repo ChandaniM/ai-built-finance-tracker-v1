@@ -34,8 +34,6 @@ class Step1Result:
     already_saved: bool = False
 
 
-PROFILE_EDIT_ACTION = "profile_edit"  # audit action; not in AuditEvent.ACTION_CHOICES (see report)
-
 
 @dataclass
 class EditResult:
@@ -59,6 +57,7 @@ def edit_profile(user, profile: Profile, data, files, request=None) -> EditResul
     from apps.documents.models import Document
     from apps.documents.services import remove_stored_file
     from apps.privacy import audit
+    from apps.privacy.models import AuditEvent
 
     result = EditResult()
     if is_under_18(data.get("age")):
@@ -106,7 +105,7 @@ def edit_profile(user, profile: Profile, data, files, request=None) -> EditResul
                 d.delete()  # instance keeps storage_key for the file removal below
             result.slip_replaced = True
         audit.record(
-            PROFILE_EDIT_ACTION,
+            AuditEvent.PROFILE_EDIT,
             user=user,
             obj=profile,
             request=request,
