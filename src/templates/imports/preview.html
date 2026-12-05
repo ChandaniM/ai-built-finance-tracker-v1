@@ -35,6 +35,13 @@
 <div class="alert alert--error" role="alert">{% include "_icon.html" with kind="error" %}<div><b>We could not read any rows</b>Nothing can be imported from this file with these column matches. Change the matches, fix the file and upload it again, or enter your expenses by hand.</div></div>
 {% endif %}
 
+{% if earlier_import %}
+<div class="alert alert--warn" role="alert" id="same-file-warning">{% include "_icon.html" with kind="warn" %}<div><b>You already imported this exact file</b>It was imported on {{ earlier_import.committed_at|date:"d/m/Y" }}. Importing it again adds nothing new: every row would be skipped as already imported. <a class="lnk" href="{% url 'imports:index' %}#recent-h">See your earlier import</a>, or cancel this one.</div></div>
+{% endif %}
+{% if already_imported %}
+<div class="alert alert--info" role="note" id="already-imported">{% include "_icon.html" with kind="info" %}<div><b>{{ already_imported }} row{{ already_imported|pluralize }} already imported</b>{{ already_imported|pluralize:"This row is,These rows are" }} already in your records. {{ already_imported|pluralize:"It will,They will" }} be skipped, not counted twice; the other rows are added.</div></div>
+{% endif %}
+
 {% if ready %}
 <section class="card" aria-labelledby="rows-h">
   <div class="sec-head">

@@ -17,7 +17,7 @@ from decimal import Decimal
 
 from django.core.paginator import Paginator
 
-from . import mapping, tags
+from . import bank_commit, mapping, tags
 from .masking import mask_account_numbers
 from .models import ImportBatch
 
@@ -159,7 +159,10 @@ def build(batch: ImportBatch, show: str = SHOW_ALL, page: int | str = 1) -> dict
         t: sum((Decimal(r["amount"]) for r in batch.rows if r.get("tag") == t), Decimal())
         for t in tags.VALID_TAGS
     }
+    earlier = bank_commit.earlier_import(batch)
     return {
+        "already_imported": bank_commit.duplicate_rows(batch),  # T-101
+        "earlier_import": earlier,
         "tag_choices": TAG_CHOICES,
         "spending": spending,
         "income": income,

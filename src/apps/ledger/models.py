@@ -89,6 +89,13 @@ class Transaction(models.Model):
         ordering = ["-txn_date", "-created_at"]
         constraints = [
             models.CheckConstraint(condition=models.Q(amount__gt=0), name="txn_amount_positive"),
+            # T-101 (FR-11): one ledger row per user and import fingerprint. Manual rows have an
+            # empty hash and are outside the rule.
+            models.UniqueConstraint(
+                fields=["user", "dedupe_hash"],
+                condition=~models.Q(dedupe_hash=""),
+                name="txn_user_dedupe_hash_uniq",
+            ),
         ]
         indexes = [models.Index(fields=["user", "txn_date"], name="txn_user_date_idx")]
 

@@ -9,7 +9,8 @@ Rules: credits are income (refunds and bank interest too); debits are spending; 
 `transfer` or `investment` (see tags.py) get that ledger type and so are not spending.
 Spending rows get the user's default category "Other". Account numbers in the note are masked
 by masking.py (the one masking rule): only the last 4 digits are kept.
-Dedupe (FR-11) is a Should, deferred to T-101: the hash is stored but nothing is skipped.
+Dedupe (T-101, FR-11): rows whose dedupe_hash is already in the user's ledger are skipped, and
+the count is returned for the success message. The DB also enforces it (partial unique index).
 Nothing here logs amounts, notes or file contents.
 """
 
@@ -94,6 +95,44 @@ def on_commit(batch: ImportBatch) -> dict[str, int] | None:
 
         return commit_holdings(batch)
     txns = build_rows(batch)  # validate everything first: a bad row aborts before any insert
-    for start in range(0, len(txns), CHUNK):
-        _insert(txns[start : start + CHUNK])
-    return None
+    new = new_rows(batch.user_id, txns)
+    for start in range(0, len(new), CHUNK):
+        _insert(new[start : start + CHUNK])
+    return {"created": len(new), "duplicates": len(txns) - len(new)}
+
+
+def _known_hashes(user_id, hashes: list[str]) -> set[str]:
+    """Which of `hashes` are already in this user's ledger (never another user's)."""
+    found: set[str] = set()
+    for start in range(0, len(hashes), CHUNK):
+        found.update(
+            Transaction.objects.unscoped()
+            .filter(user_id=user_id, dedupe_hash__in=hashes[start : start + CHUNK])
+            .values_list("dedupe_hash", flat=True)
+        )
+    return found
+
+
+def new_rows(user_id, txns: list[Transaction]) -> list[Transaction]:
+    """T-101 (FR-11): drop rows whose fingerprint is already in the user's ledger."""
+    known = _known_hashes(user_id, [t.dedupe_hash for t in txns])
+    return [t for t in txns if t.dedupe_hash not in known]
+
+
+def duplicate_rows(batch: ImportBatch) -> int:
+    """How many staged rows are already imported (shown on the preview before confirm)."""
+    if batch.kind != ImportBatch.BANK or not batch.rows:
+        return 0
+    txns = build_rows(batch)
+    return len(txns) - len(new_rows(batch.user_id, txns))
+
+
+def earlier_import(batch: ImportBatch) -> ImportBatch | None:
+    """The user's most recent committed import of byte-identical file content, if any."""
+    return (
+        ImportBatch.objects.for_user(batch.user)
+        .filter(file_sha256=batch.file_sha256, kind=batch.kind, status=ImportBatch.COMMITTED)
+        .exclude(pk=batch.pk)
+        .order_by("-committed_at")
+        .first()
+    )

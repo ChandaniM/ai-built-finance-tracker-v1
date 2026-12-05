@@ -45,7 +45,12 @@ def bank_confirm(request: HttpRequest, batch_id) -> HttpResponse:
     except BatchStateError as exc:
         messages.warning(request, str(exc))
         return redirect("imports:index")
-    text = f"Imported {done.row_count} row{'s' if done.row_count != 1 else ''}."
+    counts = done.commit_counts or {}
+    created = counts.get("created", done.row_count)
+    dups = counts.get("duplicates", 0)
+    text = f"Imported {created} row{'s' if created != 1 else ''}."
+    if dups:
+        text += f" Skipped {dups} already imported (duplicate) row{'s' if dups != 1 else ''}."
     if skipped:
         text += f" Skipped {skipped} row{'s' if skipped != 1 else ''}."
     messages.success(request, text + " The original file has been deleted.")
