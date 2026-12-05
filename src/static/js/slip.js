@@ -40,7 +40,8 @@
     else if (!serverErr) input.removeAttribute("aria-invalid");
   };
   var showHint = function (msg) {
-    ceText.textContent = msg;
+    var keep = drop.getAttribute("data-keep-note");
+    ceText.textContent = keep ? msg + " " + keep : msg;
     ce.hidden = false;
     describe(true);
   };

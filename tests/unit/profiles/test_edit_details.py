@@ -102,11 +102,32 @@ def test_audit_event_has_no_amounts_or_names():
     signed_in(user).post(reverse(URL), GOOD)
     ev = AuditEvent.objects.get(action="profile_edit")
     profile = Profile.objects.for_user(user).get()
-    assert ev.user_id == user.pk and ev.object_type == "Profile"
+    assert ev.user_id == user.pk and ev.object_type.startswith("Profile")
     assert ev.object_id == str(profile.pk)
     text = f"{ev.action} {ev.object_type}"
     for secret in ("110000", "1500000", "New Name", "Seed User"):
         assert secret not in text
+
+
+def test_audit_event_names_changed_fields_only(media):
+    user = seed_user(with_staged_file=False)
+    client = signed_in(user)
+    client.post(reverse(URL), {**GOOD, "age": Profile.objects.for_user(user).get().age})
+    ev = AuditEvent.objects.filter(action="profile_edit").latest("at")
+    kind, _, fields = ev.object_type.partition(":")
+    names = set(fields.split(","))
+    assert kind == "Profile" and "name" in names and names <= {"name", "age", "salary", "ctc"}
+    assert "age" not in names
+    client.post(reverse(URL), {**GOOD, "slip": upload("n.pdf", pdf_bytes())})
+    ev = AuditEvent.objects.filter(action="profile_edit").latest("at")
+    assert ev.object_type.endswith(",slip")
+    assert "New Name" not in ev.object_type and "110000" not in ev.object_type
+
+
+def test_edit_page_tells_js_user_the_slip_is_kept():
+    user = seed_user()
+    html = signed_in(user).get(reverse(URL)).content.decode()
+    assert 'data-keep-note="Your current slip is kept if you save now."' in html
 
 
 def test_amounts_not_logged(caplog):

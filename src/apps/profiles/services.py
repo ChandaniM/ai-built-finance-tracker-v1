@@ -89,6 +89,16 @@ def edit_profile(user, profile: Profile, data, files, request=None) -> EditResul
         return result
 
     old_docs: list[Document] = []
+    changed = [
+        label
+        for label, old, new in (
+            ("name", profile.name, name),
+            ("age", profile.age, age),
+            ("salary", profile.monthly_take_home, salary),
+            ("ctc", profile.annual_ctc, ctc),
+        )
+        if old != new
+    ]
     with transaction.atomic():
         profile.name, profile.age = name, age
         profile.monthly_take_home, profile.annual_ctc = salary, ctc
@@ -103,10 +113,13 @@ def edit_profile(user, profile: Profile, data, files, request=None) -> EditResul
             for d in old_docs:
                 d.delete()  # instance keeps storage_key for the file removal below
             result.slip_replaced = True
+            changed.append("slip")
+        # Field NAMES only, never values. No audit schema change: carried in object_type.
         audit.record(
             AuditEvent.PROFILE_EDIT,
             user=user,
-            obj=profile,
+            object_type="Profile:" + ",".join(changed) if changed else "Profile",
+            object_id=profile.pk,
             request=request,
         )
     for doc in old_docs:  # files go only after the transaction committed

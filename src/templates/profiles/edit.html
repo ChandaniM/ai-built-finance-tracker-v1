@@ -20,7 +20,7 @@
   <div class="field">
     <label for="slip">Replace salary slip (optional)</label>
     <div class="hint mb-4" id="slip-h">PDF, JPG or PNG, up to 10 MB. Leave empty to keep your current slip. A new slip replaces the old one, which is deleted.</div>
-    <div class="drop" id="slip-drop" data-max-bytes="{{ max_upload_bytes }}">
+    <div class="drop" id="slip-drop" data-max-bytes="{{ max_upload_bytes }}" data-keep-note="Your current slip is kept if you save now.">
       <div class="drop-ico" aria-hidden="true"><svg width="36" height="36" viewBox="0 0 36 36" focusable="false"><path d="M18 24V8M11 14l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 24v5h24v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
       <p class="drop-title">Drop a new salary slip here</p>
       <p class="drop-sub">or choose a file &middot; PDF, JPG, PNG &middot; max 10 MB</p>
