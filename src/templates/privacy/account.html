@@ -9,11 +9,13 @@
     <dl class="detail-list">
       {% if profile %}
       <dt>Name</dt><dd>{{ profile.name }}</dd>
+      <dt>Age</dt><dd class="num">{{ profile.age }}</dd>
       <dt>Monthly salary</dt><dd class="num">{{ profile.monthly_take_home|inr }}</dd>
       <dt>Annual CTC</dt><dd class="num">{{ profile.annual_ctc|inr }}</dd>
       {% else %}
       <dt>Profile</dt><dd>Not set up yet</dd>
       {% endif %}
+      {% if profile %}<dt>Edit</dt><dd><a class="btn btn--secondary btn--sm" href="{% url 'profiles:edit' %}">Edit details</a></dd>{% endif %}
       <dt>Salary slip</dt>
       <dd>
         {% for slip in slips %}

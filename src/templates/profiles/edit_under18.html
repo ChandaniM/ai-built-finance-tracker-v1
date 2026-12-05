@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}You must be 18 or older - Finance Tracker{% endblock %}
+{% block page_class %} page--narrow{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>You must be 18 or older</h1></div></div>
+<div class="card" role="alert">
+  <p>Finance Tracker is for adults only. <b>Nothing was changed</b>: your saved details are as they were.</p>
+  <div class="btn-row mt-5">
+    <a class="btn" href="{% url 'profiles:edit' %}">Back to edit</a>
+    <a class="btn btn--secondary" href="{% url 'privacy:account' %}">Cancel</a>
+  </div>
+</div>
+{% endblock %}

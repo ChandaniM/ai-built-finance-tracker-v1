@@ -8,7 +8,7 @@ from django.views.decorators.http import require_http_methods
 from apps.core.guards import consent_required
 
 from .models import NOTICE_VERSION, Profile, current_consent, get_profile, record_consent
-from .services import submit_step1
+from .services import edit_profile, submit_step1
 
 CONSENT_ERROR = "Tick the box to agree before you continue. Without it we cannot store anything."
 CTC_NOTE = (
@@ -78,6 +78,45 @@ def step1(request: HttpRequest) -> HttpResponse:
         "ctc": result.ctc,
     }
     return render(request, "profiles/step1.html", context, status=400)
+
+
+@consent_required
+@require_http_methods(["GET", "POST"])
+def edit(request: HttpRequest) -> HttpResponse:
+    """Edit name, age, salary, CTC and optionally replace the slip (T-118)."""
+    profile = get_profile(request.user)
+    if profile is None:
+        return redirect("profiles:step1")
+    base = {"max_upload_bytes": settings.MAX_UPLOAD_BYTES}
+    if request.method == "GET":
+        form = {
+            "name": profile.name,
+            "age": str(profile.age),
+            "salary": f"{profile.monthly_take_home:.2f}".removesuffix(".00"),
+            "ctc": f"{profile.annual_ctc:.2f}".removesuffix(".00"),
+        }
+        return render(request, "profiles/edit.html", {**base, "form": form, "errors": {}})
+
+    result = edit_profile(request.user, profile, request.POST, request.FILES, request)
+    if result.under_18:
+        # Refused, nothing saved, nothing echoed.
+        return render(request, "profiles/edit_under18.html", {}, status=400)
+    if result.saved:
+        messages.success(request, "Your details are saved.")
+        if result.ctc_warning:
+            messages.warning(request, CTC_NOTE)
+        return redirect("privacy:account")
+    context = {
+        **base,
+        "file_was_chosen": "slip" in request.FILES,
+        "form": {k: request.POST.get(k, "") for k in ("name", "age", "salary", "ctc")},
+        "errors": result.errors,
+        "error_items": list(result.errors.items()),
+        "ctc_warning": result.ctc_warning,
+        "twelve_salary": result.salary * 12 if result.salary is not None else None,
+        "ctc": result.ctc,
+    }
+    return render(request, "profiles/edit.html", context, status=400)
 
 
 @consent_required

@@ -34,6 +34,89 @@ class Step1Result:
     already_saved: bool = False
 
 
+PROFILE_EDIT_ACTION = "profile_edit"  # audit action; not in AuditEvent.ACTION_CHOICES (see report)
+
+
+@dataclass
+class EditResult:
+    under_18: bool = False
+    errors: dict[str, str] = field(default_factory=dict)
+    ctc_warning: bool = False
+    salary: Decimal | None = None
+    ctc: Decimal | None = None
+    saved: bool = False
+    slip_replaced: bool = False
+
+
+def edit_profile(user, profile: Profile, data, files, request=None) -> EditResult:
+    """Guarded edit of name, age, salary, CTC and optionally the slip. Same validators as step 1.
+
+    Under 18: refused first, nothing saved, no file inspected. Any error: nothing saved.
+    The audit event carries no amounts, names or file names.
+    """
+    from django.db import transaction
+
+    from apps.documents.models import Document
+    from apps.documents.services import remove_stored_file
+    from apps.privacy import audit
+
+    result = EditResult()
+    if is_under_18(data.get("age")):
+        result.under_18 = True
+        return result
+
+    name, err = clean_name(data.get("name"))
+    if err:
+        result.errors["name"] = err
+    age, err = parse_age(data.get("age"))
+    if err:
+        result.errors["age"] = err
+    salary, err = parse_inr(data.get("salary"), "monthly salary")
+    if err:
+        result.errors["salary"] = err
+    ctc, err = parse_inr(data.get("ctc"), "annual CTC")
+    if err:
+        result.errors["ctc"] = err
+    result.salary, result.ctc = salary, ctc
+    result.ctc_warning = ctc_below_twelve_months(salary, ctc)
+
+    upload = files.get("slip")
+    mime = None
+    if upload is not None:
+        try:
+            mime = check_slip(upload)
+        except UploadError as exc:
+            result.errors["slip"] = f"{exc} Choose the file again."
+    if result.errors:
+        return result
+
+    old_docs: list[Document] = []
+    with transaction.atomic():
+        profile.name, profile.age = name, age
+        profile.monthly_take_home, profile.annual_ctc = salary, ctc
+        profile.save(update_fields=["name", "age", "monthly_take_home", "annual_ctc"])
+        if upload is not None:
+            old_docs = list(
+                Document.objects.for_user(user).filter(
+                    kind=Document.SALARY_SLIP, deleted_at__isnull=True
+                )
+            )
+            store_slip(user, upload, mime)
+            for d in old_docs:
+                d.delete()  # instance keeps storage_key for the file removal below
+            result.slip_replaced = True
+        audit.record(
+            PROFILE_EDIT_ACTION,
+            user=user,
+            obj=profile,
+            request=request,
+        )
+    for doc in old_docs:  # files go only after the transaction committed
+        remove_stored_file(doc)
+    result.saved = True
+    return result
+
+
 def submit_step1(user, data, files) -> Step1Result:
     result = Step1Result()
     if is_under_18(data.get("age")):
