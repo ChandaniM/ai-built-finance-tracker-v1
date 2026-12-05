@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Rename category - Finance Tracker{% endblock %}
+{% block page_class %} page--narrow{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Rename category</h1><p>Expenses keep their category; they show the new name everywhere.</p></div></div>
+<div class="card">
+  <form method="post" action="{% url 'ledger:category_rename' category.pk %}" novalidate>
+    {% csrf_token %}
+    {% if error %}<div class="alert alert--error" role="alert">{% include "_icon.html" with kind="error" %}<div>{{ error }}</div></div>{% endif %}
+    <label for="name">Name</label>
+    <input class="input" id="name" name="name" type="text" maxlength="50" value="{{ name }}"{% if error %} aria-invalid="true"{% endif %} required>
+    <div class="btn-row mt-5"><button class="btn" type="submit">Save name</button><a class="btn btn--secondary" href="{% url 'ledger:categories' %}">Cancel</a></div>
+  </form>
+</div>
+{% endblock %}

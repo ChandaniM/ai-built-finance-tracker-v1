@@ -153,3 +153,113 @@ def list_expenses(user: Any, year: int, month: int) -> QuerySet[Transaction]:
 def month_total(user: Any, year: int, month: int) -> Decimal:
     total = list_expenses(user, year, month).aggregate(t=Sum("amount"))["t"]
     return total or Decimal("0.00")
+
+
+# ---- T-104: re-categorise imported rows, manage categories --------------------------------
+
+MAX_CATEGORY_NAME = 50
+
+
+def get_spending_row(user: Any, pk: Any) -> Transaction:
+    """Any of the user's expense rows (manual or imported). Others' rows / bad ids give 404."""
+    try:
+        obj = get_for_user_or_404(Transaction, user, pk=pk)
+    except ValidationError as exc:
+        raise Http404 from exc
+    if obj.type != "expense":
+        raise Http404
+    return obj
+
+
+def recategorise(user: Any, expense: Transaction, category_id: Any) -> str | None:
+    """Change ONLY the category. Returns an error text, or None on success."""
+    try:
+        category = Category.objects.for_user(user).get(pk=category_id)
+    except (Category.DoesNotExist, ValidationError, ValueError, TypeError):
+        return "Choose a category from the list."
+    expense.category = category
+    expense.save(update_fields=["category"])
+    return None
+
+
+def get_category(user: Any, pk: Any) -> Category:
+    try:
+        return get_for_user_or_404(Category, user, pk=pk)
+    except ValidationError as exc:
+        raise Http404 from exc
+
+
+def category_rows(user: Any) -> list[tuple[Category, int]]:
+    """Each category with the number of the user's transactions that use it."""
+    counts: dict[Any, int] = {}
+    for cid in Transaction.objects.for_user(user).values_list("category_id", flat=True):
+        counts[cid] = counts.get(cid, 0) + 1
+    return [(c, counts.get(c.pk, 0)) for c in ensure_default_categories(user)]
+
+
+def validate_category_name(
+    user: Any, raw: str | None, exclude: Category | None = None
+) -> tuple[str, str | None]:
+    name = " ".join((raw or "").split())
+    if not name:
+        return name, "Enter a category name."
+    if len(name) > MAX_CATEGORY_NAME:
+        return name, f"Name can be {MAX_CATEGORY_NAME} characters at most."
+    clash = Category.objects.for_user(user).filter(name__iexact=name)
+    if exclude is not None:
+        clash = clash.exclude(pk=exclude.pk)
+    if clash.exists():
+        return name, "You already have a category with that name."
+    return name, None
+
+
+def add_category(user: Any, name: str) -> Category:
+    ensure_default_categories(user)
+    rows = Category.objects.for_user(user)
+    other = rows.filter(name="Other").first()
+    if other:  # keep "Other" last: the new one takes its slot
+        position = other.position
+        Category.objects.unscoped().filter(pk=other.pk).update(position=position + 1)
+    else:
+        position = max((c.position for c in rows), default=-1) + 1
+    return Category.objects.unscoped().create(user=user, name=name, position=position)
+
+
+def rename_category(category: Category, name: str) -> Category:
+    category.name = name
+    category.save(update_fields=["name"])
+    return category
+
+
+def can_delete(user: Any, category: Category) -> str | None:
+    """None if deletable, else the reason. Never below one category; 'Other' is the
+    fallback bucket and stays."""
+    if Category.objects.for_user(user).count() <= 1:
+        return "You need at least one category."
+    if category.name == "Other":
+        return "Other is where moved expenses go, so it stays. You can rename it."
+    return None
+
+
+def usage_count(user: Any, category: Category) -> int:
+    return Transaction.objects.for_user(user).filter(category=category).count()
+
+
+def delete_category(user: Any, category: Category, move_to_other: bool) -> str | None:
+    """Delete when unused; if used, only with move_to_other (expenses go to 'Other')."""
+    reason = can_delete(user, category)
+    if reason:
+        return reason
+    used = usage_count(user, category)
+    with transaction.atomic():
+        if used:
+            if not move_to_other:
+                return "This category has expenses. Confirm to move them to Other first."
+            other, _ = Category.objects.unscoped().get_or_create(
+                user=user, name="Other", defaults={"position": 99}
+            )
+            Transaction.objects.unscoped().filter(user=user, category=category).update(
+                category=other
+            )
+        category.delete()
+    return None

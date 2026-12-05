@@ -141,3 +141,97 @@ def delete(request: HttpRequest, pk: str) -> HttpResponse:
 
 def _index_url() -> str:
     return reverse("ledger:index")
+
+
+@consent_required
+@require_http_methods(["GET", "POST"])
+def recategorise(request: HttpRequest, pk: str) -> HttpResponse:
+    """Change only the category of a spending row (used for imported rows). Plain form POST."""
+    user = request.user
+    expense = services.get_spending_row(user, pk)
+    key = _key(expense.txn_date.year, expense.txn_date.month)
+    back = f"{_index_url()}?month={key}"
+    if request.method == "POST":
+        error = services.recategorise(user, expense, request.POST.get("category"))
+        if error is None:
+            messages.success(request, "Category changed.")
+            return redirect(back)
+        messages.error(request, error)
+    categories = services.ensure_default_categories(user)
+    return render(
+        request,
+        "ledger/recategorise.html",
+        {"active": "expenses", "expense": expense, "categories": categories, "back": back},
+        status=400 if request.method == "POST" else 200,
+    )
+
+
+@consent_required
+@require_http_methods(["GET", "POST"])
+def categories(request: HttpRequest) -> HttpResponse:
+    """List, add. Rename and delete have their own pages."""
+    user = request.user
+    error = None
+    name = ""
+    if request.method == "POST":
+        name, error = services.validate_category_name(user, request.POST.get("name"))
+        if error is None:
+            services.add_category(user, name)
+            messages.success(request, "Category added.")
+            return redirect("ledger:categories")
+    context = {
+        "active": "expenses",
+        "rows": services.category_rows(user),
+        "name": name,
+        "error": error,
+    }
+    return render(request, "ledger/categories.html", context, status=400 if error else 200)
+
+
+@consent_required
+@require_http_methods(["GET", "POST"])
+def category_rename(request: HttpRequest, pk: str) -> HttpResponse:
+    user = request.user
+    category = services.get_category(user, pk)
+    error = None
+    name = category.name
+    if request.method == "POST":
+        name, error = services.validate_category_name(user, request.POST.get("name"), category)
+        if error is None:
+            services.rename_category(category, name)
+            messages.success(request, "Category renamed.")
+            return redirect("ledger:categories")
+    return render(
+        request,
+        "ledger/category_rename.html",
+        {"active": "expenses", "category": category, "name": name, "error": error},
+        status=400 if error else 200,
+    )
+
+
+@consent_required
+@require_http_methods(["GET", "POST"])
+def category_delete(request: HttpRequest, pk: str) -> HttpResponse:
+    """GET confirms. Unused: POST deletes. Used: POST needs the move confirmation box."""
+    user = request.user
+    category = services.get_category(user, pk)
+    blocked = services.can_delete(user, category)
+    used = services.usage_count(user, category)
+    error = blocked
+    if request.method == "POST" and not blocked:
+        error = services.delete_category(user, category, request.POST.get("move") == "yes")
+        if error is None:
+            messages.success(request, "Category deleted.")
+            return redirect("ledger:categories")
+    return render(
+        request,
+        "ledger/category_delete.html",
+        {
+            "active": "expenses",
+            "category": category,
+            "used": used,
+            "error": error,
+            "blocked": blocked,
+        },
+        status=400 if (error and request.method == "POST") else 200,
+    )

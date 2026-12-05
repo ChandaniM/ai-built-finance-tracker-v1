@@ -10,14 +10,14 @@
 <div class="grid grid--2">
   <section class="card" aria-labelledby="list-h">
     <div class="card__head"><h2 id="list-h">{{ month_label }}</h2><span class="num exp-total"><span class="sr">Total </span>{{ total|inr2 }}<span aria-hidden="true"> total</span></span></div>
-    <p class="muted small">Includes bank imports, marked Imported. Income is not listed here. Only manual entries can be edited or deleted.</p>
+    <p class="muted small">Includes bank imports, marked Imported. Income is not listed here. Only manual entries can be edited or deleted; for imported rows you can change the category. <a href="{% url 'ledger:categories' %}">Manage categories</a></p>
     {% if expenses %}
     <ul class="list list--rows">
       {% for e in expenses %}
       <li class="exp-row">
         <div class="exp-main"><div class="exp-note">{% if e.note %}{{ e.note }}{% else %}{{ e.category.name|default:"Expense" }}{% endif %}</div><div class="muted small">{{ e.txn_date|date:"d/m/Y" }}{% if e.category %} &middot; {{ e.category.name }}{% endif %}{% if e.source != "manual" %} &middot; <span class="exp-tag">Imported</span>{% endif %}</div></div>
         <div class="num exp-amt">{{ e.amount|inr2 }}</div>
-        {% if e.source == "manual" %}<div class="exp-actions"><a class="btn btn--secondary btn--sm" href="{% url 'ledger:edit' e.pk %}">Edit<span class="sr"> expense of {{ e.amount|inr2 }} on {{ e.txn_date|date:"d/m/Y" }}</span></a><a class="btn btn--danger-outline btn--sm" href="{% url 'ledger:delete' e.pk %}">Delete<span class="sr"> expense of {{ e.amount|inr2 }} on {{ e.txn_date|date:"d/m/Y" }}</span></a></div>{% endif %}
+        {% if e.source == "manual" %}<div class="exp-actions"><a class="btn btn--secondary btn--sm" href="{% url 'ledger:edit' e.pk %}">Edit<span class="sr"> expense of {{ e.amount|inr2 }} on {{ e.txn_date|date:"d/m/Y" }}</span></a><a class="btn btn--danger-outline btn--sm" href="{% url 'ledger:delete' e.pk %}">Delete<span class="sr"> expense of {{ e.amount|inr2 }} on {{ e.txn_date|date:"d/m/Y" }}</span></a></div>{% else %}<form class="exp-actions" method="post" action="{% url 'ledger:recategorise' e.pk %}">{% csrf_token %}<label class="sr" for="cat-{{ e.pk }}">Category for imported expense of {{ e.amount|inr2 }} on {{ e.txn_date|date:"d/m/Y" }}</label><select class="input" id="cat-{{ e.pk }}" name="category">{% for c in categories %}<option value="{{ c.pk }}"{% if c.pk == e.category_id %} selected{% endif %}>{{ c.name }}</option>{% endfor %}</select><button class="btn btn--secondary btn--sm" type="submit">Change category<span class="sr"> for expense of {{ e.amount|inr2 }} on {{ e.txn_date|date:"d/m/Y" }}</span></button></form>{% endif %}
       </li>
       {% endfor %}
     </ul>

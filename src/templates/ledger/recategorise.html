@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load inr pl %}
+{% block title %}Change category - Finance Tracker{% endblock %}
+{% block page_class %} page--narrow{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Change category</h1><p>Only the category changes. Date, amount and note stay as imported.</p></div></div>
+<div class="card">
+  <p class="muted">{{ expense.txn_date|date:"d/m/Y" }} &middot; <span class="num">{{ expense.amount|inr2 }}</span></p>
+  <form method="post" action="{% url 'ledger:recategorise' expense.pk %}" class="mt-5">
+    {% csrf_token %}
+    <label for="category">Category</label>
+    <select class="input" id="category" name="category">{% for c in categories %}<option value="{{ c.pk }}"{% if c.pk == expense.category_id %} selected{% endif %}>{{ c.name }}</option>{% endfor %}</select>
+    <div class="btn-row mt-5"><button class="btn" type="submit">Save category</button><a class="btn btn--secondary" href="{{ back }}">Cancel</a></div>
+  </form>
+</div>
+{% endblock %}

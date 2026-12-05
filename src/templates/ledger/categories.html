@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Categories - Finance Tracker{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Categories</h1><p>Rename them, add your own, or delete ones you do not use.</p></div></div>
+<div class="grid grid--2">
+  <section class="card" aria-labelledby="cat-h">
+    <h2 id="cat-h" class="mb-4">Your categories</h2>
+    <ul class="list list--rows">
+      {% for c, n in rows %}
+      <li class="exp-row">
+        <div class="exp-main"><div class="exp-note">{{ c.name }}</div><div class="muted small">{{ n }} transaction{{ n|pluralize }}</div></div>
+        <div class="exp-actions"><a class="btn btn--secondary btn--sm" href="{% url 'ledger:category_rename' c.pk %}">Rename<span class="sr"> {{ c.name }}</span></a><a class="btn btn--danger-outline btn--sm" href="{% url 'ledger:category_delete' c.pk %}">Delete<span class="sr"> {{ c.name }}</span></a></div>
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section class="card" aria-labelledby="add-cat-h">
+    <h2 id="add-cat-h" class="mb-4">Add a category</h2>
+    <form method="post" action="{% url 'ledger:categories' %}" novalidate>
+      {% csrf_token %}
+      {% if error %}<div class="alert alert--error" role="alert">{% include "_icon.html" with kind="error" %}<div>{{ error }}</div></div>{% endif %}
+      <label for="name">Name</label>
+      <input class="input" id="name" name="name" type="text" maxlength="50" value="{{ name }}"{% if error %} aria-invalid="true"{% endif %} required>
+      <div class="btn-row mt-5"><button class="btn" type="submit">Add category</button><a class="btn btn--secondary" href="{% url 'ledger:index' %}">Back to expenses</a></div>
+    </form>
+  </section>
+</div>
+{% endblock %}

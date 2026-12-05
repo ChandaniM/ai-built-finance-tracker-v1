@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Delete category - Finance Tracker{% endblock %}
+{% block page_class %} page--narrow{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Delete {{ category.name }}?</h1></div></div>
+<div class="card card--danger">
+  {% if blocked %}
+  <p>{{ blocked }}</p>
+  <div class="btn-row mt-5"><a class="btn btn--secondary" href="{% url 'ledger:categories' %}">Back to categories</a></div>
+  {% else %}
+  {% if error %}<div class="alert alert--error" role="alert">{% include "_icon.html" with kind="error" %}<div>{{ error }}</div></div>{% endif %}
+  <form method="post" action="{% url 'ledger:category_delete' category.pk %}">
+    {% csrf_token %}
+    {% if used %}
+    <p>{{ used }} transaction{{ used|pluralize }} use this category. They will be moved to Other.</p>
+    <p><input type="checkbox" id="move" name="move" value="yes"> <label for="move">Yes, move them to Other and delete this category</label></p>
+    {% else %}
+    <p>No expenses use this category. Deleting it cannot be undone.</p>
+    {% endif %}
+    <div class="btn-row mt-5"><button class="btn btn--danger" type="submit">Delete category</button><a class="btn btn--secondary" href="{% url 'ledger:categories' %}">Keep it</a></div>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}
