@@ -1,6 +1,6 @@
 # Plan: Finance Tracker
 
-Status: **v1.0 APPROVED by Owner 2026-11-30 (local-only build); v1.1 reorder approved by Owner 2026-11-30** (dashboard earnings and spending in S5 before SIP and stock import in S6; see section 2 rationale). Checkpoint C approved with defaults for all Open Questions (resolved table below). Local-only: no AWS, SES, GitHub push, server or deploy work until the Owner says "deploy" (group "Deploy" in section 3). Plan v1.3 approved by Owner 2026-12-01 (T-116 Sprint 4 seam, Track A/B ownership, T-117 S8 polish; T-039 criteria updated). Status as of 2026-12-04 (calculated by `docs/.pm/totals.py`, tasks Verified / total): 66 of 73 MVP-local tasks Verified (90.4%). S0 10/10, S1 8/8, S2 7/7, S3 8/8, S4 8/8, S5 6/6, S6 10/11, S7 5/5, S8 4/10. Not Verified: T-044, T-117, T-060, T-061, T-062, T-066, T-067. Status notes for changed cells are in "Status notes" at the end of section 3. Live status is in `docs/reports/2026-12-04-manager.md`.
+Status: **v1.0 APPROVED by Owner 2026-11-30 (local-only build); v1.1 reorder approved by Owner 2026-11-30** (dashboard earnings and spending in S5 before SIP and stock import in S6; see section 2 rationale). Checkpoint C approved with defaults for all Open Questions (resolved table below). Local-only: no AWS, SES, GitHub push, server or deploy work until the Owner says "deploy" (group "Deploy" in section 3). Plan v1.3 approved by Owner 2026-12-01 (T-116 Sprint 4 seam, Track A/B ownership, T-117 S8 polish; T-039 criteria updated). Plan v1.4: Sprint 9 (post-RC fixes) added 2026-12-05 and approved by Owner the same day ("Yes, fix top 3", docs/decisions.md): T-118 added; T-101 and T-104 moved from Deferred. MVP-local is now 76 tasks, 400 h. Count as of 2026-12-05 (status cells, calculated by a scratch run of `docs/.pm/totals.py` with S9 included; see section 2): 72 of 76 MVP-local tasks Verified (94.7%). S0 10/10, S1 8/8, S2 7/7, S3 8/8, S4 8/8, S5 6/6, S6 11/11, S7 5/5, S8 9/10, S9 0/3. Not Verified (4): T-066 (Not started) and T-118, T-101, T-104 (Not started, S9). **CONFLICT, not resolved here:** the status cells for T-060, T-061, T-062 and T-117 read Verified, but the status notes record T-060 failed a second time and T-117 In progress, and the 2026-12-04 count was 66 of 73. Only the tester can set Verified; the CEO must have the tester reconcile these cells before any progress figure is quoted. Status notes for changed cells are in "Status notes" at the end of section 3. Live status is in `docs/reports/2026-12-04-manager.md`.
 
 Sources: `docs/01-requirements.md` (MVP scope, FR-1 to FR-26, US-1 to US-5, Resolved Questions), `docs/02-architecture.md` (sections 3, 8, 9, 11). Design inputs (`docs/03-design/`): prototype approved 2026-11-30; tasks marked Design-dependent are unblocked, provisional until the tester fix-round re-check is in `docs/qa/`. Hours are focused developer hours, one developer per task, max 14 h per task (about 2 days).
 
@@ -20,10 +20,11 @@ Status words follow CLAUDE.md: `Not started`, `In progress`, `Blocked`, `Done (s
 | E7 | Dashboard: earnings, spending, net savings, month picker, empty state (S5); investments, P/L, holdings table (S6, after SIP and stock import) | FR-12 to FR-17, FR-25 | US-4 | S5 (earnings, spending), S6 (investments) | T-047 to T-054, T-111 to T-114 |
 | E8 | Privacy: delete a slip, delete all data, delete account, audit and admin logging, log hygiene | FR-18, FR-21, FR-22, FR-26, NFR Privacy | US-5 | S3 (T-031), S7 | T-031, T-055 to T-059 |
 | E9 | Hardening and release (local): security tests, accessibility, E2E, performance, runbook, local release candidate | All MVP; NFR Security, Accessibility, Performance | US-1 to US-5 | S8 | T-060 to T-063, T-066, T-067, T-117 |
-| E10 | Should and Could, post-MVP (deferred, not in MVP totals) | FR-11, FR-13 (breakdown), FR-19; RQ-8 (PDF) | US-2 (dedupe, Should) | Deferred | T-101 to T-107 |
+| E10 | Should and Could, post-MVP (deferred, not in MVP totals) | FR-13 (breakdown), FR-19; RQ-8 (PDF) | none (dedupe and editable categories moved to E11) | Deferred | T-102, T-103, T-105 to T-107 |
+| E11 | Post-RC fixes (Owner 2026-12-05): edit my details; duplicate upload detection; editable categories and re-categorising imported expenses | FR-1 to FR-4 (edit); FR-11 (Should); editable categories (Should list, requirements s.2) | US-1 (edit details); US-2 (same file twice) | S9 | T-118, T-101, T-104 |
 | DEP | Deploy group: AWS staging and production, SES, server backups, CD, GitHub push and CI run, production deploy. Only on Owner's "deploy" | Arch s.8; AQ-1, AQ-6; NFR Hosting | none | Deploy (not scheduled, not in MVP-local totals) | T-007, T-008, T-064, T-065, T-068, T-069, T-070 |
 
-Epics E0 to E9 cover all Must items. The Should items (FR-11, FR-13 breakdown, FR-19) and the PDF statement parser are in E10 and deferred (see Open Questions 4 and 5).
+Epics E0 to E9 cover all Must items. The Should items FR-11 (duplicate upload) and editable categories moved into E11 and Sprint 9 (Owner 2026-12-05). FR-13 breakdown, FR-19 and the PDF statement parser stay in E10, deferred (see Open Questions 4 and 5).
 
 ## 2. Sprints and totals
 
@@ -40,13 +41,16 @@ Default sprint length is one week (CLAUDE.md). The estimates per sprint are larg
 | S6 | SIP and stock import, then investments on the dashboard | SIP and stock files imported; invested, current value, P/L (+1,500 / +15.00%; -1,000 / -10.00% in tests) and holdings table on the dashboard | 11 | 5 | 53 | 38 to 80 | 1.8 |
 | S7 | Privacy controls | Delete one slip; delete all data; delete account; admin access logged | 5 | 2 | 26 | 18 to 39 | 0.9 |
 | S8 | Hardening, polish and local release candidate | Security, a11y and E2E suites green locally; S2 polish; local RC; runbook; production deploy waits for Owner "deploy" | 10 | 2 | 56 | 41 to 81 | 1.9 |
-| **MVP-local total** | | | **73** | **25** | **372** | **263 to 544** | **12.4** |
-| Deferred (E10) | Should/Could/post-MVP, not scheduled | | 7 | 4 | 78 | 59 to 104 | not in MVP |
+| S9 (post-RC fixes) | Owner's top 3 fixes after the release candidate: edit my details, duplicate upload detection, editable categories with re-categorising imports | Edit details works with the 18+ rule and an audit event; a re-upload does not double totals; a category change on an imported expense moves the dashboard totals | 3 | 2 | 28 | 20 to 38 | 0.9 |
+| **MVP-local total** | | | **76** | **27** | **400** | **283 to 582** | **13.3** |
+| Deferred (E10) | Should/Could/post-MVP, not scheduled | | 5 | 3 | 62 | 47 to 82 | not in MVP |
 | Deploy group | Only on Owner "deploy"; AWS, SES, GitHub push, server, production | | 7 | 0 | 37 | 26 to 58 | not in MVP-local |
 
-Tasks per sprint (MVP-local): S0 = 10, S1 = 8, S2 = 7, S3 = 8 (includes T-115), S4 = 8 (includes T-116), S5 = 6, S6 = 11, S7 = 5, S8 = 10 (includes T-117). MVP-local total = 73 tasks, sum of estimates = 372 h. Hours by role (MVP-local): developer 346 h, devops 12 h, tester 14 h (sums to 372 h). T-115 (2 h), T-116 (1 h) and T-117 (3 h) are included; the approved +3 h for the minimal upload page (T-033, plan v1.2 Owner question 3) is NOT in these totals, as decided at approval. Totals recalculated by `docs/.pm/totals.py` on 2026-11-30 (re-run after any change to section 3). The earlier 359 h and 348 h figures were from before the T-108 to T-110 additions and the reorder; they are superseded.
+Tasks per sprint (MVP-local): S0 = 10, S1 = 8, S2 = 7, S3 = 8 (includes T-115), S4 = 8 (includes T-116), S5 = 6, S6 = 11, S7 = 5, S8 = 10 (includes T-117), S9 = 3 (T-118, T-101, T-104; added 2026-12-05). MVP-local total = 76 tasks, sum of estimates = 400 h (S0 to S8: 73 tasks, 372 h; S9: 3 tasks, 28 h). Hours by role (MVP-local): developer 374 h, devops 12 h, tester 14 h (sums to 400 h). S9 estimates are PM estimates: T-104 rises from 6 h (4 to 8) to 10 h (6 to 12) for the extended scope; T-101 stays 10 h; T-118 is 8 h (6 to 12). Deferred drops from 78 h (7 tasks) to 62 h (5 tasks). Note on the script: `docs/.pm/totals.py` counts sprints S0 to S8 only (`range(9)`), so a plain run shows 73 tasks and 372 h. The 2026-12-05 figures were produced by a scratch copy in the scratchpad with `range(10)`; the project script was NOT edited (plan-only edit scope). Owner or CEO should approve the one-line fix to `range(10)`. T-115 (2 h), T-116 (1 h) and T-117 (3 h) are included; the approved +3 h for the minimal upload page (T-033, plan v1.2 Owner question 3) is NOT in these totals, as decided at approval. Totals recalculated by `docs/.pm/totals.py` on 2026-11-30 (re-run after any change to section 3). The earlier 359 h and 348 h figures were from before the T-108 to T-110 additions and the reorder; they are superseded.
 
 Progress 2026-12-04 (calculated by `docs/.pm/totals.py`): 66 of 73 MVP-local tasks Verified = 90.4%. Per sprint: S0 10/10 (100%), S1 8/8, S2 7/7, S3 8/8, S4 8/8, S5 6/6, S6 10/11 (90.9%), S7 5/5, S8 4/10 (40.0%). Deploy group and deferred tasks are not counted. Not Verified (7): T-044 Done (self-reported), T-117 In progress, T-060, T-061, T-062, T-066, T-067 Not started. History: 33 of 73 on 2026-12-01 (Sprints 0 to 3 only). The 2026-12-01 figure was 45.2%. Earlier 29 of 71 figure was a script miscount: four status cells carried annotations; the script now rejects non-standard status words, and the three annotated S4 and S5 cells were normalised on 2026-12-04.
+
+Progress 2026-12-05 (status cells, S9 included, scratch run of the script): 72 of 76 MVP-local tasks Verified = 94.7%. Per sprint: S0 10/10, S1 8/8, S2 7/7, S3 8/8, S4 8/8, S5 6/6, S6 11/11, S7 5/5, S8 9/10 (90.0%), S9 0/3 (0%). Not Verified (4): T-066 (Not started); S9 T-118, T-101, T-104 (Not started). Conflict: T-060, T-061, T-062 and T-117 read Verified in the cells but not in the status notes; if the tester resets those four, the count is 68 of 76 = 89.5%. Not changed here.
 
 ### Reorder rationale (Owner, 2026-11-30; logged in docs/decisions.md)
 
@@ -189,14 +193,22 @@ Columns: Est = focused hours (low to high). Design-dep: yes if the UI needs the 
 
 Moved to Deploy group (section below): T-064 (backups on server), T-065 (production environment), T-068 (production deploy).
 
+### S9 (post-RC fixes)
+
+Source: Owner approval 2026-12-05 ("Yes, fix top 3", `docs/decisions.md`). Three developers run in parallel, each on disjoint files: Dev P (T-118), Dev Q (T-101), Dev R (T-104). The CEO lists each developer's paths before kick-off; this plan does not assign file paths. Each task is one developer, one to two days. Acceptance criteria cite the BA's Given/When/Then in `docs/01-requirements.md` where one exists; the extra criteria are PM proposals and are listed as such.
+
+| ID | Title | Epic | Est h (range) | Depends on | Acceptance criteria (ref) | Design-dep | Role | Status |
+|---|---|---|---|---|---|---|---|---|
+| T-118 | Edit my details: name, age, monthly salary, annual CTC, replace salary slip. Same validation as onboarding; the form saves all or nothing | E11 | 8 (6-12) | T-022, T-023, T-025, T-026, T-031, T-055 | FR-1 (edit name, age, salary, CTC, slip). FR-2 and US-1: Given I enter age 17, When I save, Then I see "You must be 18 or older", the stored age and the other fields do not change; age 18 to 100 still accepted. FR-3: Given salary or CTC is 0, negative or not a number, When I save, Then the field shows an error and nothing is saved; CTC under 12 x salary warns, not blocks. FR-4: Given I replace the slip with a .exe or 25 MB file, When I save, Then it is rejected with the reason and the old slip is kept. Given a valid PDF, JPG or PNG, When I save, Then the old file is deleted from storage and the new one is stored outside the public path. PM proposal: Given any saved change, Then an audit event is recorded (time, user, which fields changed; no amounts, no file content); Given any change, Then no amount, salary, CTC or file content reaches a log (T-031 test); Given user A, Then user A cannot edit user B's details (IDOR test) | yes | developer (Dev P) | Not started |
+| T-101 | Duplicate upload detection: same file or same transactions detected in the preview and not counted twice | E11 | 10 (8-14) | T-034, T-039 | FR-11 (Should, now in S9): duplicate upload of same file or same transactions is detected and not double counted. US-2: Given I upload the same file twice, When I confirm, Then totals do not double. PM proposal: detection rule (file hash; date, amount, description and masked account for rows) and the default for flagged rows are Open Questions 16 | no | developer (Dev Q) | Not started |
+| T-104 | Editable categories: add, rename and delete categories; re-categorise manual and imported expenses (extended 2026-12-05 from the Deferred row) | E11 | 10 (6-12) | T-028, T-030, T-039 | Should (requirements s.2: spending by category with editable categories). PM proposal: Given I rename or add a category, When I save, Then the list and every expense show it. Given an imported expense (T-039), When I change its category, Then the category totals and the dashboard (T-047, T-049) update and the change is recorded. Given a category in use, When I delete it, Then its expenses move to "Other" (default, Open Questions 17). Estimate raised from 6 h (4 to 8) for the extended scope | yes | developer (Dev R) | Not started |
+
 ### Deferred (E10, not scheduled, not in MVP totals)
 
 | ID | Title | Epic | Est h (range) | Depends on | Acceptance criteria (ref) | Design-dep | Role | Status |
 |---|---|---|---|---|---|---|---|---|
-| T-101 | Duplicate upload detection | E10 | 10 (8-14) | T-034 | FR-11 (Should); US-2 (same file twice) | no | developer | Not started |
 | T-102 | Traceability click-through from each dashboard figure to source records | E10 | 10 (8-14) | T-047 | FR-19 (Should) | yes | developer | Not started |
 | T-103 | Spending category breakdown (could move to S6 if Owner agrees) | E10 | 8 (6-10) | T-047, T-028 | FR-13 breakdown (Should) | yes | developer | Not started |
-| T-104 | Editable categories | E10 | 6 (4-8) | T-028 | Should scope (editable categories) | yes | developer | Not started |
 | T-105 | PDF bank statement parsing; epic-sized, split into tasks when scheduled | E10 | 32 (24-40) | T-039 | FR-7 (PDF, post-MVP); R-2 | no | developer | Not started |
 | T-106 | Export own data to CSV | E10 | 4 (3-6) | T-047 | Could; arch s.11 E8 mention, no FR | no | developer | Not started |
 | T-107 | Trend charts with Chart.js | E10 | 8 (6-12) | T-047 | Could (charts) | yes | developer | Not started |
@@ -243,13 +255,13 @@ Status cells hold only the fixed words. The notes that were in the cells before 
 
 | Item | Covered by | Status in plan |
 |---|---|---|
-| FR-1, FR-2, FR-3 | T-021, T-022, T-023 | Scheduled S2 |
-| FR-4, FR-24 | T-025, T-032, T-026 | Scheduled S2, S3 |
+| FR-1, FR-2, FR-3 | T-021, T-022, T-023; edit after onboarding: T-118 | Scheduled S2; edit in S9 |
+| FR-4, FR-24 | T-025, T-032, T-026; replace slip: T-118 | Scheduled S2, S3; replace in S9 |
 | FR-5 | T-027 | Scheduled S2 |
 | FR-6 | T-028, T-029, T-030 | Scheduled S3 |
 | FR-7, FR-10 | T-033, T-035, T-036, T-039 | Scheduled S3 to S4 |
 | FR-8, FR-9 | T-042, T-043, T-044 | Scheduled S6 |
-| FR-11 (Should) | T-101 | Deferred (OQ 5) |
+| FR-11 (Should) | T-101 | Scheduled S9 (Owner 2026-12-05; was OQ 5) |
 | FR-12, FR-16 | T-047, T-050 | Scheduled S5 |
 | FR-13 total (Must) | T-049 | Scheduled S5 |
 | FR-13 breakdown (Should) | T-103 | Deferred (OQ 4) |
@@ -263,8 +275,9 @@ Status cells hold only the fixed words. The notes that were in the cells before 
 | FR-22 | T-034, T-040, T-056, T-057 | Scheduled S3, S4, S7 |
 | FR-23 | T-024 | Scheduled S2 |
 | FR-26 | T-055, T-059 | Scheduled S7 |
-| US-1 | T-019 to T-026, T-062 | Covered |
-| US-2 | T-032 to T-038, T-044, T-052; dedupe Should via T-101 | Covered; dedupe deferred |
+| US-1 | T-019 to T-026, T-062; edit details: T-118 | Covered; edit in S9 |
+| US-2 | T-032 to T-038, T-044, T-052; dedupe via T-101 | Covered; dedupe in S9 (T-101) |
+| Should: editable categories | T-104 | Scheduled S9 (Owner 2026-12-05) |
 | US-3 | T-029, T-030 | Covered |
 | US-4 | T-045, T-047, T-050, T-051, T-052, T-054, T-111 to T-114 | Covered |
 | US-5 | T-057, T-058 | Covered |
@@ -297,7 +310,9 @@ Sprint 0 local total: 10 tasks (see section 2 for hours). Later tasks with no de
 
 **In MVP (Must):** FR-1 to FR-10, FR-12 to FR-18, FR-20 to FR-26 as listed in section 4; US-1 to US-5; INR only; web; CSV/XLSX for bank, SIP and stock; PDF only for the salary slip (stored, not parsed).
 
-**Out of MVP:** FR-11 dedupe, FR-13 breakdown, FR-19 traceability, editable categories, PDF statement parsing, CSV export, charts, dark mode, live prices, bank linking, 2FA, native apps, multi-user (all in section 3 Deferred or outside this plan).
+**In MVP (Should, added by Owner 2026-12-05, Sprint 9):** FR-11 duplicate upload detection (T-101); editable categories with re-categorising imported expenses (T-104); edit my details and replace the salary slip (T-118).
+
+**Out of MVP:** FR-13 breakdown, FR-19 traceability, PDF statement parsing, CSV export, charts, dark mode, live prices, bank linking, 2FA, native apps, multi-user (all in section 3 Deferred or outside this plan).
 
 ## 7. Definition of Done
 
@@ -310,10 +325,10 @@ Sprint 0 local total: 10 tasks (see section 2 for hours). Later tasks with no de
 
 ## 8. Capacity note
 
-- MVP-local build estimate: 372 h (sum of point estimates, 73 tasks, `docs/.pm/totals.py` 2026-12-04). Range from the sums of low and high estimates: 263 h to 544 h. Deploy group (37 h, 26 to 58 h) is excluded.
-- Tester verification is not in the task estimates. Assumed at 25% of build hours (assumption AP-3): about 93 h.
-- At 30 productive hours per week (one developer, AP-1): point estimate 465 h incl. verification = about 15.5 weeks (build only 12.4 weeks). Progress on 2026-12-04: 323 of 372 build hours Verified (86.8%); 49 h remain (T-044, T-117, T-060, T-061, T-062, T-066, T-067).
-- Realistic range: about 9 weeks (low estimates, 35 h/week, 20% verification) to about 35 weeks (high estimates, 20 h/week, 30% verification). Calendar dates are not set (OQ 1).
+- MVP-local build estimate: 400 h (sum of point estimates, 76 tasks, incl. Sprint 9 at 28 h; 2026-12-05). Previously 372 h (73 tasks, 2026-12-04). Range from the sums of low and high estimates: 283 h to 582 h. Deploy group (37 h, 26 to 58 h) is excluded.
+- Tester verification is not in the task estimates. Assumed at 25% of build hours (assumption AP-3): about 100 h.
+- At 30 productive hours per week (one developer, AP-1): point estimate 500 h incl. verification = about 16.7 weeks (build only 13.3 weeks). Progress on 2026-12-05 (status cells): 368 of 400 build hours on Verified tasks (92.0%); 32 h remain (T-066 4 h, Sprint 9 28 h). The 2026-12-04 figure was 323 of 372 h (86.8%). Cell conflict for T-060, T-061, T-062, T-117 is in section 2.
+- Realistic range: about 10 weeks (low estimates, 35 h/week, 20% verification) to about 38 weeks (high estimates, 20 h/week, 30% verification). Calendar dates are not set (OQ 1).
 - The range is wide because the parsers (T-033, T-042, T-043) and the dashboard UI (T-050) are the least certain tasks, and the real statement formats are unknown (R-1, RQ-9). Re-estimate after Sprint 3.
 
 ## 9. Risks
@@ -332,6 +347,8 @@ Sprint 0 local total: 10 tasks (see section 2 for hours). Later tasks with no de
 | RP-10 | Users expect PDF statements and category breakdown (persona Rahul) | Scope pressure after first release | Deferred items T-103, T-105 with Owner decision (OQ 4, OQ 5) |
 | RP-11 | Reorder adds scope to S6: holdings table T-114 (not in the old plan) makes S6 11 tasks, 53 h, about 1.8 weeks | S6 slips past one week; investments demo later than SIP import | Owner decides whether investments become a separate sprint (OQ 15); T-114 estimate is a PM estimate (4 to 9 h) |
 | RP-12 | Investment purchases (SIP debits) are not tagged by the bank import, so FR-16 exclusion from spending has no mechanism yet | Net savings wrong if SIP debits count as spending | Owner decides (OQ 14); if yes, the tag is added to T-039 before S5 |
+| RP-13 | Sprint 9 has three parallel developers on shared areas (profile, imports, ledger, categories) and T-104 depends on T-039 | Merge conflicts or broken tests across tracks; re-categorising may change dashboard totals (T-047, T-049) | CEO lists disjoint paths per developer before kick-off; each commits only its paths; tester re-runs dashboard maths (T-054, T-113) after T-104 |
+| RP-14 | Sprint 9 estimates are PM estimates (T-104 raised 6 to 10 h) and the Owner's "fix top 3" scope may grow | S9 slips past one week | Owner decides on scope (OQ 16 to 18); re-estimate at the end of S9 |
 
 ## 10. Assumptions
 
@@ -365,6 +382,9 @@ Status: **RESOLVED by Owner 2026-11-30 ("go", all defaults).** Answers are in th
 13. If the prototype changes, do you accept the re-estimate of the design-dependent tasks? Default: yes, reported at the next checkpoint.
 14. (Reorder 2026-11-30) Investment purchases such as SIP debits are excluded from spending (FR-16). How are they identified? Default: the user tags the row as "investment purchase" in the preview, the same way transfers are tagged (OQ 6); untagged debits count as spending. T-039 does not yet include this tag, so it would be added.
 15. (Reorder 2026-11-30) Investments (SIP and stock import, then investment dashboard) sit in one sprint S6 (11 tasks, 53 h). Do you want investments as a separate sprint? Default: no, keep S6. A separate sprint would renumber privacy to S8 and hardening to S9, and the "Sprint 8" references in decisions.md would need updating.
+16. (Sprint 9, 2026-12-05) Duplicate upload (T-101): what counts as a duplicate, and what happens to flagged rows? Default: same file hash is a duplicate file; a row with the same date, amount, description and masked account is a duplicate row; flagged rows are shown in the preview and skipped by default, and the user can include them.
+17. (Sprint 9, 2026-12-05) Deleting a category (T-104) when expenses use it? Default: its expenses move to "Other", and "Other" cannot be deleted.
+18. (Sprint 9, 2026-12-05) When the salary or CTC is edited (T-118), does the new value apply to all months, or only from the edit date? Default: the new value applies to all months (take-home counted from the onboarding month, A-3), which changes past dashboard figures. Tell me if past months must keep their old values.
 
 ### Resolved answers (Owner, 2026-11-30)
 
@@ -397,4 +417,7 @@ Status: **RESOLVED by Owner 2026-11-30 ("go", all defaults).** Answers are in th
 - No legal research. DPDP applicability is unverified (carried from requirements; R-6).
 - Tester has not reviewed the v1.0 plan edits. Added 2026-11-30: T-108 to T-110 (Sprint 8, from Sprint 1 review findings S1-1, S1-2 and CSP).
 - Reorder v1.1 (2026-11-30): new tasks T-111 to T-114 and the split rows are PM estimates, not checked with the developer or tester. The holdings table (T-114) comes from the Owner's reorder wording, not from a BA user story; BA to confirm the story link. Open Questions 14 and 15 are unanswered; defaults apply until the Owner answers. The sprint-level developer and tester hours in section 2 were recalculated by `docs/.pm/totals.py`, which was fixed to match role text such as "developer (DevOps paused)".
+- Sprint 9 (2026-12-05): T-118 (8 h), T-101 (10 h) and T-104 (10 h) are PM estimates, not checked with the developers or the tester. T-101 and T-104 acceptance criteria beyond FR-11, US-2 and the Should line are PM proposals pending OQ 16 and 17; T-118 salary-edit rule pending OQ 18. The developer owners (Dev P, Dev Q, Dev R) are labels for the parallel tracks; no file paths are assigned in this plan.
+- Status conflict (2026-12-05): status cells for T-060, T-061, T-062 and T-117 read Verified; the status notes and the 2026-12-04 count say otherwise (T-060 failed a second time; T-117 In progress). Not changed here. The tester must reconcile.
+- `docs/.pm/totals.py` still counts S0 to S8 only. The 2026-12-05 figures come from a scratch copy with `range(10)`. The project script is not edited (plan-only edit scope).
 - Sprint 3 caveats (tester reports, 2026-12-01; the status cells above show the plain word): T-034 is Verified for the batch-level scope only (confirm flips status and deletes the file; no ledger rows yet). Ledger-level all-or-nothing must be re-proven with a failure on the Nth ledger insert in T-039/T-040. T-010 role in the table is tester, but developer B regenerated the XLSX fixtures (commit bbf38d8); the tester re-verified (round 2). Open Low A-6 (T-029 migration 0003 not ruff-formatted) is not fixed. Actual hours were not recorded by any Sprint 3 developer report.
