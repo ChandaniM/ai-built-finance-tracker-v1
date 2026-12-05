@@ -29,7 +29,10 @@ pytestmark = pytest.mark.django_db
 
 def _variants(route: str, a_objects: dict) -> list[str]:
     """Concrete URLs for `route` pointing at A's objects (one per batch for batch routes)."""
-    base = {**NEUTRAL_PARAMS, **{k: a_objects[k] for k in ("pk", "doc_id", "user_id")}}
+    base = {
+        **NEUTRAL_PARAMS,
+        **{k: a_objects[k] for k in ("pk", "doc_id", "user_id", "match_id")},
+    }
     if "batch_id" in params_of(route):
         return [fill(route, {**base, "batch_id": b}) for b in a_objects["batch_ids"]]
     return [fill(route, base)]

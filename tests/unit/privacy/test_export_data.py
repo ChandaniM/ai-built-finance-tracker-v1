@@ -51,12 +51,13 @@ def test_zip_contents_match_the_database():
     _, files = do_export(user)
     assert set(files) == {
         "profile.csv",
+        "salary_matches.csv",  # T-119
         "transactions.csv",
         "holdings.csv",
         "categories.csv",
         "import_batches.csv",
     }
-    assert files["profile.csv"][1] == ["Seed User", "30", "85000.00", "1320000.00"]
+    assert files["profile.csv"][1] == ["Seed User", "30", "85000.00", "1320000.00", ""]
     tx = files["transactions.csv"]
     assert tx[0] == ["date", "type", "direction", "amount", "category", "note", "source"]
     assert len(tx) - 1 == Transaction.objects.for_user(user).count() == 3

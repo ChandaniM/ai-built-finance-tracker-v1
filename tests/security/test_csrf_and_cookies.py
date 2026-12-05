@@ -22,6 +22,7 @@ def _urls(a_objects) -> list[str]:
         **NEUTRAL_PARAMS,
         "pk": a_objects["pk"],
         "doc_id": a_objects["doc_id"],
+        "match_id": a_objects["match_id"],
         "user_id": a_objects["user_id"],
         "batch_id": a_objects["batch_ids"][0],
     }

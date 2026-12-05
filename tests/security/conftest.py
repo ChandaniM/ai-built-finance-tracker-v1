@@ -55,7 +55,16 @@ def signed_in(user, **kwargs) -> Client:
 @pytest.fixture
 def a_objects(user_a):
     """Ids of every user-owned object A has, keyed by the URL parameter names in the URLconf."""
+    from apps.salary.models import SalaryMatch
+
+    match = SalaryMatch.objects.for_user(user_a).first() or SalaryMatch.objects.create(
+        user=user_a,
+        transaction=Transaction.objects.for_user(user_a).first(),
+        status="differs",
+        difference=Decimal("-100"),
+    )  # T-119
     return {
+        "match_id": str(match.pk),
         "pk": str(Transaction.objects.for_user(user_a).first().pk),
         "doc_id": str(Document.objects.for_user(user_a).first().pk),
         "user_id": str(user_a.pk),

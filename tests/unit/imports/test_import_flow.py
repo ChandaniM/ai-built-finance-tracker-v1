@@ -168,7 +168,12 @@ def test_confirm_writes_only_the_batch_and_its_own_ledger_rows():
         confirm_batch(user, batch.id)
     verbs = ("INSERT", "UPDATE", "DELETE")
     writes = [q["sql"] for q in ctx.captured_queries if q["sql"].lstrip()[:6] in verbs]
-    allowed = ("imports_importbatch", "ledger_transaction", "ledger_category")
+    allowed = (
+        "imports_importbatch",
+        "ledger_transaction",
+        "ledger_category",
+        "salary_salarymatch",  # T-119: the salary check runs inside the commit
+    )
     assert writes and all(any(t in w for t in allowed) for w in writes), writes
     assert any("ledger_transaction" in w for w in writes)
     txns = Transaction.objects.for_user(user)
