@@ -18,8 +18,9 @@ from apps.core.scoped import get_for_user_or_404
 from apps.documents.models import Document
 from apps.profiles.models import get_profile
 
-from . import slips
+from . import audit, export, slips
 from .deletion import DeletionError, delete_account
+from .models import AuditEvent
 
 log = logging.getLogger(__name__)
 CONFIRM_WORD = "DELETE"
@@ -35,6 +36,18 @@ def account(request: HttpRequest) -> HttpResponse:
         "slips": slips.list_slips(request.user),
     }
     return render(request, "privacy/account.html", context)
+
+
+@consent_required
+@require_POST
+def export_data(request: HttpRequest) -> HttpResponse:
+    """Download my data as a ZIP of CSVs. POST (CSRF-protected) because it writes an audit row."""
+    payload = export.build_zip(request.user)
+    audit.record(AuditEvent.EXPORT, user=request.user, request=request)  # no amounts
+    response = HttpResponse(payload, content_type="application/zip")
+    response["Content-Disposition"] = 'attachment; filename="finance-tracker-export.zip"'
+    response["Cache-Control"] = "private, no-store"
+    return response
 
 
 @consent_required

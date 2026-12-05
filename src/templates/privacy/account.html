@@ -28,6 +28,11 @@
       <dt>Privacy</dt><dd><a class="lnk" href="{% url 'profiles:consent' %}">Read the privacy notice</a></dd>
     </dl>
   </section>
+  <section class="card" aria-labelledby="ex-h">
+    <div class="card__head"><h2 id="ex-h">Export my data</h2></div>
+    <p>Download a ZIP of CSV files: your details, expenses and transactions, holdings, categories and import history. Salary slip contents are not included.</p>
+    <form method="post" action="{% url 'privacy:export' %}">{% csrf_token %}<button class="btn btn--secondary" type="submit">Export my data</button></form>
+  </section>
   {% include "privacy/_delete_all.html" %}
 </div>
 {% endblock %}

@@ -79,9 +79,26 @@ def test_xlsx_formula_cells_are_not_evaluated(user_b):
         assert "2" not in [r.get("description") for r in batch.rows]
 
 
-def test_no_export_route_exists_without_formula_escaping():
-    """Guard: arch s.6 requires escaping of leading = + - @ on any CSV export. There is no
-    export in the MVP build (privacy export is not built). When one appears, this fails and the
-    developer must add escaping tests here before removing the guard."""
-    exports = [r for r in all_routes() if "export" in r or "download.csv" in r]
-    assert exports == [], f"export route(s) {exports} need formula-escaping tests in this module"
+COVERED_EXPORTS = {"account/export/"}  # T-106; escaping tested below and in test_export_data.py
+
+
+def test_every_export_route_is_known_and_has_escaping_tests():
+    """Guard: arch s.6 requires escaping of leading = + - @ on any CSV export. A new export
+    route fails here until it is added to COVERED_EXPORTS with escaping tests."""
+    exports = {r for r in all_routes() if "export" in r or "download.csv" in r}
+    assert exports == COVERED_EXPORTS, f"export route(s) {exports - COVERED_EXPORTS} are untested"
+
+
+def test_export_zip_escapes_formulas_from_imported_rows(user_b):
+    upload_and_confirm(user_b, csv_with(PAYLOADS))
+    resp = signed_in(user_b).post(reverse("privacy:export"))
+    assert resp.status_code == 200
+    import zipfile
+
+    text = zipfile.ZipFile(io.BytesIO(resp.content)).read("transactions.csv").decode()
+    import csv as csvmod
+
+    notes = [r[5] for r in csvmod.reader(io.StringIO(text))][1:]
+    imported = [n for n in notes if n]
+    assert imported and not any(n.startswith(("=", "+", "-", "@")) for n in imported)
+    assert "'=1+1" in imported
