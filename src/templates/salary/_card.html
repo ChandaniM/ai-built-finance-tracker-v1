@@ -1,0 +1,26 @@
+{% load pl %}
+<section class="card" aria-labelledby="sal-h" id="salary-card">
+  <h2 id="sal-h" class="micro">Salary &middot; {{ month_label }}</h2>
+  {% if salary.state == "verified" %}
+  <p class="kpi__v">Salary credited {{ salary.amount|inr2 }}: <span class="pill pill--gain"><span aria-hidden="true">&#10003;</span> verified</span></p>
+  <p class="kpi__sub">Matches your take-home and the credit from {{ salary.employer }}.</p>
+  {% elif salary.state == "accepted" %}
+  <p class="kpi__v">Salary credited {{ salary.amount|inr2 }}: <span class="pill pill--info">accepted by you</span></p>
+  <p class="kpi__sub">It differs from your take-home by {{ salary.difference|inr2 }}; you accepted it.</p>
+  {% elif salary.state == "differs" %}
+  <p class="kpi__v">Salary credited {{ salary.amount|inr2 }}: <span class="pill pill--warn">differs by {{ salary.difference|inr2 }}</span></p>
+  <p class="kpi__sub">Possible salary from {{ salary.employer }}, {{ salary.difference|inr2 }} {% if salary.higher %}more{% else %}less{% endif %} than your take-home. Is this your salary?</p>
+  <form method="post" class="btn-row">
+    {% csrf_token %}
+    <input type="hidden" name="back" value="dashboard"><input type="hidden" name="month" value="{{ month_key }}">
+    <button class="btn btn--sm" type="submit" formaction="{% url 'salary:accept' salary.match.id %}">Accept<span class="sr"> this salary credit</span></button>
+    <button class="btn btn--secondary btn--sm" type="submit" formaction="{% url 'salary:reject' salary.match.id %}">Reject<span class="sr"> this salary credit</span></button>
+  </form>
+  {% elif salary.state == "none" %}
+  <p>No salary credit found from {{ salary.employer }} this month.</p>
+  {% else %}
+  <p class="muted">Add your employer name to check your salary credit against your bank statement.</p>
+  <div class="btn-row"><a class="btn btn--secondary btn--sm" href="{% url 'profiles:edit' %}">Add employer name</a></div>
+  {% endif %}
+  <p class="small"><a class="lnk" href="{% url 'salary:index' %}">Review all salary credits</a></p>
+</section>

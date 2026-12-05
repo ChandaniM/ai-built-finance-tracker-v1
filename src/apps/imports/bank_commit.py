@@ -98,6 +98,9 @@ def on_commit(batch: ImportBatch) -> dict[str, int] | None:
     new = new_rows(batch.user_id, txns)
     for start in range(0, len(new), CHUNK):
         _insert(new[start : start + CHUNK])
+    from apps.salary.services import sync_matches  # T-119: check salary credits
+
+    sync_matches(batch.user)
     return {"created": len(new), "duplicates": len(txns) - len(new)}
 
 

@@ -16,6 +16,7 @@ from django.utils import timezone
 from apps.core.guards import consent_required
 from apps.ledger.models import Category
 from apps.profiles.models import Profile, get_profile
+from apps.salary import services as salary_services
 
 from . import charts, services
 from .templatetags.pl import format_inr2
@@ -69,6 +70,7 @@ def render_dashboard(request: HttpRequest, profile: Profile) -> HttpResponse:
         context["state"] = "empty"  # FR-17: no figures at all, guidance only
         return render(request, "dashboard/index.html", context)
 
+    context["salary"] = salary_services.card_for_month(user, profile, year, month)  # T-119
     totals = services.totals_for_month(user, year, month)
     py, pm = services.shift_month(year, month, -1)
     ny, nm = services.shift_month(year, month, 1)

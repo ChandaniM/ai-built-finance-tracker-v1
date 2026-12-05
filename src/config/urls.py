@@ -11,6 +11,7 @@ urlpatterns: list[URLPattern | URLResolver] = [
     path("", include("apps.ledger.urls")),  # Track A (T-115 seam); before core
     path("", include("apps.imports.urls")),  # Track B (T-115 seam); before core
     path("", include("apps.dashboard.urls")),  # Sprint 5 (Dev C); "/" itself is core.home
+    path("", include("apps.salary.urls")),  # Sprint 10 (T-119)
     path("", include("apps.privacy.urls")),  # Sprint 7 (Dev D); /account/ before core placeholder
     path("", include("apps.core.urls")),
 ]

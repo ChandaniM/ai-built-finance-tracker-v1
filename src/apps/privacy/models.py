@@ -21,6 +21,8 @@ class AuditEvent(models.Model):
     ADMIN_VIEW = "admin_view"
     PROFILE_EDIT = "profile_edit"
     CATEGORY_CHANGE = "category_change"
+    SALARY_ACCEPT = "salary_accept"
+    SALARY_REJECT = "salary_reject"
     ACTION_CHOICES = [
         (CONSENT_GIVEN, "Consent given"),
         (LOGIN, "Login"),
@@ -31,6 +33,8 @@ class AuditEvent(models.Model):
         (ADMIN_VIEW, "Admin viewed user data"),
         (PROFILE_EDIT, "Profile details edited"),
         (CATEGORY_CHANGE, "Category changed"),
+        (SALARY_ACCEPT, "Salary difference accepted"),
+        (SALARY_REJECT, "Salary difference rejected"),
     ]
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)

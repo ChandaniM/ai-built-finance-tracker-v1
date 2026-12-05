@@ -16,6 +16,7 @@ from apps.imports.models import ImportBatch
 from apps.investments.models import Holding
 from apps.ledger.models import Category, Transaction
 from apps.profiles.models import get_profile
+from apps.salary.models import SalaryMatch
 
 FORMULA_STARTS = ("=", "+", "-", "@", "\t", "\r")
 
@@ -54,6 +55,7 @@ def build_files(user) -> dict[str, str]:
                 profile.age,
                 money(profile.monthly_take_home),
                 money(profile.annual_ctc),
+                safe_text(profile.employer_name),
             ]
         ]
         if profile
@@ -67,8 +69,23 @@ def build_files(user) -> dict[str, str]:
     )
     holdings = Holding.objects.for_user(user).order_by("as_of_date", "name_or_symbol", "id")
     batches = ImportBatch.objects.for_user(user).order_by("created_at", "id")
+    salary_matches = SalaryMatch.objects.for_user(user).select_related("transaction")
     return {
-        "profile.csv": _csv(["name", "age", "monthly_take_home", "annual_ctc"], profile_rows),
+        "profile.csv": _csv(
+            ["name", "age", "monthly_take_home", "annual_ctc", "employer_name"], profile_rows
+        ),
+        "salary_matches.csv": _csv(
+            ["date", "credited", "status", "difference"],
+            [
+                [
+                    dmy(m.transaction.txn_date),
+                    money(m.transaction.amount),
+                    m.status,
+                    money(m.difference),
+                ]
+                for m in sorted(salary_matches, key=lambda m: (m.transaction.txn_date, m.pk))
+            ],
+        ),
         "transactions.csv": _csv(
             ["date", "type", "direction", "amount", "category", "note", "source"],
             [

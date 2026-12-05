@@ -55,6 +55,7 @@
 </div>
 {% if state == "data" and slices %}{% include "dashboard/_donut.html" %}{% endif %}
 {% endif %}
+{% include "salary/_card.html" %}
 <section class="card" aria-labelledby="ivc-h">
   <div class="dash-inv-head"><div><h2 id="ivc-h">Investments</h2><p class="muted small">{% if inv.as_of %}Values as of your last uploaded file ({{ inv.as_of|date:"d/m/Y" }}). {% endif %}No live prices. Not added to your net savings.</p></div>
   {% if inv.has_holdings %}<div class="seg" role="group" aria-label="Investment period"><a href="?month={{ month_key }}&amp;scope=month"{% if scope == 'month' %} aria-current="true"{% endif %}>{{ month_short }} {{ month_key|slice:":4" }}</a><a href="?month={{ month_key }}&amp;scope=all"{% if scope == 'all' %} aria-current="true"{% endif %}>All time</a></div>{% endif %}</div>
