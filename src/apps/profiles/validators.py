@@ -28,6 +28,14 @@ def clean_name(raw: str | None) -> tuple[str, str | None]:
     return name, None
 
 
+def clean_employer(raw: str | None) -> tuple[str, str | None]:
+    """Optional employer name (T-119): blank is fine; spaces collapsed; at most MAX_NAME."""
+    name = " ".join((raw or "").split())
+    if len(name) > MAX_NAME:
+        return name, f"Employer name can be {MAX_NAME} characters at most."
+    return name, None
+
+
 def parse_age(raw: str | None) -> tuple[int | None, str | None]:
     """Returns (age, error). Under 18 is reported as an error here; the view turns it into the
     refusal screen (use `is_under_18`)."""

@@ -50,6 +50,8 @@ class Profile(models.Model):
     )
     monthly_take_home = models.DecimalField(max_digits=14, decimal_places=2)
     annual_ctc = models.DecimalField(max_digits=14, decimal_places=2)
+    # T-119: optional; bank credits containing this name are checked against the take-home.
+    employer_name = models.CharField(max_length=100, blank=True, default="")
     onboarding_step = models.PositiveSmallIntegerField(default=STEP1_SAVED)
     created_at = models.DateTimeField(default=timezone.now)
 

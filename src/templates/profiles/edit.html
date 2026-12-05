@@ -16,6 +16,7 @@
     {% include "profiles/_input.html" with id="salary" label="Monthly take-home salary" value=form.salary error=errors.salary inputmode="numeric" prefix="₹" hint="What reaches your bank account each month." %}
     {% include "profiles/_input.html" with id="ctc" label="Annual CTC" value=form.ctc error=errors.ctc inputmode="numeric" prefix="₹" hint="Cost to company, per year, from your offer or slip." %}
   </div>
+  {% include "profiles/_input.html" with id="employer_name" label="Employer name (optional)" value=form.employer_name error=errors.employer_name autocomplete="organization" hint="Used to check that your salary credit in your bank statement matches your slip." %}
   <div class="alert alert--warn mb-4" role="status" id="ctc-warning"{% if not ctc_warning %} hidden{% endif %}>{% include "_icon.html" with kind="warn" %}<div><b>CTC looks low for this salary</b><span id="ctc-warning-text">{% if ctc_warning %}12 × your monthly salary is {{ twelve_salary|inr }}, but CTC is {{ ctc|inr }}. You can still save; please check both numbers.{% endif %}</span></div></div>
   <div class="field">
     <label for="slip">Replace salary slip (optional)</label>

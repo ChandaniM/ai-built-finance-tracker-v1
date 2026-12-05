@@ -70,7 +70,9 @@ def step1(request: HttpRequest) -> HttpResponse:
         "file_was_chosen": "slip" in request.FILES,  # browsers drop it on any failed submit
         # Text fields stay filled after an error (S2-5). A file input cannot be re-filled by
         # the server, so the file is never echoed; see decisions.md.
-        "form": {k: request.POST.get(k, "") for k in ("name", "age", "salary", "ctc")},
+        "form": {
+            k: request.POST.get(k, "") for k in ("name", "age", "salary", "ctc", "employer_name")
+        },
         "errors": result.errors,
         "error_items": list(result.errors.items()),
         "ctc_warning": result.ctc_warning,
@@ -94,6 +96,7 @@ def edit(request: HttpRequest) -> HttpResponse:
             "age": str(profile.age),
             "salary": f"{profile.monthly_take_home:.2f}".removesuffix(".00"),
             "ctc": f"{profile.annual_ctc:.2f}".removesuffix(".00"),
+            "employer_name": profile.employer_name,
         }
         return render(request, "profiles/edit.html", {**base, "form": form, "errors": {}})
 
@@ -109,7 +112,9 @@ def edit(request: HttpRequest) -> HttpResponse:
     context = {
         **base,
         "file_was_chosen": "slip" in request.FILES,
-        "form": {k: request.POST.get(k, "") for k in ("name", "age", "salary", "ctc")},
+        "form": {
+            k: request.POST.get(k, "") for k in ("name", "age", "salary", "ctc", "employer_name")
+        },
         "errors": result.errors,
         "error_items": list(result.errors.items()),
         "ctc_warning": result.ctc_warning,

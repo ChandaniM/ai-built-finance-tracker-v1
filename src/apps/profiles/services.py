@@ -15,6 +15,7 @@ from apps.documents.services import UploadError, check_slip, store_slip
 
 from .models import Profile
 from .validators import (
+    clean_employer,
     clean_name,
     ctc_below_twelve_months,
     is_under_18,
@@ -75,6 +76,9 @@ def edit_profile(user, profile: Profile, data, files, request=None) -> EditResul
     ctc, err = parse_inr(data.get("ctc"), "annual CTC")
     if err:
         result.errors["ctc"] = err
+    employer, err = clean_employer(data.get("employer_name"))
+    if err:
+        result.errors["employer_name"] = err
     result.salary, result.ctc = salary, ctc
     result.ctc_warning = ctc_below_twelve_months(salary, ctc)
 
@@ -96,13 +100,21 @@ def edit_profile(user, profile: Profile, data, files, request=None) -> EditResul
             ("age", profile.age, age),
             ("salary", profile.monthly_take_home, salary),
             ("ctc", profile.annual_ctc, ctc),
+            ("employer", profile.employer_name, employer),
         )
         if old != new
     ]
     with transaction.atomic():
         profile.name, profile.age = name, age
         profile.monthly_take_home, profile.annual_ctc = salary, ctc
-        profile.save(update_fields=["name", "age", "monthly_take_home", "annual_ctc"])
+        profile.employer_name = employer
+        profile.save(
+            update_fields=["name", "age", "monthly_take_home", "annual_ctc", "employer_name"]
+        )
+        if "salary" in changed or "employer" in changed:
+            from apps.salary.services import sync_matches  # T-119: re-check the credits
+
+            sync_matches(user)
         if upload is not None:
             old_docs = list(
                 Document.objects.for_user(user).filter(
@@ -146,6 +158,9 @@ def submit_step1(user, data, files) -> Step1Result:
     ctc, err = parse_inr(data.get("ctc"), "annual CTC")
     if err:
         result.errors["ctc"] = err
+    employer, err = clean_employer(data.get("employer_name"))
+    if err:
+        result.errors["employer_name"] = err
     result.salary, result.ctc = salary, ctc
     result.ctc_warning = ctc_below_twelve_months(salary, ctc)
 
@@ -170,6 +185,7 @@ def submit_step1(user, data, files) -> Step1Result:
                 age=age,
                 monthly_take_home=salary,
                 annual_ctc=ctc,
+                employer_name=employer,
                 onboarding_step=Profile.STEP1_SAVED,
             )
             # Profile row is created first: a duplicate raises before any file is written.
