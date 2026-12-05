@@ -1,0 +1,325 @@
+  [desk-1280] PASS J1-signup-onboarding :: no console errors: signup page
+  [desk-1280] PASS J1-signup-onboarding :: no console errors: after sign up
+  [desk-1280] PASS J1-signup-onboarding :: lands on check-email page
+  [desk-1280] PASS J1-signup-onboarding :: check-email heading
+  [desk-1280] PASS J1-signup-onboarding :: verification email found via mailpit API (fetched from browser page)
+  [desk-1280] PASS J1-signup-onboarding :: email subject
+  [desk-1280] PASS J1-signup-onboarding :: no console errors: verify link
+  [desk-1280] PASS J1-signup-onboarding :: email confirmed
+  [desk-1280] PASS J1-signup-onboarding :: expected console message seen: verify link reused :: console.error: Failed to load resource: the server responded with a status of 410 (Gone) (http://localhost:8000/accounts/verify/SPKVvITnV0WN9OC-03x811lKVnQzEXkkcAbjwsagK08/)
+  [desk-1280] PASS J1-signup-onboarding :: no console errors: verify link reused
+  [desk-1280] PASS J1-signup-onboarding :: verify link works once only
+  [desk-1280] PASS J1-signup-onboarding :: no console errors: login page
+  [desk-1280] PASS J1-signup-onboarding :: no console errors: after sign in
+  [desk-1280] PASS J1-signup-onboarding :: after login: consent screen
+  [desk-1280] PASS J1-signup-onboarding :: consent heading
+  [desk-1280] PASS J1-signup-onboarding :: no console errors: after consent
+  [desk-1280] PASS J1-signup-onboarding :: after consent: onboarding step 1
+  [desk-1280] PASS J1-signup-onboarding :: slip chosen (name chip visible)
+  [desk-1280] PASS J1-signup-onboarding :: no console errors: after step 1
+  [desk-1280] PASS J1-signup-onboarding :: step 2 reached
+  [desk-1280] PASS J1-signup-onboarding :: step 2 heading
+  [desk-1280] PASS J5-empty-dashboard :: no console errors: after skip step 2
+  [desk-1280] PASS J5-empty-dashboard :: dashboard reached
+  [desk-1280] PASS J5-empty-dashboard :: empty state message
+  [desk-1280] PASS J5-empty-dashboard :: no zero figures shown as facts
+  [desk-1280] PASS J5-empty-dashboard :: no earnings or spending tiles
+  [desk-1280] PASS J5-empty-dashboard :: offers add expense and finish step 2
+  [desk-1280] PASS J1-signup-onboarding :: no console errors: signup page
+  [desk-1280] PASS J1-signup-onboarding :: no console errors: after sign up
+  [desk-1280] PASS J1-signup-onboarding :: lands on check-email page
+  [desk-1280] PASS J1-signup-onboarding :: check-email heading
+  [desk-1280] PASS J1-signup-onboarding :: verification email found via mailpit API (fetched from browser page)
+  [desk-1280] PASS J1-signup-onboarding :: email subject
+  [desk-1280] PASS J1-signup-onboarding :: no console errors: verify link
+  [desk-1280] PASS J1-signup-onboarding :: email confirmed
+  [desk-1280] PASS J1-signup-onboarding :: expected console message seen: verify link reused :: console.error: Failed to load resource: the server responded with a status of 410 (Gone) (http://localhost:8000/accounts/verify/PZj-bPEEabpScvbJ2_qMYbnCLdp6ggDj4ZHkBUDwAO8/)
+  [desk-1280] PASS J1-signup-onboarding :: no console errors: verify link reused
+  [desk-1280] PASS J1-signup-onboarding :: verify link works once only
+  [desk-1280] PASS J1-signup-onboarding :: no console errors: login page
+  [desk-1280] PASS J1-signup-onboarding :: no console errors: after sign in
+  [desk-1280] PASS J1-signup-onboarding :: after login: consent screen
+  [desk-1280] PASS J1-signup-onboarding :: consent heading
+  [desk-1280] PASS J1-signup-onboarding :: no console errors: after consent
+  [desk-1280] PASS J1-signup-onboarding :: after consent: onboarding step 1
+  [desk-1280] PASS J1-signup-onboarding :: slip chosen (name chip visible)
+  [desk-1280] PASS J1-signup-onboarding :: no console errors: after step 1
+  [desk-1280] PASS J1-signup-onboarding :: step 2 reached
+  [desk-1280] PASS J1-signup-onboarding :: step 2 heading
+  [desk-1280] PASS J5-empty-dashboard :: no console errors: after skip step 2
+  [desk-1280] PASS J5-empty-dashboard :: dashboard reached
+  [desk-1280] PASS J5-empty-dashboard :: empty state message
+  [desk-1280] PASS J5-empty-dashboard :: no zero figures shown as facts
+  [desk-1280] PASS J5-empty-dashboard :: no earnings or spending tiles
+  [desk-1280] PASS J5-empty-dashboard :: offers add expense and finish step 2
+  [desk-1280] PASS T-118 :: no console errors: account
+  [desk-1280] PASS T-118 :: account shows Edit details link
+  [desk-1280] PASS T-118 :: account shows Age row
+  [desk-1280] PASS T-118 :: Edit details link target
+  [desk-1280] PASS T-118 :: no console errors: edit page
+  [desk-1280] PASS T-118 :: edit form prefilled with stored values
+  [desk-1280] PASS T-118 :: one slip stored and on disk before replace
+  BEFORE {"uid":1273,"name":"E2E Tester","age":30,"salary":"85000.00","ctc":"1200000.00","docs":1,"audit":["login","consent_given"]}
+  [desk-1280] PASS T-118 :: no console errors: edit page
+  [desk-1280] PASS T-118 :: age 17 refused: HTTP 400
+  [desk-1280] PASS T-118 :: age 17 refused: says "You must be 18 or older"
+  [desk-1280] PASS T-118 :: age 17 page does not echo the typed salary/name
+  [desk-1280] PASS T-118 :: age 17: nothing changed in DB
+  [desk-1280] PASS T-118 :: age 17: no audit row added
+  [desk-1280] PASS T-118 :: age 17: slip untouched
+  [desk-1280] FAIL T-118 :: no console errors: age17 :: console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) screenshot=tests/e2e/artifacts/desk-1280-T-118-no_console_errors__age17-1796453563538.png
+  [desk-1280] PASS T-118 :: no console errors: edit page
+  [desk-1280] PASS T-118 :: salary 0 and CTC "abc": 400 with field errors
+  [desk-1280] PASS T-118 :: typed name kept in the form after error
+  [desk-1280] PASS T-118 :: invalid: nothing saved
+  [desk-1280] PASS T-118 :: negative salary refused (400)
+  [desk-1280] FAIL T-118 :: no console errors: edit page :: console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) screenshot=tests/e2e/artifacts/desk-1280-T-118-no_console_errors__edit_page-1796453568567.png
+  [desk-1280] PASS T-118 :: CTC warning appears live (JS) while typing
+  [desk-1280] PASS T-118 :: saved: lands on Account
+  [desk-1280] PASS T-118 :: saved message shown
+  [desk-1280] PASS T-118 :: CTC warning shown after save (warn, not block)
+  [desk-1280] PASS T-118 :: account shows new name, age, Indian-comma amounts
+  [desk-1280] PASS T-118 :: DB has new values (name, 31, 125000, 1000000)
+  [desk-1280] PASS T-118 :: one profile_edit audit row added
+  [desk-1280] PASS T-118 :: no console errors: save
+  [desk-1280] PASS T-118 :: no console errors: edit page
+  [desk-1280] PASS T-118 :: no CTC warning when CTC >= 12 x salary
+  [desk-1280] PASS T-118 :: no console errors: edit page
+  [desk-1280] PASS T-118 :: age "18" accepted
+  [desk-1280] PASS T-118 :: age "100" accepted
+  [desk-1280] PASS T-118 :: age "101" refused
+  [desk-1280] PASS T-118 :: age "0" refused
+  [desk-1280] PASS T-118 :: age "-3" refused
+  [desk-1280] PASS T-118 :: age "17.5" refused
+  [desk-1280] PASS T-118 :: age "abc" refused
+  [desk-1280] PASS T-118 :: age "" refused
+  [desk-1280] PASS T-118 :: edge exponent: either refused or saved sanely (no 500)
+  [desk-1280] PASS T-118 :: edge huge: either refused or saved sanely (no 500)
+  [desk-1280] PASS T-118 :: edge empty name: either refused or saved sanely (no 500)
+  [desk-1280] PASS T-118 :: edge 300-char name: either refused or saved sanely (no 500)
+  [desk-1280] FAIL T-118 :: no console errors: edit page :: console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) screenshot=tests/e2e/artifacts/desk-1280-T-118-no_console_errors__edit_page-1796453576307.png
+  .exe: client-side message "That file is not a PDF, JPG or PNG. Only those three are accepted. Choose the file again."
+  .exe: submit status 200
+  OBSERVATION .exe (JS on): after Save, name in DB = "JsOnName exe", page says: details are saved. Account qa-s9-a-1796453535707@example.test Your details Name JsOnName exe Age 31 Monthly salary ₹1,25,000 Annual CTC ₹18,00,000 Edit Edit details Salary slip Dow
+  [desk-1280] PASS T-118 :: slip .exe (JS on): bad file never stored, old slip kept
+  [desk-1280] PASS T-118 :: slip .exe (JS on): a reason is shown
+  [desk-1280] PASS T-118 :: no console errors: edit page
+  25 MB pdf: client-side message "That file is 25.0 MB. The limit is 10 MB. Choose the file again."
+  25 MB pdf: submit status 200
+  OBSERVATION 25 MB pdf (JS on): after Save, name in DB = "JsOnName 25MBpdf", page says: details are saved. Account qa-s9-a-1796453535707@example.test Your details Name JsOnName 25MBpdf Age 31 Monthly salary ₹1,25,000 Annual CTC ₹18,00,000 Edit Edit details Salary slip
+  [desk-1280] PASS T-118 :: slip 25 MB pdf (JS on): bad file never stored, old slip kept
+  [desk-1280] PASS T-118 :: slip 25 MB pdf (JS on): a reason is shown
+  [desk-1280] PASS T-118 :: no console errors: edit page (no JS)
+  [desk-1280] PASS T-118 :: slip .exe (JS off, server side): refused with reason, nothing saved, old slip kept
+  [desk-1280] FAIL T-118 :: no console errors: edit page (no JS) :: console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) screenshot=tests/e2e/artifacts/desk-1280-T-118-no_console_errors__edit_page__no_JS_-1796453588184.png
+  [desk-1280] PASS T-118 :: slip 25 MB pdf (JS off, server side): refused with reason, nothing saved, old slip kept
+  [desk-1280] FAIL T-118 :: no console errors: edit page :: console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) screenshot=tests/e2e/artifacts/desk-1280-T-118-no_console_errors__edit_page-1796453592793.png
+  [desk-1280] PASS T-118 :: valid PNG replace: saved
+  [desk-1280] PASS T-118 :: exactly one slip row, with a NEW key, file present
+  [desk-1280] PASS T-118 :: OLD slip file is deleted from the media volume
+  media listing:
+/app/media/imports/:
+total 96
+drwxr-xr-x 2 appuser appuser 12288 Dec  5 06:51 .
+drwxr-xr-x 4 appuser root     4096 Dec  1 15:37 ..
+-rw-r--r-- 1 appuser appuser   577 Dec  2 02:53 0f8f730ac5acf1b0b13f6809c391b0fff83f61ff7e273eb8.csv
+-rw-r--r-- 1 appuser appuser   577 Dec  5 06:33 2c6ba6c48efac968264c9e5839c05611d83f91944ced0218.csv
+-rw-r--r-- 1 appuser appuser   577 Dec  5 06:20 2d069f7d5b64996524fe1349a50bc9a841be8bd289a99be0.csv
+-rw-r--r-- 1 appuser appuser   577 Dec  2 02:53 2d33dcce49971ad7f43dc09237877c3969e94fcdd57c6a68.csv
+-rw-r--r-- 1 appuser appuser   577 Dec  2 02:53 30f82ab76a68f55663f67b9721e8de36ffa8f5a5b0d4b9af.csv
+-rw-r--r-- 1 appuser appuser   577 Dec  5 06:28 517bf27b62f9220ed4e162af535317eed8be47d11cc01298.csv
+-rw-r--r-- 1 appuser appuser   577 Dec  2 02:52 5f0e74d6a660e46bdeb5c39824dc7d12736c170a1bc66592.csv
+-rw-r--r-- 1 appuser appuser   577 Dec  5 06:27 60cdd7b24ccd4889a0221dc0531509f9655159e17e168af1.csv
+-rw-r--r-- 1 appuser appuser   181 Dec  2 02:54 67ffd949637d933f22b8698320d010e5d014a0bf18a84251.csv
+-rw-r--r-- 1 appuser appuser   181 Dec  2 02:54 7a280cdda1cb77f5f0a556d28c7ad1ee92cda90a05531aca.csv
+-rw-r--r-- 1 appuser appuser   577 Dec  2 02:51 7facbdc3784c1ef95cd2b672fd80067b336de5971b08d870.csv
+-rw-r--r-- 1 appuser appuser   577 Dec  5 06:30 86a0b8c41daf2b3a3410592c65a9efd147d01c544aabce5e.csv
+-rw-r--r-- 1 appuser appuser   577 Dec  5 06:36 942c6bffe94a02b175666b78b3175eafb6a329db7fcc23fc.csv
+-rw-r--r-- 1 appuser appuser   577 Dec  5 06:32 a46c168751d75d43ab89d0067d8bb0444828adeda10b676b.csv
+-rw-r--r-- 1 appuser appuser   577 Dec  5 06:29 aaeeedb0a68b763f90d3fd4cda3d3b897683000558f34500.csv
+-rw-r--r-- 1 appuser appuser   577 Dec  2 02:52 da9660159c3698f1f292503bd366a380a19fa377e6b1b96d.csv
+42
+
+  storage: True False /app/media
+  [desk-1280] PASS T-118 :: no console errors: account
+  slip download {"status":200,"bytes":84,"ct":"image/png"}
+  [desk-1280] PASS T-118 :: new slip downloadable by owner via Account (HTTP 200, the NEW bytes)
+  AUDIT rows [{"action":"login","obj":"","oid":"","ip_len":64},{"action":"consent_given","obj":"Consent","oid":"937","ip_len":0},{"action":"profile_edit","obj":"Profile","oid":"8710796a-235c-4b1d-9f35-4fa7d1d8d773","ip_len":64},{"action":"profile_edit","obj":"Profile","oid":"8710796a-235c-4b1d-9f35-4fa7d1d8d773","ip_len":64},{"action":"profile_edit","obj":"Profile","oid":"8710796a-235c-4b1d-9f35-4fa7d1d8d773","ip_len":64},{"action":"profile_edit","obj":"Profile","oid":"8710796a-235c-4b1d-9f35-4fa7d1d8d773","ip_len":64},{"action":"profile_edit","obj":"Profile","oid":"8710796a-235c-4b1d-9f35-4fa7d1d8d773","ip_len":64},{"action":"profile_edit","obj":"Profile","oid":"8710796a-235c-4b1d-9f35-4fa7d1d8d773","ip_len":64},{"action":"profile_edit","obj":"Profile","oid":"8710796a-235c-4b1d-9f35-4fa7d1d8d773","ip_len":64},{"action":"profile_edit","obj":"Profile","oid":"8710796a-235c-4b1d-9f35-4fa7d1d8d773","ip_len":64}]
+  [desk-1280] PASS T-118 :: profile_edit audit rows exist and hold only action/object ids/ip hash (no amounts)
+  AuditEvent fields: ['id', 'user_id', 'actor_id', 'action', 'object_type', 'object_id', 'at', 'ip_hash']
+  [desk-1280] PASS T-118 :: app log (last 30 min) contains no salary/CTC/name values from this test
+  [desk-1280] PASS T-118 :: no console errors: edit page
+  [desk-1280] PASS T-118 :: CSRF: POST with no token / wrong token / no cookie -> 403
+  [desk-1280] PASS T-118 :: CSRF: nothing changed
+  [desk-1280] PASS T-118 :: anonymous GET edit page redirects to sign in
+  [desk-1280] PASS T-118 :: no console errors: B edit page
+  [desk-1280] PASS T-118 :: isolation: user B sees B data (not A)
+  [desk-1280] PASS T-118 :: isolation: B edit changed B only; A unchanged
+  [desk-1280] PASS T-118 :: B audit row belongs to B
+  [desk-1280] PASS T-118 :: no console errors: B edit
+  [desk-1280] PASS T-118 :: IDOR: extra user/id fields do not touch user A
+  [desk-1280] FAIL T-118 :: no console errors: edit page :: console.error: Failed to load resource: the server responded with a status of 403 (Forbidden) (http://localhost:8000/account/details/edit/) | console.error: Failed to load resource: the server responded with a status of 403 (Forbidden) (http://localhost:8000/account/details/edit/) | console.error: Failed to load resource: the server responded with a status of 403 (Forbidden) (http://localhost:8000/account/details/edit/) screenshot=tests/e2e/artifacts/desk-1280-T-118-no_console_errors__edit_page-1796453610905.png
+  edit css {"sheets":["/static/css/fonts.css","/static/css/tokens.css","/static/css/app.css"],"inlineStyleAttrs":0,"inlineStyleTags":0,"btn":{"bg":"rgb(31, 58, 95)","font":"Manrope, system-ui, -apple-sys","h":44},"h1":"28px"}
+  [desk-1280] PASS T-118 :: no console errors: step1 (reference)
+  [desk-1280] PASS T-118 :: no console errors: expenses (reference)
+  [desk-1280] PASS T-118 :: edit page uses only the shared app.css, no inline styles
+  [desk-1280] PASS T-118 :: primary button and h1 match another page (computed style)
+  [desk-1280] PASS J2-bank-import :: no console errors: imports page
+  [desk-1280] PASS J2-bank-import :: no console errors: after upload
+  [desk-1280] PASS J2-bank-import :: mapping screen
+  [desk-1280] PASS J2-bank-import :: all required fields matched
+  [desk-1280] PASS J2-bank-import :: no console errors: after mapping
+  [desk-1280] PASS J2-bank-import :: preview screen
+  [desk-1280] PASS J2-bank-import :: preview reads 10 rows
+  [desk-1280] PASS J2-bank-import :: found tag selects for rows 5 and 6
+  [desk-1280] PASS J2-bank-import :: no console errors: after save tags
+  [desk-1280] PASS J2-bank-import :: tag totals after tagging
+  [desk-1280] PASS J2-bank-import :: acknowledge box :: not shown (no rows skipped in this fixture)
+  [desk-1280] PASS J2-bank-import :: no console errors: after confirm
+  [desk-1280] PASS J2-bank-import :: import confirmed message
+  [desk-1280] PASS J2-bank-import :: no console errors: dashboard Oct 2026
+  [desk-1280] PASS J2-bank-import :: earnings 85,620.00
+  [desk-1280] PASS J2-bank-import :: spending 31,400.50
+  [desk-1280] PASS J2-bank-import :: net savings 54,219.50
+  [desk-1280] PASS J2-bank-import :: first import: 10 rows in ledger
+  [desk-1280] PASS J2-bank-import :: no console errors: imports
+  [desk-1280] PASS J2-bank-import :: same file again: warning "You already imported this exact file" shown
+  [desk-1280] PASS J2-bank-import :: same file again: "10 rows already imported" shown
+  [desk-1280] PASS J2-bank-import :: confirm: message says 0 rows imported, 10 skipped as duplicate
+  [desk-1280] PASS J2-bank-import :: confirm added 0 new rows (DB count unchanged)
+  [desk-1280] PASS J2-bank-import :: no console errors: dashboard
+  [desk-1280] PASS J2-bank-import :: dashboard totals unchanged 85,620.00 / 31,400.50 / 54,219.50
+  [desk-1280] PASS J2-bank-import :: no console errors: expenses Nov
+  [desk-1280] PASS J2-bank-import :: no console errors: imports
+  [desk-1280] PASS J2-bank-import :: overlap preview: NO same-file warning (different file)
+  [desk-1280] PASS J2-bank-import :: overlap preview: "4 rows already imported" (3 old + 1 case/space variant of old row)
+  [desk-1280] PASS J2-bank-import :: overlap confirm message: Imported 5 rows, Skipped 4
+  ledger rows after overlap: [["2026-10-01","85000.00","SALARY FAKECORP PVT LTD","import",null],["2026-10-02","25000.00","RENT TO MR TESTLANDLORD","import","Other"],["2026-10-03","3200.50","GROCERY MADEUP MART","import","Other"],["2026-10-03","3200.51","GROCERY MADEUP MART","import","Other"],["2026-10-05","1450.75","ELECTRICITY BILL FAKEPOWER","import","Other"],["2026-10-07","10000.00","TRANSFER TO OWN SAVINGS XXXXXX1234","import",null],["2026-10-10","5000.00","SIP FAKEFUND AUTO DEBIT","import",null],["2026-10-12","1299.00","RESTAURANT PRETEND BISTRO","import","Other"],["2026-10-15","450.25","CAB RIDE FAKECABS","import","Other"],["2026-10-20","120.00","SAVINGS INTEREST","import",null],["2026-10-25","500.00","REFUND MADEUP SHOP","import",null],["2026-11-04","777.00","MANUAL TWIN","manual","Food"],["2026-11-04","777.00","MANUAL TWIN","import","Other"],["2026-11-06","1000.00","NEW CREDIT","import",null],["2026-11-10","120.00","TWIN COFFEE","import","Other"],["2026-11-10","120.00","TWIN COFFEE","import","Other"]]
+  [desk-1280] PASS J2-bank-import :: ledger = 10 old + 1 manual + 5 new = 16
+  [desk-1280] PASS J2-bank-import :: manual expense identical to an imported row is NOT a duplicate (both kept)
+  [desk-1280] PASS J2-bank-import :: two genuinely identical new rows in one file both added
+  [desk-1280] PASS J2-bank-import :: no console errors: dashboard Nov
+  [desk-1280] PASS J2-bank-import :: Nov spending 1,794.00 and earnings 1,000.00
+  [desk-1280] PASS J2-bank-import :: no console errors: dashboard Oct
+  [desk-1280] PASS J2-bank-import :: Oct spending = 31,400.50 + 3,200.51 = 34,601.01
+  [desk-1280] PASS T-104 :: no console errors: categories
+  default categories: Food(1 transaction), Housing(0 transactions), Transport(0 transactions), Utilities(0 transactions), Shopping(0 transactions), Health(0 transactions), Entertainment(0 transactions), Other(9 transactions)
+  [desk-1280] PASS T-104 :: categories page lists defaults incl. Other with counts
+  [desk-1280] PASS T-104 :: add: "Travel Cab" (trimmed, spaces collapsed) appears, before Other, with success message
+  [desk-1280] PASS T-104 :: add 51 chars (server side, bypassing maxlength): 400 "50 characters at most"
+  [desk-1280] PASS T-104 :: add empty: refused with message (400)
+  [desk-1280] PASS T-104 :: add duplicate ignoring case: refused with message (400)
+  [desk-1280] PASS T-104 :: add spaces only: refused with message (400)
+  [desk-1280] PASS T-104 :: name with markup is escaped (no live <b> tag in the list)
+  [desk-1280] PASS T-104 :: rename works (list shows Temp, not the old name)
+  [desk-1280] PASS T-104 :: rename to an existing name (case-insensitive) refused
+  [desk-1280] FAIL T-104 :: no console errors: expenses Oct :: console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/categories/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/categories/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/categories/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/categories/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/categories/41951014-c9ce-4b50-9cee-16add4c2a823/rename/) screenshot=tests/e2e/artifacts/desk-1280-T-104-no_console_errors__expenses_Oct-1796453646393.png
+  [desk-1280] PASS T-104 :: imported rows have a category select + button and NO amount/date inputs
+  [desk-1280] PASS T-104 :: imported row category changed (message + list shows Travel Cab on that row)
+  rows changed by recategorise: [[["2026-10-03","3200.51","GROCERY MADEUP MART","import","Other"],["2026-10-03","3200.51","GROCERY MADEUP MART","import","Travel Cab"]]]
+  [desk-1280] PASS T-104 :: only the category column changed (date, amount, note identical), one row
+  tamper statuses {"recat":200,"editGet":404,"editPost":404,"delPost":404,"noCsrf":403}
+  [desk-1280] PASS T-104 :: amount/date/note cannot be changed on an imported row (extra POST fields ignored; edit/delete URLs 404)
+  [desk-1280] PASS T-104 :: recategorise POST without CSRF token -> 403
+  [desk-1280] PASS T-104 :: a bad category id is refused
+  [desk-1280] FAIL T-104 :: no console errors: dashboard :: console.error: Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:8000/expenses/ba9ff7e5-5027-4f5e-a897-2e680131c8ef/edit/) | console.error: Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:8000/expenses/ba9ff7e5-5027-4f5e-a897-2e680131c8ef/edit/) | console.error: Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:8000/expenses/ba9ff7e5-5027-4f5e-a897-2e680131c8ef/delete/) | console.error: Failed to load resource: the server responded with a status of 403 (Forbidden) (http://localhost:8000/expenses/ba9ff7e5-5027-4f5e-a897-2e680131c8ef/category/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/expenses/ba9ff7e5-5027-4f5e-a897-2e680131c8ef/category/) screenshot=tests/e2e/artifacts/desk-1280-T-104-no_console_errors__dashboard-1796453651430.png
+  [desk-1280] PASS T-104 :: dashboard spending unchanged by re-categorising (34,601.01)
+  dashboard mentions category? false
+  [desk-1280] PASS T-104 :: no console errors: categories
+  [desk-1280] PASS T-104 :: no console errors: expenses Oct
+  [desk-1280] PASS T-104 :: rename shows everywhere: expenses list, add-expense dropdown, per-row dropdowns
+  [desk-1280] PASS T-104 :: manual expense created in the renamed category shows it
+  [desk-1280] PASS T-104 :: no console errors: categories
+  [desk-1280] PASS T-104 :: delete unused: confirm page says no expenses use it
+  [desk-1280] PASS T-104 :: unused category deleted
+  [desk-1280] PASS T-104 :: Cab Rides is listed as used (2 transactions)
+  [desk-1280] PASS T-104 :: delete used: page says 2 transactions will move to Other, has a tick box
+  [desk-1280] PASS T-104 :: delete used WITHOUT the tick: refused, category and rows kept
+  [desk-1280] PASS T-104 :: delete used WITH the tick: category gone, its 2 rows now in Other, nothing lost
+  [desk-1280] PASS T-104 :: "Other" cannot be deleted (explained, no delete button)
+  [desk-1280] FAIL T-104 :: no console errors: categories :: console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/categories/a25a8c10-3a8f-4fb3-a9d0-0e4d06f8b282/delete/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/categories/ea0a7197-3c04-4583-b523-00fb3dedd0a4/delete/) screenshot=tests/e2e/artifacts/desk-1280-T-104-no_console_errors__categories-1796453667428.png
+  [desk-1280] PASS T-104 :: direct POST delete of "Other" is refused and Other remains
+  [desk-1280] PASS T-118 :: no console errors: B expenses
+  [desk-1280] PASS T-118 :: no console errors: B categories
+  [desk-1280] PASS T-118 :: user B sees only own category list (no Temp / Cab Rides / A names)
+  [desk-1280] PASS T-104 :: no console errors: A categories
+  [desk-1280] PASS T-104 :: no console errors: A expenses
+  B vs A statuses {"renameGet":404,"renamePost":404,"deleteGet":404,"deletePost":404,"recatGet":404,"recatPost":404}
+  [desk-1280] PASS T-118 :: isolation: B gets 404 on A's category rename/delete and expense recategorise (GET and POST)
+  [desk-1280] PASS T-104 :: no console errors: A categories
+  [desk-1280] PASS T-104 :: A's categories unaffected by B
+  [desk-1280] FAIL T-118 :: no console errors: x :: console.error: Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:8000/categories/8d659ba9-cd43-4d60-b856-3f38cbe475c6/rename/) | console.error: Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:8000/categories/8d659ba9-cd43-4d60-b856-3f38cbe475c6/rename/) | console.error: Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:8000/categories/8d659ba9-cd43-4d60-b856-3f38cbe475c6/delete/) | console.error: Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:8000/categories/8d659ba9-cd43-4d60-b856-3f38cbe475c6/delete/) | console.error: Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:8000/expenses/cff2dfbd-3a40-457e-b6d7-04f6ea0216e3/category/) | console.error: Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:8000/expenses/cff2dfbd-3a40-457e-b6d7-04f6ea0216e3/category/) screenshot=tests/e2e/artifacts/desk-1280-T-118-no_console_errors__x-1796453673968.png
+  [desk-1280] PASS T-118 :: no console errors: B expenses
+  [desk-1280] PASS T-118 :: B cannot move own expense into A's category (refused, unchanged)
+  [desk-1280] PASS T-104 :: no console errors: categories no JS
+  [desk-1280] PASS T-104 :: JS off: add category works
+  [desk-1280] PASS T-104 :: no console errors: expenses no JS
+  [desk-1280] PASS T-104 :: JS off: re-categorise an imported row works
+  [desk-1280] PASS T-104 :: no console errors: categories no JS
+  [desk-1280] PASS T-104 :: JS off: rename works
+  [desk-1280] PASS T-104 :: JS off: delete used category after tick moves rows to Other
+  [desk-1280] PASS Wording :: no console errors: imports
+  wording scan holdings preview {"visibleGain":"und A 100.0000 ₹10,000.00 ₹11,500.00 ▲ GAIN +₹1,500.00 2 Fictional Value Fund ","attrGain":null,"srGain":null,"profit":false,"loss":false}
+  [desk-1280] FAIL Wording :: import preview (holdings) shows no "Gain" anywhere :: {"visibleGain":"und A 100.0000 ₹10,000.00 ₹11,500.00 ▲ GAIN +₹1,500.00 2 Fictional Value Fund ","attrGain":null,"srGain":null,"profit":false,"loss":false} screenshot=tests/e2e/artifacts/desk-1280-Wording-import_preview__holdings__shows_no__Gain__anywhere-1796453690933.png
+  [desk-1280] FAIL Wording :: import preview shows Profit and Loss words ::  screenshot=tests/e2e/artifacts/desk-1280-Wording-import_preview_shows_Profit_and_Loss_words-1796453690997.png
+  after SIP confirm at /investments/
+  [desk-1280] PASS Wording :: no console errors: dashboard scope all
+  wording scan dashboard {"visibleGain":null,"attrGain":null,"srGain":null,"profit":false,"loss":false}
+  [desk-1280] PASS Wording :: dashboard investments KPI says Profit (no Gain)
+  [desk-1280] PASS Wording :: no console errors: investments
+  wording scan investments page {"visibleGain":null,"attrGain":null,"srGain":null,"profit":false,"loss":false}
+  [desk-1280] FAIL Wording :: investments/holdings page says Profit and Loss, no Gain :: {"visibleGain":null,"attrGain":null,"srGain":null,"profit":false,"loss":false} screenshot=tests/e2e/artifacts/desk-1280-Wording-investments_holdings_page_says_Profit_and_Loss__no_Gain-1796453694063.png
+  loss cells (investments) [{"text":"▼ Loss -₹1,000.00","glyph":true}]
+  [desk-1280] PASS Wording :: losses show the word Loss, the glyph and a minus sign
+  [desk-1280] PASS Wording :: profits show the word Profit, the glyph and a plus sign
+  [desk-1280] PASS Wording :: no console errors: dashboard
+  dashboard gl cells ["▲ Profit +₹2,500.00"]
+  [desk-1280] PASS Wording :: no console errors: expenses
+  wording scan expenses {"visibleGain":null,"attrGain":null,"srGain":null,"profit":false,"loss":false}
+  [desk-1280] PASS Wording :: no "Gain" on expenses
+  [desk-1280] PASS Wording :: no console errors: account
+  wording scan account {"visibleGain":null,"attrGain":null,"srGain":null,"profit":false,"loss":false}
+  [desk-1280] PASS Wording :: no "Gain" on account
+  [desk-1280] PASS Wording :: no console errors: imports index
+  wording scan imports index {"visibleGain":null,"attrGain":null,"srGain":null,"profit":false,"loss":false}
+  [desk-1280] PASS Wording :: no "Gain" on imports index
+  [desk-1280] PASS Wording :: no console errors: categories
+  wording scan categories {"visibleGain":null,"attrGain":null,"srGain":null,"profit":false,"loss":false}
+  [desk-1280] PASS Wording :: no "Gain" on categories
+  [desk-1280] PASS Wording :: no console errors: dashboard default
+  wording scan dashboard default {"visibleGain":null,"attrGain":null,"srGain":null,"profit":false,"loss":false}
+  [desk-1280] PASS Wording :: no "Gain" on dashboard default
+  [desk-1280] PASS Wording :: no console errors: edit details
+  wording scan edit details {"visibleGain":null,"attrGain":null,"srGain":null,"profit":false,"loss":false}
+  [desk-1280] PASS Wording :: no "Gain" on edit details
+  export check {"status":404,"gain":false}
+  [desk-1280] FAIL S9-390 :: no console errors: 118-account-390 :: console.error: Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:8000/account/export/) screenshot=tests/e2e/artifacts/desk-1280-S9-390-no_console_errors__118-account-390-1796453701998.png
+  [desk-1280] PASS S9-390 :: no horizontal scroll at 390 on 118-account-390
+  [desk-1280] PASS S9-390 :: no console errors: 118-edit-390
+  [desk-1280] PASS S9-390 :: no horizontal scroll at 390 on 118-edit-390
+  [desk-1280] PASS S9-390 :: no console errors: 104-categories-390
+  [desk-1280] PASS S9-390 :: no horizontal scroll at 390 on 104-categories-390
+  [desk-1280] PASS S9-390 :: no console errors: 104-expenses-390
+  [desk-1280] PASS S9-390 :: no horizontal scroll at 390 on 104-expenses-390
+  [desk-1280] PASS S9-390 :: no console errors: wording-dashboard-390
+  [desk-1280] PASS S9-390 :: no horizontal scroll at 390 on wording-dashboard-390
+  [desk-1280] PASS S9-390 :: no console errors: wording-investments-390
+  [desk-1280] PASS S9-390 :: no horizontal scroll at 390 on wording-investments-390
+  [desk-1280] PASS S9-390 :: no console errors: edit 390
+  [desk-1280] PASS S9-390 :: 390: age 17 refused
+  [desk-1280] FAIL S9-390 :: no console errors: edit 390 :: console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) screenshot=tests/e2e/artifacts/desk-1280-S9-390-no_console_errors__edit_390-1796453710014.png
+  [desk-1280] PASS S9-390 :: 390: CTC warning visible
+  edit page controls under 44px high at 390: []
+  [desk-1280] PASS S9-390 :: no console errors: expenses 390
+  expense-row controls under 44px at 390: []
+  [desk-1280] PASS S9-390 :: no console errors: imports 390
+  [desk-1280] PASS S9-390 :: 390: same-file warning and "already imported" note visible, no overflow
+  [desk-1280] PASS cleanup :: throwaway user deleted via the app delete-all :: /account/deleted/
+  [desk-1280] PASS cleanup :: throwaway user deleted via the app delete-all :: /account/deleted/
+  qa-s9 users left: 0
+provoked-4xx console notices (expected, from negative tests): 12
+
+TOTAL 262 checks, 259 pass, 3 FAIL
+FAIL Wording :: import preview (holdings) shows no "Gain" anywhere :: {"visibleGain":"und A 100.0000 ₹10,000.00 ₹11,500.00 ▲ GAIN +₹1,500.00 2 Fictional Value Fund ","attrGain":null,"srGain":null,"profit":false,"loss":false} screenshot=tests/e2e/artifacts/desk-1280-Wording-import_preview__holdings__shows_no__Gain__anywhere-1796453690933.png
+FAIL Wording :: import preview shows Profit and Loss words ::  screenshot=tests/e2e/artifacts/desk-1280-Wording-import_preview_shows_Profit_and_Loss_words-1796453690997.png
+FAIL Wording :: investments/holdings page says Profit and Loss, no Gain :: {"visibleGain":null,"attrGain":null,"srGain":null,"profit":false,"loss":false} screenshot=tests/e2e/artifacts/desk-1280-Wording-investments_holdings_page_says_Profit_and_Loss__no_Gain-1796453694063.png

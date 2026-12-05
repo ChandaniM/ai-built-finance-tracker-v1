@@ -1,0 +1,160 @@
+
+=== viewport 1280x800 (laptop) against http://localhost:8000 ===
+  [laptop-1280] PASS J1-signup-onboarding :: no console errors: signup page
+  [laptop-1280] PASS J1-signup-onboarding :: no console errors: after sign up
+  [laptop-1280] PASS J1-signup-onboarding :: lands on check-email page
+  [laptop-1280] PASS J1-signup-onboarding :: check-email heading
+  [laptop-1280] PASS J1-signup-onboarding :: verification email found via mailpit API (fetched from browser page)
+  [laptop-1280] PASS J1-signup-onboarding :: email subject
+  [laptop-1280] PASS J1-signup-onboarding :: no console errors: verify link
+  [laptop-1280] PASS J1-signup-onboarding :: email confirmed
+  [laptop-1280] PASS J1-signup-onboarding :: expected console message seen: verify link reused :: console.error: Failed to load resource: the server responded with a status of 410 (Gone) (http://localhost:8000/accounts/verify/V1-vtyNa8A0OhMvHVnEZr3vilF0DUiISstU_t_xq7FU/)
+  [laptop-1280] PASS J1-signup-onboarding :: no console errors: verify link reused
+  [laptop-1280] PASS J1-signup-onboarding :: verify link works once only
+  [laptop-1280] PASS J1-signup-onboarding :: no console errors: login page
+  [laptop-1280] PASS J1-signup-onboarding :: no console errors: after sign in
+  [laptop-1280] PASS J1-signup-onboarding :: after login: consent screen
+  [laptop-1280] PASS J1-signup-onboarding :: consent heading
+  [laptop-1280] PASS J1-signup-onboarding :: no console errors: after consent
+  [laptop-1280] PASS J1-signup-onboarding :: after consent: onboarding step 1
+  [laptop-1280] PASS J1-signup-onboarding :: slip chosen (name chip visible)
+  [laptop-1280] PASS J1-signup-onboarding :: no console errors: after step 1
+  [laptop-1280] PASS J1-signup-onboarding :: step 2 reached
+  [laptop-1280] PASS J1-signup-onboarding :: step 2 heading
+  [laptop-1280] PASS J5-empty-dashboard :: no console errors: after skip step 2
+  [laptop-1280] PASS J5-empty-dashboard :: dashboard reached
+  [laptop-1280] PASS J5-empty-dashboard :: empty state message
+  [laptop-1280] PASS J5-empty-dashboard :: no zero figures shown as facts
+  [laptop-1280] PASS J5-empty-dashboard :: no earnings or spending tiles
+  [laptop-1280] PASS J5-empty-dashboard :: offers add expense and finish step 2
+  [laptop-1280] PASS J2-bank-import :: no console errors: imports page
+  [laptop-1280] PASS J2-bank-import :: no console errors: after upload
+  [laptop-1280] PASS J2-bank-import :: mapping screen
+  [laptop-1280] PASS J2-bank-import :: all required fields matched
+  [laptop-1280] PASS J2-bank-import :: no console errors: after mapping
+  [laptop-1280] PASS J2-bank-import :: preview screen
+  [laptop-1280] PASS J2-bank-import :: preview reads 10 rows
+  [laptop-1280] PASS J2-bank-import :: found tag selects for rows 5 and 6
+  [laptop-1280] PASS J2-bank-import :: no console errors: after save tags
+  [laptop-1280] PASS J2-bank-import :: tag totals after tagging
+  [laptop-1280] PASS J2-bank-import :: acknowledge box :: not shown (no rows skipped in this fixture)
+  [laptop-1280] PASS J2-bank-import :: no console errors: after confirm
+  [laptop-1280] PASS J2-bank-import :: import confirmed message
+  [laptop-1280] PASS J2-bank-import :: no console errors: dashboard Oct 2026
+  [laptop-1280] PASS J2-bank-import :: earnings 85,620.00
+  [laptop-1280] PASS J2-bank-import :: spending 31,400.50
+  [laptop-1280] PASS J2-bank-import :: net savings 54,219.50
+  [laptop-1280] PASS J3-sip-import :: no console errors: imports page
+  [laptop-1280] PASS J3-sip-import :: no console errors: after SIP upload
+  [laptop-1280] PASS J3-sip-import :: holdings preview
+  [laptop-1280] PASS J3-sip-import :: preview totals 40,000.00 and 42,500.00
+  [laptop-1280] PASS J3-sip-import :: no console errors: after SIP confirm
+  [laptop-1280] PASS J3-sip-import :: no console errors: dashboard with investments
+  [laptop-1280] PASS J3-sip-import :: investments profit +2,500.00
+  [laptop-1280] PASS J3-sip-import :: investments +6.25%
+  [laptop-1280] PASS J4-expenses :: no console errors: expenses page
+  [laptop-1280] PASS J4-expenses :: no console errors: after add expense
+  [laptop-1280] PASS J4-expenses :: added expense is listed
+  [laptop-1280] PASS J4-expenses :: listed amount 250.00
+  [laptop-1280] PASS J4-expenses :: no console errors: edit expense page
+  [laptop-1280] PASS J4-expenses :: no console errors: after edit
+  [laptop-1280] PASS J4-expenses :: edited note is listed
+  [laptop-1280] PASS J4-expenses :: amount still 250.00
+  [laptop-1280] PASS J4-expenses :: no console errors: delete expense page
+  [laptop-1280] PASS J4-expenses :: delete confirm shows 250.00
+  [laptop-1280] PASS J4-expenses :: no console errors: after delete
+  [laptop-1280] PASS J4-expenses :: expense is gone
+  [laptop-1280] PASS J6-delete-all :: no console errors: account page
+  [laptop-1280] PASS J6-delete-all :: salary slip stored from step 1
+  [laptop-1280] PASS J6-delete-all :: opened as dialog on same page
+  [laptop-1280] PASS J6-delete-all :: no console errors: after delete-all
+  [laptop-1280] PASS J6-delete-all :: deleted receipt page
+  [laptop-1280] PASS J6-delete-all :: receipt says login no longer works
+  [laptop-1280] PASS J6-delete-all :: no console errors: login page after deletion
+  [laptop-1280] PASS J6-delete-all :: expected console message seen: failed login :: console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/accounts/login/)
+  [laptop-1280] PASS J6-delete-all :: no console errors: failed login
+  [laptop-1280] PASS J6-delete-all :: login fails after delete-all (stays on sign in, error shown)
+  [laptop-1280] PASS J6-delete-all :: no console errors: home after failed login
+  [laptop-1280] PASS J6-delete-all :: still anonymous (redirected to sign in)
+  [laptop-1280] PASS J6-delete-all :: no console errors: end of run
+
+=== viewport 390x844 (phone) against http://localhost:8000 ===
+  [phone-390] PASS J1-signup-onboarding :: no console errors: signup page
+  [phone-390] PASS J1-signup-onboarding :: no console errors: after sign up
+  [phone-390] PASS J1-signup-onboarding :: lands on check-email page
+  [phone-390] PASS J1-signup-onboarding :: check-email heading
+  [phone-390] PASS J1-signup-onboarding :: verification email found via mailpit API (fetched from browser page)
+  [phone-390] PASS J1-signup-onboarding :: email subject
+  [phone-390] PASS J1-signup-onboarding :: no console errors: verify link
+  [phone-390] PASS J1-signup-onboarding :: email confirmed
+  [phone-390] PASS J1-signup-onboarding :: expected console message seen: verify link reused :: console.error: Failed to load resource: the server responded with a status of 410 (Gone) (http://localhost:8000/accounts/verify/x5Shw8iiT5qeIL6t4-YuGF5O_YsjF6hU7eO6eCr9dqw/)
+  [phone-390] PASS J1-signup-onboarding :: no console errors: verify link reused
+  [phone-390] PASS J1-signup-onboarding :: verify link works once only
+  [phone-390] PASS J1-signup-onboarding :: no console errors: login page
+  [phone-390] PASS J1-signup-onboarding :: no console errors: after sign in
+  [phone-390] PASS J1-signup-onboarding :: after login: consent screen
+  [phone-390] PASS J1-signup-onboarding :: consent heading
+  [phone-390] PASS J1-signup-onboarding :: no console errors: after consent
+  [phone-390] PASS J1-signup-onboarding :: after consent: onboarding step 1
+  [phone-390] PASS J1-signup-onboarding :: slip chosen (name chip visible)
+  [phone-390] PASS J1-signup-onboarding :: no console errors: after step 1
+  [phone-390] PASS J1-signup-onboarding :: step 2 reached
+  [phone-390] PASS J1-signup-onboarding :: step 2 heading
+  [phone-390] PASS J5-empty-dashboard :: no console errors: after skip step 2
+  [phone-390] PASS J5-empty-dashboard :: dashboard reached
+  [phone-390] PASS J5-empty-dashboard :: empty state message
+  [phone-390] PASS J5-empty-dashboard :: no zero figures shown as facts
+  [phone-390] PASS J5-empty-dashboard :: no earnings or spending tiles
+  [phone-390] PASS J5-empty-dashboard :: offers add expense and finish step 2
+  [phone-390] PASS J2-bank-import :: no console errors: imports page
+  [phone-390] PASS J2-bank-import :: no console errors: after upload
+  [phone-390] PASS J2-bank-import :: mapping screen
+  [phone-390] PASS J2-bank-import :: all required fields matched
+  [phone-390] PASS J2-bank-import :: no console errors: after mapping
+  [phone-390] PASS J2-bank-import :: preview screen
+  [phone-390] PASS J2-bank-import :: preview reads 10 rows
+  [phone-390] PASS J2-bank-import :: found tag selects for rows 5 and 6
+  [phone-390] PASS J2-bank-import :: no console errors: after save tags
+  [phone-390] PASS J2-bank-import :: tag totals after tagging
+  [phone-390] PASS J2-bank-import :: acknowledge box :: not shown (no rows skipped in this fixture)
+  [phone-390] PASS J2-bank-import :: no console errors: after confirm
+  [phone-390] PASS J2-bank-import :: import confirmed message
+  [phone-390] PASS J2-bank-import :: no console errors: dashboard Oct 2026
+  [phone-390] PASS J2-bank-import :: earnings 85,620.00
+  [phone-390] PASS J2-bank-import :: spending 31,400.50
+  [phone-390] PASS J2-bank-import :: net savings 54,219.50
+  [phone-390] PASS J3-sip-import :: no console errors: imports page
+  [phone-390] PASS J3-sip-import :: no console errors: after SIP upload
+  [phone-390] PASS J3-sip-import :: holdings preview
+  [phone-390] PASS J3-sip-import :: preview totals 40,000.00 and 42,500.00
+  [phone-390] PASS J3-sip-import :: no console errors: after SIP confirm
+  [phone-390] PASS J3-sip-import :: no console errors: dashboard with investments
+  [phone-390] PASS J3-sip-import :: investments profit +2,500.00
+  [phone-390] PASS J3-sip-import :: investments +6.25%
+  [phone-390] PASS J4-expenses :: no console errors: expenses page
+  [phone-390] PASS J4-expenses :: no console errors: after add expense
+  [phone-390] PASS J4-expenses :: added expense is listed
+  [phone-390] PASS J4-expenses :: listed amount 250.00
+  [phone-390] PASS J4-expenses :: no console errors: edit expense page
+  [phone-390] PASS J4-expenses :: no console errors: after edit
+  [phone-390] PASS J4-expenses :: edited note is listed
+  [phone-390] PASS J4-expenses :: amount still 250.00
+  [phone-390] PASS J4-expenses :: no console errors: delete expense page
+  [phone-390] PASS J4-expenses :: delete confirm shows 250.00
+  [phone-390] PASS J4-expenses :: no console errors: after delete
+  [phone-390] PASS J4-expenses :: expense is gone
+  [phone-390] PASS J6-delete-all :: no console errors: account page
+  [phone-390] PASS J6-delete-all :: salary slip stored from step 1
+  [phone-390] PASS J6-delete-all :: opened as dialog on same page
+  [phone-390] PASS J6-delete-all :: no console errors: after delete-all
+  [phone-390] PASS J6-delete-all :: deleted receipt page
+  [phone-390] PASS J6-delete-all :: receipt says login no longer works
+  [phone-390] PASS J6-delete-all :: no console errors: login page after deletion
+  [phone-390] PASS J6-delete-all :: expected console message seen: failed login :: console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/accounts/login/)
+  [phone-390] PASS J6-delete-all :: no console errors: failed login
+  [phone-390] PASS J6-delete-all :: login fails after delete-all (stays on sign in, error shown)
+  [phone-390] PASS J6-delete-all :: no console errors: home after failed login
+  [phone-390] PASS J6-delete-all :: still anonymous (redirected to sign in)
+  [phone-390] PASS J6-delete-all :: no console errors: end of run
+
+SUMMARY: 154 passed, 0 failed, 154 checks

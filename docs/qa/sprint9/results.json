@@ -1,0 +1,1574 @@
+[
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "no console errors: signup page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "no console errors: after sign up",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "lands on check-email page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "check-email heading",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "verification email found via mailpit API (fetched from browser page)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "email subject",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "no console errors: verify link",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "email confirmed",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "expected console message seen: verify link reused",
+  "ok": true,
+  "detail": "console.error: Failed to load resource: the server responded with a status of 410 (Gone) (http://localhost:8000/accounts/verify/SPKVvITnV0WN9OC-03x811lKVnQzEXkkcAbjwsagK08/)"
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "no console errors: verify link reused",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "verify link works once only",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "no console errors: login page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "no console errors: after sign in",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "after login: consent screen",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "consent heading",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "no console errors: after consent",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "after consent: onboarding step 1",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "slip chosen (name chip visible)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "no console errors: after step 1",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "step 2 reached",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "step 2 heading",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J5-empty-dashboard",
+  "check": "no console errors: after skip step 2",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J5-empty-dashboard",
+  "check": "dashboard reached",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J5-empty-dashboard",
+  "check": "empty state message",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J5-empty-dashboard",
+  "check": "no zero figures shown as facts",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J5-empty-dashboard",
+  "check": "no earnings or spending tiles",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J5-empty-dashboard",
+  "check": "offers add expense and finish step 2",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "no console errors: account",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "account shows Edit details link",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "account shows Age row",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "Edit details link target",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "no console errors: edit page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "edit form prefilled with stored values",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "one slip stored and on disk before replace",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "no console errors: edit page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "age 17 refused: HTTP 400",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "age 17 refused: says \"You must be 18 or older\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "age 17 page does not echo the typed salary/name",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "age 17: nothing changed in DB",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "age 17: no audit row added",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "age 17: slip untouched",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "no console errors: age17",
+  "ok": false,
+  "detail": "console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) screenshot=tests/e2e/artifacts/desk-1280-T-118-no_console_errors__age17-1796453563538.png"
+ },
+ {
+  "journey": "T-118",
+  "check": "no console errors: edit page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "salary 0 and CTC \"abc\": 400 with field errors",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "typed name kept in the form after error",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "invalid: nothing saved",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "negative salary refused (400)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "no console errors: edit page",
+  "ok": false,
+  "detail": "console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) screenshot=tests/e2e/artifacts/desk-1280-T-118-no_console_errors__edit_page-1796453568567.png"
+ },
+ {
+  "journey": "T-118",
+  "check": "CTC warning appears live (JS) while typing",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "saved: lands on Account",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "saved message shown",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "CTC warning shown after save (warn, not block)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "account shows new name, age, Indian-comma amounts",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "DB has new values (name, 31, 125000, 1000000)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "one profile_edit audit row added",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "no console errors: save",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "no console errors: edit page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "no CTC warning when CTC >= 12 x salary",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "no console errors: edit page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "age \"18\" accepted",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "age \"100\" accepted",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "age \"101\" refused",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "age \"0\" refused",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "age \"-3\" refused",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "age \"17.5\" refused",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "age \"abc\" refused",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "age \"\" refused",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "edge exponent: either refused or saved sanely (no 500)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "edge huge: either refused or saved sanely (no 500)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "edge empty name: either refused or saved sanely (no 500)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "edge 300-char name: either refused or saved sanely (no 500)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "no console errors: edit page",
+  "ok": false,
+  "detail": "console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) screenshot=tests/e2e/artifacts/desk-1280-T-118-no_console_errors__edit_page-1796453576307.png"
+ },
+ {
+  "journey": "T-118",
+  "check": "slip .exe (JS on): bad file never stored, old slip kept",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "slip .exe (JS on): a reason is shown",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "no console errors: edit page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "slip 25 MB pdf (JS on): bad file never stored, old slip kept",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "slip 25 MB pdf (JS on): a reason is shown",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "no console errors: edit page (no JS)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "slip .exe (JS off, server side): refused with reason, nothing saved, old slip kept",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "no console errors: edit page (no JS)",
+  "ok": false,
+  "detail": "console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) screenshot=tests/e2e/artifacts/desk-1280-T-118-no_console_errors__edit_page__no_JS_-1796453588184.png"
+ },
+ {
+  "journey": "T-118",
+  "check": "slip 25 MB pdf (JS off, server side): refused with reason, nothing saved, old slip kept",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "no console errors: edit page",
+  "ok": false,
+  "detail": "console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) screenshot=tests/e2e/artifacts/desk-1280-T-118-no_console_errors__edit_page-1796453592793.png"
+ },
+ {
+  "journey": "T-118",
+  "check": "valid PNG replace: saved",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "exactly one slip row, with a NEW key, file present",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "OLD slip file is deleted from the media volume",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "no console errors: account",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "new slip downloadable by owner via Account (HTTP 200, the NEW bytes)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "profile_edit audit rows exist and hold only action/object ids/ip hash (no amounts)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "app log (last 30 min) contains no salary/CTC/name values from this test",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "no console errors: edit page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "CSRF: POST with no token / wrong token / no cookie -> 403",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "CSRF: nothing changed",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "anonymous GET edit page redirects to sign in",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "no console errors: edit page",
+  "ok": false,
+  "detail": "console.error: Failed to load resource: the server responded with a status of 403 (Forbidden) (http://localhost:8000/account/details/edit/) | console.error: Failed to load resource: the server responded with a status of 403 (Forbidden) (http://localhost:8000/account/details/edit/) | console.error: Failed to load resource: the server responded with a status of 403 (Forbidden) (http://localhost:8000/account/details/edit/) screenshot=tests/e2e/artifacts/desk-1280-T-118-no_console_errors__edit_page-1796453610905.png"
+ },
+ {
+  "journey": "T-118",
+  "check": "no console errors: step1 (reference)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "no console errors: expenses (reference)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "edit page uses only the shared app.css, no inline styles",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "primary button and h1 match another page (computed style)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "no console errors: imports page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "no console errors: after upload",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "mapping screen",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "all required fields matched",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "no console errors: after mapping",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "preview screen",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "preview reads 10 rows",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "found tag selects for rows 5 and 6",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "no console errors: after save tags",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "tag totals after tagging",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "acknowledge box",
+  "ok": true,
+  "detail": "not shown (no rows skipped in this fixture)"
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "no console errors: after confirm",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "import confirmed message",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "no console errors: dashboard Oct 2026",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "earnings 85,620.00",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "spending 31,400.50",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "net savings 54,219.50",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "first import: 10 rows in ledger",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "no console errors: imports",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "same file again: warning \"You already imported this exact file\" shown",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "same file again: \"10 rows already imported\" shown",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "confirm: message says 0 rows imported, 10 skipped as duplicate",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "confirm added 0 new rows (DB count unchanged)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "no console errors: dashboard",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "dashboard totals unchanged 85,620.00 / 31,400.50 / 54,219.50",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "no console errors: expenses Nov",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "no console errors: imports",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "overlap preview: NO same-file warning (different file)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "overlap preview: \"4 rows already imported\" (3 old + 1 case/space variant of old row)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "overlap confirm message: Imported 5 rows, Skipped 4",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "ledger = 10 old + 1 manual + 5 new = 16",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "manual expense identical to an imported row is NOT a duplicate (both kept)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "two genuinely identical new rows in one file both added",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "no console errors: dashboard Nov",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "Nov spending 1,794.00 and earnings 1,000.00",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "no console errors: dashboard Oct",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J2-bank-import",
+  "check": "Oct spending = 31,400.50 + 3,200.51 = 34,601.01",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "no console errors: categories",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "categories page lists defaults incl. Other with counts",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "add: \"Travel Cab\" (trimmed, spaces collapsed) appears, before Other, with success message",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "add 51 chars (server side, bypassing maxlength): 400 \"50 characters at most\"",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "add empty: refused with message (400)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "add duplicate ignoring case: refused with message (400)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "add spaces only: refused with message (400)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "name with markup is escaped (no live <b> tag in the list)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "rename works (list shows Temp, not the old name)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "rename to an existing name (case-insensitive) refused",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "no console errors: expenses Oct",
+  "ok": false,
+  "detail": "console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/categories/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/categories/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/categories/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/categories/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/categories/41951014-c9ce-4b50-9cee-16add4c2a823/rename/) screenshot=tests/e2e/artifacts/desk-1280-T-104-no_console_errors__expenses_Oct-1796453646393.png"
+ },
+ {
+  "journey": "T-104",
+  "check": "imported rows have a category select + button and NO amount/date inputs",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "imported row category changed (message + list shows Travel Cab on that row)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "only the category column changed (date, amount, note identical), one row",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "amount/date/note cannot be changed on an imported row (extra POST fields ignored; edit/delete URLs 404)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "recategorise POST without CSRF token -> 403",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "a bad category id is refused",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "no console errors: dashboard",
+  "ok": false,
+  "detail": "console.error: Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:8000/expenses/ba9ff7e5-5027-4f5e-a897-2e680131c8ef/edit/) | console.error: Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:8000/expenses/ba9ff7e5-5027-4f5e-a897-2e680131c8ef/edit/) | console.error: Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:8000/expenses/ba9ff7e5-5027-4f5e-a897-2e680131c8ef/delete/) | console.error: Failed to load resource: the server responded with a status of 403 (Forbidden) (http://localhost:8000/expenses/ba9ff7e5-5027-4f5e-a897-2e680131c8ef/category/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/expenses/ba9ff7e5-5027-4f5e-a897-2e680131c8ef/category/) screenshot=tests/e2e/artifacts/desk-1280-T-104-no_console_errors__dashboard-1796453651430.png"
+ },
+ {
+  "journey": "T-104",
+  "check": "dashboard spending unchanged by re-categorising (34,601.01)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "no console errors: categories",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "no console errors: expenses Oct",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "rename shows everywhere: expenses list, add-expense dropdown, per-row dropdowns",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "manual expense created in the renamed category shows it",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "no console errors: categories",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "delete unused: confirm page says no expenses use it",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "unused category deleted",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "Cab Rides is listed as used (2 transactions)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "delete used: page says 2 transactions will move to Other, has a tick box",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "delete used WITHOUT the tick: refused, category and rows kept",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "delete used WITH the tick: category gone, its 2 rows now in Other, nothing lost",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "\"Other\" cannot be deleted (explained, no delete button)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "no console errors: categories",
+  "ok": false,
+  "detail": "console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/categories/a25a8c10-3a8f-4fb3-a9d0-0e4d06f8b282/delete/) | console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/categories/ea0a7197-3c04-4583-b523-00fb3dedd0a4/delete/) screenshot=tests/e2e/artifacts/desk-1280-T-104-no_console_errors__categories-1796453667428.png"
+ },
+ {
+  "journey": "T-104",
+  "check": "direct POST delete of \"Other\" is refused and Other remains",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "no console errors: A categories",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "no console errors: A expenses",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "no console errors: A categories",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "A's categories unaffected by B",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "no console errors: categories no JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "JS off: add category works",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "no console errors: expenses no JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "JS off: re-categorise an imported row works",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "no console errors: categories no JS",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "JS off: rename works",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-104",
+  "check": "JS off: delete used category after tick moves rows to Other",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "Wording",
+  "check": "no console errors: imports",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "Wording",
+  "check": "import preview (holdings) shows no \"Gain\" anywhere",
+  "ok": false,
+  "detail": "{\"visibleGain\":\"und A 100.0000 ₹10,000.00 ₹11,500.00 ▲ GAIN +₹1,500.00 2 Fictional Value Fund \",\"attrGain\":null,\"srGain\":null,\"profit\":false,\"loss\":false} screenshot=tests/e2e/artifacts/desk-1280-Wording-import_preview__holdings__shows_no__Gain__anywhere-1796453690933.png"
+ },
+ {
+  "journey": "Wording",
+  "check": "import preview shows Profit and Loss words",
+  "ok": false,
+  "detail": " screenshot=tests/e2e/artifacts/desk-1280-Wording-import_preview_shows_Profit_and_Loss_words-1796453690997.png"
+ },
+ {
+  "journey": "Wording",
+  "check": "no console errors: dashboard scope all",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "Wording",
+  "check": "dashboard investments KPI says Profit (no Gain)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "Wording",
+  "check": "no console errors: investments",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "Wording",
+  "check": "investments/holdings page says Profit and Loss, no Gain",
+  "ok": false,
+  "detail": "{\"visibleGain\":null,\"attrGain\":null,\"srGain\":null,\"profit\":false,\"loss\":false} screenshot=tests/e2e/artifacts/desk-1280-Wording-investments_holdings_page_says_Profit_and_Loss__no_Gain-1796453694063.png"
+ },
+ {
+  "journey": "Wording",
+  "check": "losses show the word Loss, the glyph and a minus sign",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "Wording",
+  "check": "profits show the word Profit, the glyph and a plus sign",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "Wording",
+  "check": "no console errors: dashboard",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "Wording",
+  "check": "no console errors: expenses",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "Wording",
+  "check": "no \"Gain\" on expenses",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "Wording",
+  "check": "no console errors: account",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "Wording",
+  "check": "no \"Gain\" on account",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "Wording",
+  "check": "no console errors: imports index",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "Wording",
+  "check": "no \"Gain\" on imports index",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "Wording",
+  "check": "no console errors: categories",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "Wording",
+  "check": "no \"Gain\" on categories",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "Wording",
+  "check": "no console errors: dashboard default",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "Wording",
+  "check": "no \"Gain\" on dashboard default",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "Wording",
+  "check": "no console errors: edit details",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "Wording",
+  "check": "no \"Gain\" on edit details",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "S9-390",
+  "check": "no console errors: 118-account-390",
+  "ok": false,
+  "detail": "console.error: Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:8000/account/export/) screenshot=tests/e2e/artifacts/desk-1280-S9-390-no_console_errors__118-account-390-1796453701998.png"
+ },
+ {
+  "journey": "S9-390",
+  "check": "no horizontal scroll at 390 on 118-account-390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "S9-390",
+  "check": "no console errors: 118-edit-390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "S9-390",
+  "check": "no horizontal scroll at 390 on 118-edit-390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "S9-390",
+  "check": "no console errors: 104-categories-390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "S9-390",
+  "check": "no horizontal scroll at 390 on 104-categories-390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "S9-390",
+  "check": "no console errors: 104-expenses-390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "S9-390",
+  "check": "no horizontal scroll at 390 on 104-expenses-390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "S9-390",
+  "check": "no console errors: wording-dashboard-390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "S9-390",
+  "check": "no horizontal scroll at 390 on wording-dashboard-390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "S9-390",
+  "check": "no console errors: wording-investments-390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "S9-390",
+  "check": "no horizontal scroll at 390 on wording-investments-390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "S9-390",
+  "check": "no console errors: edit 390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "S9-390",
+  "check": "390: age 17 refused",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "S9-390",
+  "check": "no console errors: edit 390",
+  "ok": false,
+  "detail": "console.error: Failed to load resource: the server responded with a status of 400 (Bad Request) (http://localhost:8000/account/details/edit/) screenshot=tests/e2e/artifacts/desk-1280-S9-390-no_console_errors__edit_390-1796453710014.png"
+ },
+ {
+  "journey": "S9-390",
+  "check": "390: CTC warning visible",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "S9-390",
+  "check": "no console errors: expenses 390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "S9-390",
+  "check": "no console errors: imports 390",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "S9-390",
+  "check": "390: same-file warning and \"already imported\" note visible, no overflow",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "cleanup",
+  "check": "throwaway user deleted via the app delete-all",
+  "ok": true,
+  "detail": "/account/deleted/"
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "no console errors: signup page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "no console errors: after sign up",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "lands on check-email page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "check-email heading",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "verification email found via mailpit API (fetched from browser page)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "email subject",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "no console errors: verify link",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "email confirmed",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "expected console message seen: verify link reused",
+  "ok": true,
+  "detail": "console.error: Failed to load resource: the server responded with a status of 410 (Gone) (http://localhost:8000/accounts/verify/PZj-bPEEabpScvbJ2_qMYbnCLdp6ggDj4ZHkBUDwAO8/)"
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "no console errors: verify link reused",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "verify link works once only",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "no console errors: login page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "no console errors: after sign in",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "after login: consent screen",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "consent heading",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "no console errors: after consent",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "after consent: onboarding step 1",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "slip chosen (name chip visible)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "no console errors: after step 1",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "step 2 reached",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J1-signup-onboarding",
+  "check": "step 2 heading",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J5-empty-dashboard",
+  "check": "no console errors: after skip step 2",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J5-empty-dashboard",
+  "check": "dashboard reached",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J5-empty-dashboard",
+  "check": "empty state message",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J5-empty-dashboard",
+  "check": "no zero figures shown as facts",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J5-empty-dashboard",
+  "check": "no earnings or spending tiles",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "J5-empty-dashboard",
+  "check": "offers add expense and finish step 2",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "no console errors: B edit page",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "isolation: user B sees B data (not A)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "isolation: B edit changed B only; A unchanged",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "B audit row belongs to B",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "no console errors: B edit",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "IDOR: extra user/id fields do not touch user A",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "no console errors: B expenses",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "no console errors: B categories",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "user B sees only own category list (no Temp / Cab Rides / A names)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "isolation: B gets 404 on A's category rename/delete and expense recategorise (GET and POST)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "no console errors: x",
+  "ok": false,
+  "detail": "console.error: Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:8000/categories/8d659ba9-cd43-4d60-b856-3f38cbe475c6/rename/) | console.error: Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:8000/categories/8d659ba9-cd43-4d60-b856-3f38cbe475c6/rename/) | console.error: Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:8000/categories/8d659ba9-cd43-4d60-b856-3f38cbe475c6/delete/) | console.error: Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:8000/categories/8d659ba9-cd43-4d60-b856-3f38cbe475c6/delete/) | console.error: Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:8000/expenses/cff2dfbd-3a40-457e-b6d7-04f6ea0216e3/category/) | console.error: Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:8000/expenses/cff2dfbd-3a40-457e-b6d7-04f6ea0216e3/category/) screenshot=tests/e2e/artifacts/desk-1280-T-118-no_console_errors__x-1796453673968.png"
+ },
+ {
+  "journey": "T-118",
+  "check": "no console errors: B expenses",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "T-118",
+  "check": "B cannot move own expense into A's category (refused, unchanged)",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "journey": "cleanup",
+  "check": "throwaway user deleted via the app delete-all",
+  "ok": true,
+  "detail": "/account/deleted/"
+ }
+]
