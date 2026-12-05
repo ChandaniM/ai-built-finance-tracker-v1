@@ -145,6 +145,29 @@ def test_deficit_month_is_not_colour_only(client, books):
     assert not nov_bar["deficit"] and nov_bar["label"] == "46.3k"
 
 
+def test_phone_variant_charts_and_stacked_tables(client, books):
+    """B-1..B-3: a separate narrow viewBox (so 12 px text stays 12 px on a phone), stacked tables,
+    and no table inside a scroll box."""
+    html = page(client)
+    assert 'id="tr-es-m"' in html and 'id="tr-net-m"' in html
+    assert 'viewBox="0 0 300 280"' in html and 'viewBox="0 0 720 280"' in html
+    assert "hatch-net-m" in html  # unique pattern ids per variant
+    assert "table--stack" in html.split('id="trend-h"')[1]
+    assert "table-wrap" not in html.split('id="cat-h"')[1].split('id="ivc-h"')[0]
+    assert 'data-label="Net savings"' in html and 'data-label="Result"' in html
+    rows = rows_page(client, kind="spending", month="2026-11")
+    assert "table--stack" in rows and 'data-label="Amount"' in rows and "table-wrap" not in rows
+    assert 'title="Groceries"' in rows
+
+
+def test_phone_chart_labels_thin_out_for_twelve_months(books):
+    months = services.trend(books, 2026, 11, 12)
+    bars = charts.net_chart(months, phone=True)["bars"]
+    assert sum(b["show_mo"] for b in bars) == 6 and not any(b["show_val"] for b in bars)
+    wide = charts.net_chart(months)["bars"]
+    assert all(b["show_mo"] for b in wide)
+
+
 def test_trend_table_amounts(client, books):
     html = page(client)
     assert "₹86,250.50" in html and "₹40,000.00" in html and "₹46,250.50" in html

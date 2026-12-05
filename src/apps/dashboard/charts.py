@@ -77,17 +77,33 @@ def _ticks(lo: Decimal, hi: Decimal) -> list[dict[str, Any]]:
     return [{"y": _y(v, lo, hi), "text": ("-" if v < 0 else "") + compact(v)} for v in values]
 
 
-def earn_spend_chart(months: list[TrendMonth]) -> dict[str, Any]:
+def _frame(phone: bool) -> tuple[int, int]:
+    """(width, left padding) of the viewBox. The phone variant is drawn 300 wide so its
+    12 px text stays 12 px when scaled into a 390 px screen."""
+    return (300, 44) if phone else (W, LEFT)
+
+
+def _show_month(i: int, slot: float) -> bool:
+    return slot >= 30 or i % 2 == 0  # crowded phone axes label every second month
+
+
+def earn_spend_chart(months: list[TrendMonth], phone: bool = False) -> dict[str, Any]:
     """Grouped bars: earnings (solid) and spending (hatched) per month, zero-based axis."""
     peak = max((max(m.totals.earnings, m.totals.spending) for m in months), default=Decimal(0))
     hi = _nice_max(peak)
-    slot = (W - LEFT - RIGHT) / len(months)
+    w, left = _frame(phone)
+    slot = (w - left - RIGHT) / len(months)
     bar = min(slot * 0.36, 26)
     base = _y(Decimal(0), Decimal(0), hi)
     bars = []
     for i, m in enumerate(months):
-        cx = LEFT + slot * (i + 0.5)
-        item: dict[str, Any] = {"cx": round(cx, 1), "m": m, "has": m.totals.count > 0}
+        cx = left + slot * (i + 0.5)
+        item: dict[str, Any] = {
+            "cx": round(cx, 1),
+            "m": m,
+            "has": m.totals.count > 0,
+            "show_mo": _show_month(i, slot),
+        }
         if item["has"]:
             for key, val, x in (
                 ("earn", m.totals.earnings, cx - bar - 1),
@@ -102,24 +118,31 @@ def earn_spend_chart(months: list[TrendMonth]) -> dict[str, Any]:
                 }
         bars.append(item)
     return {
-        "w": W, "h": H, "base": base, "left": LEFT, "right": W - RIGHT, "bars": bars,
+        "w": w, "h": H, "base": base, "left": left, "right": w - RIGHT, "bars": bars,
         "ticks": _ticks(Decimal(0), hi), "label_y": H - 10,
     }  # fmt: skip
 
 
-def net_chart(months: list[TrendMonth]) -> dict[str, Any]:
+def net_chart(months: list[TrendMonth], phone: bool = False) -> dict[str, Any]:
     """Net savings per month as bars from a zero line: surplus up, deficit down (hatched)."""
     nets = [m.totals.net_savings for m in months if m.totals.count]
     hi = _nice_max(max([Decimal(0), *nets]))
     low = min([Decimal(0), *nets])
     lo = -_nice_max(-low) if low < 0 else Decimal(0)
-    slot = (W - LEFT - RIGHT) / len(months)
+    w, left = _frame(phone)
+    slot = (w - left - RIGHT) / len(months)
     bar = min(slot * 0.5, 36)
     zero = _y(Decimal(0), lo, hi)
     bars = []
     for i, m in enumerate(months):
-        cx = LEFT + slot * (i + 0.5)
-        item: dict[str, Any] = {"cx": round(cx, 1), "m": m, "has": m.totals.count > 0}
+        cx = left + slot * (i + 0.5)
+        item: dict[str, Any] = {
+            "cx": round(cx, 1),
+            "m": m,
+            "has": m.totals.count > 0,
+            "show_mo": _show_month(i, slot),
+            "show_val": slot >= 44,  # value labels only where they fit at 12 px; table has all
+        }
         if item["has"]:
             net = m.totals.net_savings
             top = _y(net, lo, hi)
@@ -134,6 +157,6 @@ def net_chart(months: list[TrendMonth]) -> dict[str, Any]:
             )
         bars.append(item)
     return {
-        "w": W, "h": H, "zero": zero, "left": LEFT, "right": W - RIGHT, "bars": bars,
+        "w": w, "h": H, "zero": zero, "left": left, "right": w - RIGHT, "bars": bars,
         "ticks": _ticks(lo, hi), "label_y": H - 10,
     }  # fmt: skip

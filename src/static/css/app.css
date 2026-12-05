@@ -428,6 +428,25 @@ a.mp__btn:hover { background: var(--c-sunken); }
 .chart__k--earn { background: var(--c-brand); }
 .chart__k--spend { background: repeating-linear-gradient(45deg, var(--c-brand) 0 3px, #fff 3px 6px); }
 .table .loss { color: var(--c-loss); }
+.table--rows { table-layout: fixed; }
+.table--rows td, .table--rows th { overflow-wrap: anywhere; }
+.table--rows .rows__desc { width: 38%; }
+.chart--phone { display: none; }
+@media (max-width: 719px) {
+  .chart--wide { display: none; }
+  .chart--phone { display: block; }
+  .table--rows { table-layout: auto; }
+  .table--rows .rows__desc { width: auto; }
+  .table--stack tfoot tr { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; background: var(--c-canvas); }
+  .table--stack tfoot th, .table--stack tfoot td { display: block; border: 0; height: auto; padding: 4px 8px; background: none; }
+  .table--stack td[colspan] { display: block; text-align: left; }
+  .donut-table { min-width: 0; flex: 1 1 100%; }
+  .donut { margin: 0 auto; }
+}
+.donut-table .table { table-layout: fixed; }
+.donut-table th, .donut-table td { overflow-wrap: anywhere; }
+.donut-table .table .r { width: 104px; }
+.donut-table .table .r:last-child { width: 64px; }
 .table td.r a { text-decoration: underline; }
 
 /* ---------- page-specific: expenses (exp-) ---------- */

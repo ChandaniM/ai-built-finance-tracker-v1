@@ -8,12 +8,12 @@
 <section class="card" aria-labelledby="rows-h">
   <h2 id="rows-h" class="sr">Rows</h2>
   {% if items %}
-  <div class="table-wrap"><table class="table">
+  <table class="table table--stack table--rows">
     <caption class="sr">{{ title }} in {{ month_label }}: {{ items|length }} row{{ items|length|pluralize }}</caption>
     <thead><tr><th scope="col">Date</th><th scope="col">Description</th><th scope="col">Category</th>{% if kind == "net" %}<th scope="col">Type</th>{% endif %}<th scope="col" class="r">Amount</th></tr></thead>
     <tbody>
     {% for r in items %}
-    <tr><th scope="row">{{ r.txn_date|date:"d/m/Y" }}</th><td>{{ r.note|default:"(no description)" }}</td><td>{% if r.type == "expense" %}{{ r.category.name|default:"Uncategorised" }}{% else %}<span class="muted">Income</span>{% endif %}</td>{% if kind == "net" %}<td>{% if r.type == "income" %}Earning{% else %}Spending{% endif %}</td>{% endif %}<td class="r num">{% if kind == "net" and r.type == "expense" %}-{% endif %}{{ r.amount|inr2 }}</td></tr>
+    <tr><th scope="row" data-label="Date">{{ r.txn_date|date:"d/m/Y" }}</th><td class="rows__desc" data-label="Description" title="{{ r.note }}">{{ r.note|default:"(no description)" }}</td><td data-label="Category">{% if r.type == "expense" %}{{ r.category.name|default:"Uncategorised" }}{% else %}<span class="muted">Income</span>{% endif %}</td>{% if kind == "net" %}<td data-label="Type">{% if r.type == "income" %}Earning{% else %}Spending{% endif %}</td>{% endif %}<td class="r num" data-label="Amount">{% if kind == "net" and r.type == "expense" %}-{% endif %}{{ r.amount|inr2 }}</td></tr>
     {% endfor %}
     </tbody>
     <tfoot>
@@ -25,7 +25,7 @@
     <tr><th scope="row" colspan="3">Total of {{ items|length }} row{{ items|length|pluralize }}</th><td class="r num">{{ total|inr2 }}</td></tr>
     {% endif %}
     </tfoot>
-  </table></div>
+  </table>
   {% else %}
   <p class="muted">No rows for this figure in {{ month_label }}.</p>
   {% endif %}

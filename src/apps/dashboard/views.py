@@ -83,6 +83,8 @@ def render_dashboard(request: HttpRequest, profile: Profile) -> HttpResponse:
         span=span,
         chart_es=charts.earn_spend_chart(trend_months),
         chart_net=charts.net_chart(trend_months),
+        chart_es_m=charts.earn_spend_chart(trend_months, phone=True),
+        chart_net_m=charts.net_chart(trend_months, phone=True),
     )
     if totals.count == 0:
         context["state"] = "no_month"  # data exists, but not in this month (screen 19)
