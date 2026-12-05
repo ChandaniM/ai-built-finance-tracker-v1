@@ -34,7 +34,6 @@ class Step1Result:
     already_saved: bool = False
 
 
-
 @dataclass
 class EditResult:
     under_18: bool = False
