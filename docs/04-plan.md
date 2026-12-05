@@ -213,7 +213,7 @@ Source: Owner approval 2026-12-05 ("only 3-4 do what you recommended", `docs/dec
 
 | ID | Title | Epic | Est h (range) | Depends on | Acceptance criteria (ref) | Design-dep | Role | Status |
 |---|---|---|---|---|---|---|---|---|
-| T-102 | Traceability click-through: each dashboard figure links to the source rows it is made of | E12 | 10 (8-14) | T-047 | FR-19 (Should); Owner 2026-12-05 (d) | yes | developer (Dev C) | In progress |
+| T-102 | Traceability click-through: each dashboard figure links to the source rows it is made of | E12 | 10 (8-14) | T-047 | FR-19 (Should); Owner 2026-12-05 (d) | yes | developer (Dev C) | Verified (by tester) |
 | T-103 | Spending by category chart, built-in SVG (no chart library). Replaces the earlier "could move to S6" note | E12 | 8 (6-10) | T-047, T-028 | FR-13 breakdown (Should); Owner 2026-12-05 (b) | yes | developer (Dev C) | Verified (by tester) |
 | T-106 | Export my own data to CSV: own expenses and holdings only, no files, masked account numbers. PM proposal: export shows only the signed-in user's rows (isolation test) and logs no amounts | E12 | 4 (3-6) | T-047 | Could; arch s.8 E8 (CSV export, no FR); Owner 2026-12-05 (c) | no | developer (Dev D) | Verified (by tester) |
 | T-107 | Trend charts as built-in SVG (replaces Chart.js; no library download) | E12 | 8 (6-12) | T-047 | Could (charts); Owner 2026-12-05 (b) | yes | developer (Dev C) | In progress |
