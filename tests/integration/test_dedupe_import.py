@@ -152,6 +152,27 @@ def test_all_or_nothing_still_holds(monkeypatch):
     assert second.status == ImportBatch.PREVIEWED
 
 
+def test_overlapping_confirm_race_gives_friendly_message_not_500(monkeypatch):
+    """Simulated race: the duplicate check sees a stale ledger (rows 1-3 not there yet), so the
+    insert hits the DB unique index. Expect a message, a clean rollback, batch still previewed."""
+    client, user = make_client()
+    confirm(client, stage(client, user, csv_for(range(1, 4))))  # "the other import"
+    second = stage(client, user, csv_for(range(1, 8)))
+    from apps.imports import bank_commit
+
+    monkeypatch.setattr(bank_commit, "new_rows", lambda user_id, txns: txns)  # stale snapshot
+    r = client.post(
+        reverse("imports:bank_confirm", args=[second.pk]), {"acknowledge_skip": "on"}, follow=True
+    )
+    assert r.status_code == 200
+    assert r.redirect_chain[-1][0] == reverse("imports:preview", args=[second.pk])
+    texts = [str(m) for m in r.context["messages"]]
+    assert "Another import just added some of these rows. Please review the preview again." in texts
+    assert count(user) == 3  # nothing from the second batch
+    second.refresh_from_db()
+    assert second.status == ImportBatch.PREVIEWED and second.storage_key
+
+
 def test_db_rejects_same_hash_for_same_user_but_allows_blank_and_other_user():
     _, u1 = make_client("u1@example.com")
     _, u2 = make_client("u2@example.com")

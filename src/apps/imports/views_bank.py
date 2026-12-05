@@ -6,6 +6,7 @@ when the user ticks the acknowledgement ("acknowledge_skip") that those rows wil
 The choice UI is in the preview (Track A, T-036); the rule is enforced here on the server."""
 
 from django.contrib import messages
+from django.db import IntegrityError
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import redirect
 from django.views.decorators.http import require_POST
@@ -45,6 +46,15 @@ def bank_confirm(request: HttpRequest, batch_id) -> HttpResponse:
     except BatchStateError as exc:
         messages.warning(request, str(exc))
         return redirect("imports:index")
+    except IntegrityError:
+        # Race: another import inserted some of these rows after our duplicate check. The unique
+        # index blocked the insert and confirm_batch's atomic block already rolled everything
+        # back (batch still previewed, file kept), so the user can simply review again.
+        messages.warning(
+            request,
+            "Another import just added some of these rows. Please review the preview again.",
+        )
+        return redirect("imports:preview", batch_id=batch.pk)
     counts = done.commit_counts or {}
     created = counts.get("created", done.row_count)
     dups = counts.get("duplicates", 0)
