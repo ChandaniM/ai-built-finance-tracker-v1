@@ -10,7 +10,7 @@ from apps.core.templatetags.inr import format_inr
 register = template.Library()
 
 # Visible word and glyph per PL.direction. The glyph is decoration (aria-hidden in the template).
-WORDS = {"Profit": ("Gain", "▲", "gain"), "Loss": ("Loss", "▼", "loss")}
+WORDS = {"Profit": ("Profit", "▲", "gain"), "Loss": ("Loss", "▼", "loss")}
 FLAT = ("No change", "▬", "flat")
 
 

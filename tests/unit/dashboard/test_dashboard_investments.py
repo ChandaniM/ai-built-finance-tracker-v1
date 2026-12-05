@@ -46,7 +46,8 @@ def text(html):
 def test_us4_profit_case_plus_1500_and_15_percent(client, user):
     hold(user, "Alpha Fund", "10000", "11500")
     t = text(client.get("/dashboard/").content.decode())
-    assert "▲ Gain +₹1,500.00" in t  # 11,500 - 10,000
+    assert "▲ Profit +₹1,500.00" in t  # 11,500 - 10,000
+    assert "Gain" not in t and "gain / loss" not in t.lower()  # Owner wording: Profit/Loss only
     assert "+15.00%" in t  # 1,500 / 10,000
 
 
@@ -62,7 +63,7 @@ def test_zero_invested_shows_na_not_a_division(client, user):
     hold(user, "Free Units", "0", "500")
     t = text(client.get("/dashboard/").content.decode())
     assert "n/a" in t
-    assert "▲ Gain +₹500.00" in t
+    assert "▲ Profit +₹500.00" in t
 
 
 def test_no_change_is_worded(client, user):
@@ -176,7 +177,7 @@ def test_no_holdings_shows_guidance_and_no_zero_facts(client, user):
     html = client.get("/dashboard/").content.decode()
     t = text(html)
     assert "No investments yet" in t and "Import a SIP or stock file" in t
-    assert "Total invested" not in t and "Gain / loss" not in t
+    assert "Total invested" not in t and "Profit / loss" not in t
     pattern = r'<section class="card" aria-labelledby="ivc-h">.*?</section>'
     card = re.search(pattern, html, re.S).group(0)
     assert "₹" not in card and "%" not in card  # no investment zeros shown as facts

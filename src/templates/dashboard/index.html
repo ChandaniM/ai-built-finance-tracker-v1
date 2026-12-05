@@ -12,7 +12,7 @@
   <p>Add one thing to see your first figures. We never show zeros as if they were facts.</p>
   <ol class="steps">
     <li>Finish step 2: upload a bank statement to see earnings, spending and savings</li>
-    <li>Import a SIP or stock file to see what you have invested and your gain or loss</li>
+    <li>Import a SIP or stock file to see what you have invested and your profit or loss</li>
     <li>Or add a cash expense by hand</li>
   </ol>
   <div class="btn-row btn-row--center"><a class="btn" href="{% url 'profiles:step2' %}">Finish step 2</a><a class="btn btn--secondary" href="{% url 'ledger:index' %}">Add an expense</a></div>
@@ -46,9 +46,9 @@
     <section class="card kpi" aria-labelledby="spend-h"><h2 id="spend-h" class="micro">Spending</h2><p class="kpi__v">{{ totals.spending|inr2 }}</p><p class="kpi__sub">Investment purchases and transfers are not counted</p></section>
     {% if inv.has_holdings %}
     <section class="card kpi" aria-labelledby="inv-h"><h2 id="inv-h" class="micro">Total invested</h2><p class="kpi__v">{{ inv.all_time.invested|inr2 }}</p><p class="kpi__sub">From your SIP and stock files</p></section>
-    <section class="card kpi" aria-labelledby="gl-h"><h2 id="gl-h" class="micro">Investment gain / loss</h2><p class="kpi__v kpi__v--gl">{% include "dashboard/_gl.html" with pl=inv.all_time %}</p><p class="kpi__sub num">{{ inv.all_time.pct|signed_pct }}{% if inv.all_time.pct is not None %} on {{ inv.all_time.invested|inr2 }}{% else %} (invested amount is zero){% endif %}</p></section>
+    <section class="card kpi" aria-labelledby="gl-h"><h2 id="gl-h" class="micro">Investment profit / loss</h2><p class="kpi__v kpi__v--gl">{% include "dashboard/_gl.html" with pl=inv.all_time %}</p><p class="kpi__sub num">{{ inv.all_time.pct|signed_pct }}{% if inv.all_time.pct is not None %} on {{ inv.all_time.invested|inr2 }}{% else %} (invested amount is zero){% endif %}</p></section>
     {% else %}
-    <section class="card kpi kpi--wide" aria-labelledby="inv-g-h"><h2 id="inv-g-h" class="micro">Investments</h2><p>No investments yet. Import a SIP or stock file to see what you have invested and your gain or loss.</p><div class="btn-row"><a class="btn btn--secondary btn--sm" href="{% url 'imports:index' %}">Import a file</a></div></section>
+    <section class="card kpi kpi--wide" aria-labelledby="inv-g-h"><h2 id="inv-g-h" class="micro">Investments</h2><p>No investments yet. Import a SIP or stock file to see what you have invested and your profit or loss.</p><div class="btn-row"><a class="btn btn--secondary btn--sm" href="{% url 'imports:index' %}">Import a file</a></div></section>
     {% endif %}
   </div>
 </div>
@@ -60,7 +60,7 @@
   {% include "dashboard/_inv_empty.html" %}
   {% else %}
   <p class="small dash-inv-line"><b>{% if scope == 'month' %}Holdings dated in {{ month_label }}{% else %}All time: every holding, latest file each{% endif %}.</b> Invested <b class="num">{{ inv.scoped.invested|inr2 }}</b> &middot; Current value <b class="num">{{ inv.scoped.current|inr2 }}</b> &middot; {% include "dashboard/_gl.html" with pl=inv.scoped %} <span class="num">{{ inv.scoped.pct|signed_pct }}</span></p>
-  {% if inv.rows %}{% include "dashboard/_holdings.html" with rows=inv.rows total=inv.scoped caption="All holdings with invested amount, current value and gain or loss" %}
+  {% if inv.rows %}{% include "dashboard/_holdings.html" with rows=inv.rows total=inv.scoped caption="All holdings with invested amount, current value and profit or loss" %}
   {% else %}<p class="muted">No holdings are dated in {{ month_label }}. Choose All time to see every holding.</p>{% endif %}
   <p class="small"><a class="lnk" href="{% url 'investments' %}">See SIPs and stocks separately</a></p>
   {% endif %}

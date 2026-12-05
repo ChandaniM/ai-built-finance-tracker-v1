@@ -162,7 +162,7 @@ async function j3(run) {
   await submitAndWait(run, 'button[type=submit]', 'Import 3 holdings', 'after SIP confirm');
   await run.go('/dashboard/?month=2026-10&scope=all', 'dashboard with investments');
   const gl = norm(await run.text('section[aria-labelledby=gl-h]'));
-  await run.expect('investments gain +2,500.00', /\+₹?2,500\.00/.test(gl), gl);
+  await run.expect('investments profit +2,500.00', /\+₹?2,500\.00/.test(gl), gl);
   await run.expect('investments +6.25%', /\+6\.25%/.test(gl), gl);
 }
 

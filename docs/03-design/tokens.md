@@ -17,7 +17,7 @@ Contrast ratios below were computed with the WCAG 2.1 relative-luminance formula
 | on-brand-muted | #C9D5EE | Inactive nav, hero sub-text on navy | 7.78 on navy |
 | focus `--c-focus` | #2B50AA | Focus ring (white ring on navy surfaces) | 7.42 white, 6.85 canvas; white on navy 11.48 |
 | gain `--c-gain` | #17703D | Positive text/icon | 6.14 white, 5.67 canvas, 5.49 on gain-bg |
-| gain-bg | #EAF5EE | Gain pill, success callout | |
+| gain-bg | #EAF5EE | Profit pill, success callout | |
 | loss `--c-loss` | #B42318 | Negative text, errors, danger button | 6.57 white, 6.07 canvas, 5.70 on loss-bg, 6.40 on invalid field bg; white on it 6.57 |
 | loss-bg | #FCEBE9 | Error callout, bad-row tint | |
 | warn ink `--c-warn` | #8A4A05 | Warning text/icon on tint | 6.00 on warn-bg, 6.86 white |
@@ -27,7 +27,7 @@ Contrast ratios below were computed with the WCAG 2.1 relative-luminance formula
 | chart track | #E9EEF4 + 1 px #B6C0CC outline | Bullet bar "earned" track | outline 1.84, decorative; value is also in text |
 | disabled text | #6B7787 on sunken | Disabled button | 3.90 (disabled controls are exempt) |
 
-Semantic rule: gain and loss are never colour alone. Loss = minus sign + down triangle + VISIBLE word "Loss" (12 px caps, in the same line as the figure) ; gain = plus + up triangle + visible "Gain". Deltas such as "less than October" carry the triangle and the word "less"/"more", not Gain/Loss. Amber is warning only, never "loss".
+Semantic rule: profit and loss are never colour alone. Loss = minus sign + down triangle + VISIBLE word "Loss" (12 px caps, in the same line as the figure) ; profit = plus + up triangle + visible "Profit". Deltas such as "less than October" carry the triangle and the word "less"/"more", not Profit/Loss. Amber is warning only, never "loss".
 Adjacent donut slices (navy vs blue is 2.1) are separated by white gaps and every slice has a legend row with amount and percent, so no slice depends on colour alone. Not measured: dark-theme values.
 
 ## Typography
@@ -61,7 +61,7 @@ Rule: Plex Mono is used for numbers (money, units, dates in tables) and never fo
 4. Spent uses navy hatch, never red; red is reserved for loss/error.
 5. Sparklines have no axis; the last point has a dot; the label states the unit ("By week").
 6. Never show zero as a fact: no-data months show an empty state, not empty bars.
-7. Net savings and investment gain/loss are separate and never summed (RQ-6); the dashboard says so in a footnote.
+7. Net savings and investment profit/loss are separate and never summed (RQ-6); the dashboard says so in a footnote.
 
 ## Focus and states
 Focus ring: 3 px #2B50AA, 2 px offset, on every interactive element (white on navy). Invalid field: 2 px loss border + icon + message linked by `aria-describedby`; error summary with `role=alert` and links to fields. Disabled continue buttons use `aria-disabled` and still explain what is missing.
@@ -78,7 +78,7 @@ Focus ring: 3 px #2B50AA, 2 px offset, on every interactive element (white on na
 | Thing | Rule |
 |---|---|
 | Money figures | Never truncated, never ellipsised, never wrapped mid-number. Font steps down by formatted length (incl. sign and rupee symbol): 1-10 chars normal; 11-12 chars `l1`; 13+ chars `l2`. Hero 52 / 44 / 36 px (laptop), 40 / 34 / 28 px (phone). KPI value 26 / 22 / 18 px (laptop), 20 / 17 / 15 px (phone). Last resort: `overflow-wrap:anywhere` on the hero figure. |
-| Gain/loss KPI value | Triangle + word + amount may wrap onto 2 lines (word first); the amount never splits. 20 px, 17 px at 11+ chars, 14 px on phone. |
+| Profit/loss KPI value | Triangle + word + amount may wrap onto 2 lines (word first); the amount never splits. 20 px, 17 px at 11+ chars, 14 px on phone. |
 | Donut centre | SVG text size by length: <=9 chars 4.2, 10-11 chars 3.4, 12+ chars 2.7 (stays inside the hole). |
 | Trend rows | Saved figure never wraps (`nowrap`, column is `auto`); the track shrinks (min 40 px). Earned/spent text under the track is visible on laptop only; it wraps. |
 | Fund, stock, expense names | Wrap in full (`overflow-wrap:anywhere`), never truncated, no line clamp: a name is identity, so cutting it hides information. 60 characters take 2 lines at 390 px. |
