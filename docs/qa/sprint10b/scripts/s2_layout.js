@@ -112,13 +112,13 @@ async function measureRows(run, w, href) {
 
 (async () => {
   const browser = await C.lib.launch();
-  for (const w of [390, 768, 1280]) {
+  for (const w of (process.env.WIDTHS || '390,768,1280').split(',').map(Number)) {
     const run = await C.session(browser, 'userA', w);
     for (const month of MONTHS) for (const range of [6, 12]) {
       const shotName = (month === '2026-08' || (month === '2026-12' && range === 12)) ? `dash-${month}-r${range}-${w}` : null;
       await check(run, `/dashboard/?month=${month}&range=${range}`, `@${w} dash ${month} r${range}`, w, shotName);
     }
-    for (const month of MONTHS) {
+    for (const month of (process.env.NOSUMS ? [] : MONTHS)) {
       const n = await sums(run, w, month, 6);
       console.log(`@${w} ${month}: clicked ${n} distinct links`);
     }
