@@ -398,15 +398,15 @@ a.mp__btn:hover { background: var(--c-sunken); }
 .dash-hero__lnk { color: var(--c-on-brand); }
 .kpi .lnk { margin-top: 4px; }
 .donut-wrap { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
-.donut { width: 176px; height: 176px; flex: none; transform: none; }
+.donut { width: 200px; height: 200px; flex: none; transform: none; }
 .donut-table { flex: 1; min-width: 260px; }
 .donut__seg { transform: none; }
 .donut__seg--1 { stroke: var(--ch-1); } .donut__seg--2 { stroke: var(--ch-2); } .donut__seg--3 { stroke: var(--ch-3); }
 .donut__seg--4 { stroke: var(--ch-4); } .donut__seg--5 { stroke: var(--ch-5); } .donut__seg--6 { stroke: var(--ch-6); }
-.donut__n { font: 700 2.6px var(--f-num); fill: #fff; }
+.donut__n { font: 700 2.6px var(--f-num); fill: #fff; } /* 2.6 units x 200/42 = 12.4 px */
 .donut__cap { font: 700 3px var(--f-ui); fill: var(--c-muted); }
 .donut__tot { font-family: var(--f-num); font-weight: 600; fill: var(--c-ink); }
-.donut__tot--l { font-size: 4.2px; } .donut__tot--m { font-size: 3.4px; } .donut__tot--s { font-size: 2.7px; }
+.donut__tot--l { font-size: 4.2px; } .donut__tot--m { font-size: 3.4px; } .donut__tot--s { font-size: 2.6px; }
 .chip-key { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; }
 .swatch { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 4px; color: #fff; font: 700 12px var(--f-num); font-style: normal; flex: none; }
 .swatch--1 { background: var(--ch-1); } .swatch--2 { background: var(--ch-2); } .swatch--3 { background: var(--ch-3); }
@@ -431,10 +431,14 @@ a.mp__btn:hover { background: var(--c-sunken); }
 .table--rows { table-layout: fixed; }
 .table--rows td, .table--rows th { overflow-wrap: anywhere; }
 .table--rows .rows__desc { width: 38%; }
-.chart--phone { display: none; }
+/* One drawing per width band, picked by the chart box width, so text is never scaled below 12 px */
+.chart-box { container-type: inline-size; }
+.chart-box .chart { display: none; }
+.chart-box .chart--xs { display: block; }
+@container (min-width: 360px) { .chart--xs { display: none !important; } .chart--s { display: block !important; } }
+@container (min-width: 520px) { .chart--s { display: none !important; } .chart--m { display: block !important; } }
+@container (min-width: 720px) { .chart--m { display: none !important; } .chart--wide { display: block !important; } }
 @media (max-width: 719px) {
-  .chart--wide { display: none; }
-  .chart--phone { display: block; }
   .table--rows { table-layout: auto; }
   .table--rows .rows__desc { width: auto; }
   .table--stack tfoot tr { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; background: var(--c-canvas); }

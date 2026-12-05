@@ -77,21 +77,26 @@ def _ticks(lo: Decimal, hi: Decimal) -> list[dict[str, Any]]:
     return [{"y": _y(v, lo, hi), "text": ("-" if v < 0 else "") + compact(v)} for v in values]
 
 
-def _frame(phone: bool) -> tuple[int, int]:
-    """(width, left padding) of the viewBox. The phone variant is drawn 300 wide so its
-    12 px text stays 12 px when scaled into a 390 px screen."""
-    return (300, 44) if phone else (W, LEFT)
+# (css class, id suffix, viewBox width). Each is shown only while the chart box is at least as
+# wide as its viewBox (CSS container queries in app.css), so the drawing is never scaled below
+# 1:1 and its 12 px text is never rendered smaller than 12 px, at any screen width.
+VARIANTS = (("xs", "-xs", 240), ("s", "-s", 360), ("m", "-m", 520), ("wide", "", W))
+
+
+def _frame(width: int) -> tuple[int, int]:
+    """(width, left padding) of the viewBox."""
+    return width, (LEFT if width >= 600 else 52 if width >= 500 else 44 if width >= 340 else 40)
 
 
 def _show_month(i: int, slot: float) -> bool:
     return slot >= 30 or i % 2 == 0  # crowded phone axes label every second month
 
 
-def earn_spend_chart(months: list[TrendMonth], phone: bool = False) -> dict[str, Any]:
+def earn_spend_chart(months: list[TrendMonth], width: int = W) -> dict[str, Any]:
     """Grouped bars: earnings (solid) and spending (hatched) per month, zero-based axis."""
     peak = max((max(m.totals.earnings, m.totals.spending) for m in months), default=Decimal(0))
     hi = _nice_max(peak)
-    w, left = _frame(phone)
+    w, left = _frame(width)
     slot = (w - left - RIGHT) / len(months)
     bar = min(slot * 0.36, 26)
     base = _y(Decimal(0), Decimal(0), hi)
@@ -123,13 +128,13 @@ def earn_spend_chart(months: list[TrendMonth], phone: bool = False) -> dict[str,
     }  # fmt: skip
 
 
-def net_chart(months: list[TrendMonth], phone: bool = False) -> dict[str, Any]:
+def net_chart(months: list[TrendMonth], width: int = W) -> dict[str, Any]:
     """Net savings per month as bars from a zero line: surplus up, deficit down (hatched)."""
     nets = [m.totals.net_savings for m in months if m.totals.count]
     hi = _nice_max(max([Decimal(0), *nets]))
     low = min([Decimal(0), *nets])
     lo = -_nice_max(-low) if low < 0 else Decimal(0)
-    w, left = _frame(phone)
+    w, left = _frame(width)
     slot = (w - left - RIGHT) / len(months)
     bar = min(slot * 0.5, 36)
     zero = _y(Decimal(0), lo, hi)

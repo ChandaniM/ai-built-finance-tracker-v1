@@ -1,10 +1,10 @@
-{% load inr pl %}<svg id="tr-net{{ sfx }}" class="chart {{ cls }}" viewBox="0 0 {{ c.w }} {{ c.h }}" role="img" aria-labelledby="tr-net{{ sfx }}-t" focusable="false">
+{% load inr pl %}<svg id="tr-net{{ sfx }}" class="chart chart--{{ cls }}" viewBox="0 0 {{ c.w }} {{ c.h }}" role="img" aria-labelledby="tr-net{{ sfx }}-t" focusable="false">
     <title id="tr-net{{ sfx }}-t">Net savings for each of the last {{ span }} months. Bars above the line are savings. Hatched bars below the line, marked with a minus sign, are months you spent more than you earned.</title>
     <defs><pattern id="hatch-net{{ sfx }}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="chart__pbg"/><rect width="3" height="6" class="chart__ploss"/></pattern></defs>
     {% for t in c.ticks %}<line class="chart__grid" x1="{{ c.left }}" x2="{{ c.right }}" y1="{{ t.y }}" y2="{{ t.y }}"/><text class="chart__tick" x="{{ c.left|add:'-8' }}" y="{{ t.y|add:'4' }}" text-anchor="end">{{ t.text }}</text>{% endfor %}
     <line class="chart__zero" x1="{{ c.left }}" x2="{{ c.right }}" y1="{{ c.zero }}" y2="{{ c.zero }}"/>
     {% for b in c.bars %}
     {% if b.has %}<rect class="{% if b.deficit %}chart__deficit{% else %}chart__saved{% endif %}"{% if b.deficit %} fill="url(#hatch-net{{ sfx }})"{% endif %} x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}"><title>{{ b.m.key }} {% if b.deficit %}deficit{% else %}saved{% endif %} {{ b.m.totals.net_savings|inr2 }}</title></rect>{% if b.show_val %}<text class="chart__val{% if b.deficit %} chart__val--loss{% endif %}" x="{{ b.cx }}" y="{{ b.label_y }}" text-anchor="middle">{% if b.deficit %}&#9660; {% endif %}{{ b.label }}</text>{% endif %}{% endif %}
-    {% if b.show_mo %}<text class="chart__mo{% if b.m.key == month_key %} chart__mo--cur{% endif %}" x="{{ b.cx }}" y="{{ c.label_y }}" text-anchor="middle">{{ b.m.month_abbr }}{% if span == 6 and cls == "chart--wide" %} {{ b.m.year }}{% endif %}</text>{% endif %}
+    {% if b.show_mo %}<text class="chart__mo{% if b.m.key == month_key %} chart__mo--cur{% endif %}" x="{{ b.cx }}" y="{{ c.label_y }}" text-anchor="middle">{{ b.m.month_abbr }}{% if span == 6 and cls == "wide" %} {{ b.m.year }}{% endif %}</text>{% endif %}
     {% endfor %}
   </svg>

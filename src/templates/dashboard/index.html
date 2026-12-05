@@ -49,7 +49,7 @@
     <section class="card kpi" aria-labelledby="inv-h"><h2 id="inv-h" class="micro">Total invested</h2><p class="kpi__v">{{ inv.all_time.invested|inr2 }}</p><p class="kpi__sub">From your SIP and stock files</p></section>
     <section class="card kpi" aria-labelledby="gl-h"><h2 id="gl-h" class="micro">Investment profit / loss</h2><p class="kpi__v kpi__v--gl">{% include "dashboard/_gl.html" with pl=inv.all_time %}</p><p class="kpi__sub num">{{ inv.all_time.pct|signed_pct }}{% if inv.all_time.pct is not None %} on {{ inv.all_time.invested|inr2 }}{% else %} (invested amount is zero){% endif %}</p></section>
     {% else %}
-    <section class="card kpi kpi--wide" aria-labelledby="inv-g-h"><h2 id="inv-g-h" class="micro">Investments</h2><p>No investments yet. Import a SIP or stock file to see what you have invested and your profit or loss.</p><div class="btn-row"><a class="btn btn--secondary btn--sm" href="{% url 'imports:index' %}">Import a file</a></div></section>
+    <section class="card kpi kpi--wide" aria-label="Investments summary"><h2 class="micro">Investments</h2><p>No investments yet. Import a SIP or stock file to see what you have invested and your profit or loss.</p><div class="btn-row"><a class="btn btn--secondary btn--sm" href="{% url 'imports:index' %}">Import a file</a></div></section>
     {% endif %}
   </div>
 </div>

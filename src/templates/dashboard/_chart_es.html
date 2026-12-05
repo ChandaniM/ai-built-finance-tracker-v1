@@ -1,9 +1,9 @@
-{% load inr pl %}<svg id="tr-es{{ sfx }}" class="chart {{ cls }}" viewBox="0 0 {{ c.w }} {{ c.h }}" role="img" aria-labelledby="tr-es{{ sfx }}-t" focusable="false">
+{% load inr pl %}<svg id="tr-es{{ sfx }}" class="chart chart--{{ cls }}" viewBox="0 0 {{ c.w }} {{ c.h }}" role="img" aria-labelledby="tr-es{{ sfx }}-t" focusable="false">
     <title id="tr-es{{ sfx }}-t">Earnings and spending for each of the last {{ span }} months. Solid bars are earnings, hatched bars are spending. The table below lists the amounts.</title>
     <defs><pattern id="hatch-es{{ sfx }}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="chart__pbg"/><rect width="3" height="6" class="chart__pfg"/></pattern></defs>
     {% for t in c.ticks %}<line class="chart__grid" x1="{{ c.left }}" x2="{{ c.right }}" y1="{{ t.y }}" y2="{{ t.y }}"/><text class="chart__tick" x="{{ c.left|add:'-8' }}" y="{{ t.y|add:'4' }}" text-anchor="end">{{ t.text }}</text>{% endfor %}
     {% for b in c.bars %}
     {% if b.has %}<rect class="chart__earn" x="{{ b.earn.x }}" y="{{ b.earn.y }}" width="{{ b.earn.w }}" height="{{ b.earn.h }}"><title>{{ b.m.key }} earned {{ b.m.totals.earnings|inr2 }}</title></rect><rect class="chart__spend" fill="url(#hatch-es{{ sfx }})" x="{{ b.spend.x }}" y="{{ b.spend.y }}" width="{{ b.spend.w }}" height="{{ b.spend.h }}"><title>{{ b.m.key }} spent {{ b.m.totals.spending|inr2 }}</title></rect>{% endif %}
-    {% if b.show_mo %}<text class="chart__mo{% if b.m.key == month_key %} chart__mo--cur{% endif %}" x="{{ b.cx }}" y="{{ c.label_y }}" text-anchor="middle">{{ b.m.month_abbr }}{% if span == 6 and cls == "chart--wide" %} {{ b.m.year }}{% endif %}</text>{% endif %}
+    {% if b.show_mo %}<text class="chart__mo{% if b.m.key == month_key %} chart__mo--cur{% endif %}" x="{{ b.cx }}" y="{{ c.label_y }}" text-anchor="middle">{{ b.m.month_abbr }}{% if span == 6 and cls == "wide" %} {{ b.m.year }}{% endif %}</text>{% endif %}
     {% endfor %}
   </svg>

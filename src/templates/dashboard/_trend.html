@@ -2,13 +2,11 @@
   <div class="dash-inv-head"><div><h2 id="trend-h">Last {{ span }} months</h2><p class="muted small">Earnings against spending, and what you kept each month. The table below carries every figure.</p></div>
   <div class="seg" role="group" aria-label="Months shown"><a href="?month={{ month_key }}&amp;range=6"{% if span == 6 %} aria-current="true"{% endif %}>6 months</a><a href="?month={{ month_key }}&amp;range=12"{% if span == 12 %} aria-current="true"{% endif %}>12 months</a></div></div>
 
-  {% include "dashboard/_chart_es.html" with c=chart_es sfx="" cls="chart--wide" %}
-  {% include "dashboard/_chart_es.html" with c=chart_es_m sfx="-m" cls="chart--phone" %}
+  <div class="chart-box">{% for v in chart_sets %}{% include "dashboard/_chart_es.html" with c=v.es sfx=v.sfx cls=v.cls %}{% endfor %}</div>
   <p class="chart__key small"><span class="chart__k chart__k--earn" aria-hidden="true"></span> Earned (solid) <span class="chart__k chart__k--spend" aria-hidden="true"></span> Spent (hatched)</p>
 
   <h3 class="chart__h">Net savings</h3>
-  {% include "dashboard/_chart_net.html" with c=chart_net sfx="" cls="chart--wide" %}
-  {% include "dashboard/_chart_net.html" with c=chart_net_m sfx="-m" cls="chart--phone" %}
+  <div class="chart-box">{% for v in chart_sets %}{% include "dashboard/_chart_net.html" with c=v.net sfx=v.sfx cls=v.cls %}{% endfor %}</div>
 
   <table class="table table--stack table--rows">
     <caption class="sr">Earnings, spending and net savings for each of the last {{ span }} months. Earned and spent amounts open the rows behind them.</caption>

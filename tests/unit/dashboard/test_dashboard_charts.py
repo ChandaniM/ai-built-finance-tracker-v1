@@ -149,9 +149,10 @@ def test_phone_variant_charts_and_stacked_tables(client, books):
     """B-1..B-3: a separate narrow viewBox (so 12 px text stays 12 px on a phone), stacked tables,
     and no table inside a scroll box."""
     html = page(client)
-    assert 'id="tr-es-m"' in html and 'id="tr-net-m"' in html
-    assert 'viewBox="0 0 300 280"' in html and 'viewBox="0 0 720 280"' in html
-    assert "hatch-net-m" in html  # unique pattern ids per variant
+    for sfx, width in (("-xs", 240), ("-s", 360), ("-m", 520), ("", 720)):
+        assert f'id="tr-es{sfx}"' in html and f'id="tr-net{sfx}"' in html
+        assert f'viewBox="0 0 {width} 280"' in html
+        assert f"hatch-net{sfx}" in html  # unique pattern ids per variant
     assert "table--stack" in html.split('id="trend-h"')[1]
     assert "table-wrap" not in html.split('id="cat-h"')[1].split('id="ivc-h"')[0]
     assert 'data-label="Net savings"' in html and 'data-label="Result"' in html
@@ -162,7 +163,7 @@ def test_phone_variant_charts_and_stacked_tables(client, books):
 
 def test_phone_chart_labels_thin_out_for_twelve_months(books):
     months = services.trend(books, 2026, 11, 12)
-    bars = charts.net_chart(months, phone=True)["bars"]
+    bars = charts.net_chart(months, 240)["bars"]
     assert sum(b["show_mo"] for b in bars) == 6 and not any(b["show_val"] for b in bars)
     wide = charts.net_chart(months)["bars"]
     assert all(b["show_mo"] for b in wide)
