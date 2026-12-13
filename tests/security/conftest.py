@@ -65,6 +65,7 @@ def a_objects(user_a):
     )  # T-119
     return {
         "match_id": str(match.pk),
+        "holding_id": str(Holding.objects.for_user(user_a).first().pk),  # sold-holding removal
         "pk": str(Transaction.objects.for_user(user_a).first().pk),
         "doc_id": str(Document.objects.for_user(user_a).first().pk),
         "user_id": str(user_a.pk),

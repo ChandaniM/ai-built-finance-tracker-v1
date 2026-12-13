@@ -9,12 +9,18 @@ import uuid
 from decimal import Decimal
 from typing import Any
 
+from django.contrib import messages
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 from django.utils import timezone
+from django.views.decorators.http import require_POST
 
 from apps.core.guards import consent_required
+from apps.core.scoped import get_for_user_or_404
+from apps.investments.models import Holding
 from apps.ledger.models import Category
+from apps.privacy import audit
+from apps.privacy.models import AuditEvent
 from apps.profiles.models import Profile, get_profile
 from apps.salary import services as salary_services
 
@@ -221,3 +227,17 @@ def index(request: HttpRequest) -> HttpResponse:
     if profile is None or profile.onboarding_step == Profile.STEP1_SAVED:
         return redirect("home")  # home owns the onboarding resume rules
     return render_dashboard(request, profile)
+
+
+@consent_required
+@require_POST
+def remove_holding(request: HttpRequest, holding_id) -> HttpResponse:
+    """Removes one holding the user has sold. Holdings are snapshots that a newer file only
+    adds to or updates, so a sold fund stayed on the dashboard forever and overstated
+    investments. Another user's holding id gives 404. Only the id goes to the audit log."""
+    holding = get_for_user_or_404(Holding, request.user, id=holding_id)
+    name = holding.name_or_symbol
+    audit.record(AuditEvent.HOLDING_DELETE, user=request.user, obj=holding, request=request)
+    holding.delete()
+    messages.success(request, f"{name} removed. Uploading a newer file that lists it adds it back.")
+    return redirect("dashboard:investments")

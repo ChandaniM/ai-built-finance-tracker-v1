@@ -16,8 +16,12 @@
     <button class="btn btn--sm" type="submit" formaction="{% url 'salary:accept' salary.match.id %}">Accept<span class="sr"> this salary credit</span></button>
     <button class="btn btn--secondary btn--sm" type="submit" formaction="{% url 'salary:reject' salary.match.id %}">Reject<span class="sr"> this salary credit</span></button>
   </form>
+  {% elif salary.state == "rejected" %}
+  <p class="kpi__v">Salary credit from {{ salary.employer }} rejected by you: <span class="pill pill--neutral">rejected</span></p>
+  <p class="kpi__sub">The {{ salary.amount|inr2 }} credit differs from your take-home by {{ salary.difference|inr2 }}. You can change this on the review page.</p>
   {% elif salary.state == "none" %}
-  <p>No salary credit found from {{ salary.employer }} this month.</p>
+  <p>No salary credit found from {{ salary.employer }} this month (expected {{ salary.expected|inr2 }}).</p>
+  <p class="kpi__sub">Your take-home from your profile, not verified.</p>
   {% else %}
   <p class="muted">Add your employer name to check your salary credit against your bank statement.</p>
   <div class="btn-row"><a class="btn btn--secondary btn--sm" href="{% url 'profiles:edit' %}">Add employer name</a></div>

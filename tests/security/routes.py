@@ -10,7 +10,7 @@ from django.urls import URLPattern, URLResolver, get_resolver
 _PARAM = re.compile(r"<(?:(?P<conv>\w+):)?(?P<name>\w+)>")
 
 # URL parameters that name a user-owned object (A's id is substituted; B must get 404).
-OWNED_PARAMS = {"batch_id", "doc_id", "match_id", "pk", "user_id"}
+OWNED_PARAMS = {"batch_id", "doc_id", "holding_id", "match_id", "pk", "user_id"}
 # URL parameters that are not user-owned objects, with a harmless stand-in value.
 NEUTRAL_PARAMS = {"token": "not-a-real-token", "kind": "bank"}
 

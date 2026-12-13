@@ -101,12 +101,13 @@ def decide(match: SalaryMatch, accept: bool) -> bool:
 
 @dataclass
 class MonthCard:
-    state: str  # verified | differs | accepted | none | no_employer
+    state: str  # verified | differs | accepted | rejected | none | no_employer
     employer: str = ""
     match: SalaryMatch | None = None
     amount: Decimal | None = None  # what was credited
     difference: Decimal | None = None  # absolute
     higher: bool = False  # credited more than the take-home
+    expected: Decimal | None = None  # profile take-home, shown only for "none" (not verified)
 
 
 def card_for_month(user: Any, profile: Any, year: int, month: int) -> MonthCard:
@@ -120,9 +121,13 @@ def card_for_month(user: Any, profile: Any, year: int, month: int) -> MonthCard:
         .filter(transaction__txn_date__year=year, transaction__txn_date__month=month)
         .select_related("transaction")
         .order_by("transaction__txn_date", "created_at")
-        if m.status != SalaryMatch.REJECTED
     ]
-    for state in (SalaryMatch.VERIFIED, SalaryMatch.ACCEPTED, SalaryMatch.DIFFERS):
+    for state in (
+        SalaryMatch.VERIFIED,
+        SalaryMatch.ACCEPTED,
+        SalaryMatch.DIFFERS,
+        SalaryMatch.REJECTED,
+    ):
         for m in matches:
             if m.status == state:
                 return MonthCard(
@@ -133,4 +138,4 @@ def card_for_month(user: Any, profile: Any, year: int, month: int) -> MonthCard:
                     abs(m.difference),
                     m.difference > 0,
                 )
-    return MonthCard("none", employer)
+    return MonthCard("none", employer, expected=profile.monthly_take_home)

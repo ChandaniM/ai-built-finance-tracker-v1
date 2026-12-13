@@ -9,10 +9,11 @@
 <section class="card">{% include "dashboard/_inv_empty.html" %}</section>
 {% else %}
 <section class="card kpi" aria-labelledby="all-h"><h2 id="all-h" class="micro">All holdings</h2>
-  <p class="small"><span class="muted">Invested</span> <b class="num">{{ inv.all_time.invested|inr2 }}</b> &middot; <span class="muted">Value</span> <b class="num">{{ inv.all_time.current|inr2 }}</b> &middot; {% include "dashboard/_gl.html" with pl=inv.all_time %} <span class="num">{{ inv.all_time.pct|signed_pct }}</span></p></section>
+  <p class="small"><span class="muted">Invested</span> <b class="num">{{ inv.all_time.invested|inr2 }}</b> &middot; <span class="muted">Value</span> <b class="num">{{ inv.all_time.current|inr2 }}</b> &middot; {% include "dashboard/_gl.html" with pl=inv.all_time %} <span class="num">{{ inv.all_time.pct|signed_pct }}</span></p>
+  <p class="small muted">Sold a fund or stock? Remove it below so it no longer counts. A newer file never removes a holding on its own.</p></section>
 {% for g in groups %}
 <section class="card" aria-labelledby="g{{ forloop.counter }}-h"><div class="card__head"><h2 id="g{{ forloop.counter }}-h">{{ g.title }}</h2></div>
-  {% include "dashboard/_holdings.html" with rows=g.rows total=g.total caption=g.title %}</section>
+  {% include "dashboard/_holdings.html" with rows=g.rows total=g.total caption=g.title removable=True %}</section>
 {% endfor %}
 {% endif %}
 </div>

@@ -92,9 +92,10 @@ def test_difference_then_accept_and_reject():
     services.sync_matches(user)
     m.refresh_from_db()
     assert m.status == "rejected"
-    # a rejected credit shows as not found on the card
+    # B-8: a rejected credit shows as rejected on the card, not as "not found"
     html = c.get(reverse("dashboard:index") + "?month=2026-11").content.decode()
-    assert "No salary credit found from Acme Technologies Pvt Ltd this month" in html
+    assert "Salary credit from Acme Technologies Pvt Ltd rejected by you" in html
+    assert "No salary credit found" not in html
 
 
 def test_decision_resets_when_salary_changes():

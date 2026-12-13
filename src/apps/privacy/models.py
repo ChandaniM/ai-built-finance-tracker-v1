@@ -23,6 +23,7 @@ class AuditEvent(models.Model):
     CATEGORY_CHANGE = "category_change"
     SALARY_ACCEPT = "salary_accept"
     SALARY_REJECT = "salary_reject"
+    HOLDING_DELETE = "holding_delete"
     ACTION_CHOICES = [
         (CONSENT_GIVEN, "Consent given"),
         (LOGIN, "Login"),
@@ -35,6 +36,7 @@ class AuditEvent(models.Model):
         (CATEGORY_CHANGE, "Category changed"),
         (SALARY_ACCEPT, "Salary difference accepted"),
         (SALARY_REJECT, "Salary difference rejected"),
+        (HOLDING_DELETE, "Holding removed (sold)"),
     ]
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)

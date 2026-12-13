@@ -13,14 +13,14 @@
   {% elif not matches %}
   <p class="muted">No credit mentioning {{ employer }} was found in your imported statements.</p>
   {% else %}
-  <div class="table-wrap"><table class="table">
+  <div class="table-wrap"><table class="table table--stack">
     <caption class="sr">Salary credits from {{ employer }}</caption>
     <thead><tr><th scope="col">Date</th><th scope="col">Description</th><th scope="col" class="r">Credited</th><th scope="col">Result</th><th scope="col">Your decision</th></tr></thead>
     <tbody>
     {% for m in matches %}
-    <tr><th scope="row">{{ m.transaction.txn_date|date:"d/m/Y" }}</th><td>{{ m.transaction.note|default:"(no description)" }}</td><td class="r num">{{ m.transaction.amount|inr2 }}</td>
-      <td>{% if m.status == "verified" %}<span class="pill pill--gain"><span aria-hidden="true">&#10003;</span> Salary verified</span>{% elif m.status == "accepted" %}<span class="pill pill--info">Accepted</span>{% elif m.status == "rejected" %}<span class="pill pill--neutral">Rejected</span>{% else %}<span class="pill pill--warn">Possible salary, differs by {{ m.difference|cut:"-"|inr2 }}</span>{% endif %}</td>
-      <td>{% if m.status == "verified" %}<span class="muted">Not needed</span>{% else %}
+    <tr><th scope="row" data-label="Date">{{ m.transaction.txn_date|date:"d/m/Y" }}</th><td class="nm" data-label="Description">{{ m.transaction.note|default:"(no description)" }}</td><td class="r num" data-label="Credited">{{ m.transaction.amount|inr2 }}</td>
+      <td data-label="Result">{% if m.status == "verified" %}<span class="pill pill--gain"><span aria-hidden="true">&#10003;</span> Salary verified</span>{% elif m.status == "accepted" %}<span class="pill pill--info">Accepted</span>{% elif m.status == "rejected" %}<span class="pill pill--neutral">Rejected</span>{% else %}<span class="pill pill--warn">Possible salary, differs by {{ m.difference|cut:"-"|inr2 }}</span>{% endif %}</td>
+      <td data-label="Your decision">{% if m.status == "verified" %}<span class="muted">Not needed</span>{% else %}
         <form method="post" class="btn-row">{% csrf_token %}
           {% if m.status != "accepted" %}<button class="btn btn--sm" type="submit" formaction="{% url 'salary:accept' m.id %}">Accept<span class="sr"> credit of {{ m.transaction.txn_date|date:"d/m/Y" }}</span></button>{% endif %}
           {% if m.status != "rejected" %}<button class="btn btn--secondary btn--sm" type="submit" formaction="{% url 'salary:reject' m.id %}">Reject<span class="sr"> credit of {{ m.transaction.txn_date|date:"d/m/Y" }}</span></button>{% endif %}

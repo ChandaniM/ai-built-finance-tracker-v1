@@ -271,6 +271,7 @@ fieldset.choice legend { display: block; font-weight: 700; font-size: 15px; marg
   .table--hold .val { grid-column: 2; grid-row: 2; text-align: right; }
   .table--hold .val::before { content: "Value"; display: block; font: 700 11px/14px var(--f-ui); letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-muted); }
   .table--hold .pm { display: inline; font-size: 13px; color: var(--c-ink); }
+  .table--hold .act { grid-column: 1 / -1; text-align: left; } /* "Remove (sold)" under the figures on phones */
   .table--hold tfoot td, .table--hold tfoot th { border: 0; background: none !important; }
   .table--hold tfoot tr { background: var(--c-canvas); padding: 12px 8px; border-radius: 0 0 8px 8px; }
   .table--hold td.r { white-space: normal; }
