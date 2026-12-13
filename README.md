@@ -41,7 +41,7 @@ The compose file sets local-only placeholder secrets. Do not use them anywhere p
 
 ## Run the tests
 
-Against the real PostgreSQL, the same way CI does:
+Against the real PostgreSQL, in Docker:
 
 ```bash
 docker compose run --rm test
